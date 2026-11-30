@@ -1,0 +1,25 @@
+---
+interface Props {
+  sources: { name: string; url: string }[];
+}
+const { sources } = Astro.props;
+---
+
+<section class="article-sources" aria-labelledby="sources-title">
+  <p class="eyebrow">EVIDENCIA VERIFICABLE</p><h2 id="sources-title">
+    Fuentes de esta publicación
+  </h2><ol>
+    {
+      sources.map((source) => (
+        <li>
+          <a href={source.url} target="_blank" rel="noopener noreferrer">
+            {source.name} <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol><p>
+    Consulten los avisos originales para confirmar versiones, mitigaciones y
+    cambios posteriores a esta publicación.
+  </p>
+</section>

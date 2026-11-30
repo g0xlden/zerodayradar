@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Radar from '../components/Radar.astro';
+import PostCard from '../components/PostCard.astro';
+import Badges from '../components/Badges.astro';
+import { getPosts, path, postPath, displayDate } from '../lib/posts';
+const posts = await getPosts();
+const featured =
+  posts.find((post) => post.data.format === 'alerta') ?? posts[0];
+---
+
+<Base>
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="signal-dot"></span> INTELIGENCIA ABIERTA / FOCO LATAM
+      </p><h1 id="hero-title">Menos ruido.<br />Más <span>señal.</span></h1><p
+        class="hero-description"
+      >
+        Vulnerabilidades y amenazas, con el contexto necesario para actuar.
+        Seguridad en español, con perspectiva latinoamericana.
+      </p><div class="hero-actions">
+        <a class="button" href={path('alerta/')}
+          >Explorar alertas <span aria-hidden="true">↗</span></a
+        ><a class="text-link" href={path('acerca/')}
+          >Conocer el proyecto <span aria-hidden="true">→</span></a
+        >
+      </div>
+    </div>
+    <div class="hero-visual">
+      <Radar /><span class="radar-caption">DETECTAR. ENTENDER. PRIORIZAR.</span>
+    </div>
+  </section>
+  <div class="principles">
+    <div class="shell">
+      <span><b>01</b> Fuentes verificables</span><span
+        ><b>02</b> Contexto, no alarmismo</span
+      ><span><b>03</b> Acciones concretas</span><span class="principles-note"
+        >PARA QUIENES DEFIENDEN</span
+      >
+    </div>
+  </div>
+  <section class="shell section" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <h2 id="featured-title">En el radar</h2><span class="eyebrow muted"
+        >UNA SEÑAL PARA PRIORIZAR</span
+      >
+    </div>
+    {
+      featured ? (
+        <article class="featured">
+          <>
+            <div>
+              <>
+                <Badges post={featured} />
+                <h3>
+                  <a href={postPath(featured.id)}>{featured.data.title}</a>
+                </h3>
+                <p>{featured.data.summary}</p>
+                <div class="featured-meta">
+                  <>
+                    <span>{featured.data.vendors.join(' / ')}</span>
+                    <span>·</span>
+                    <time datetime={featured.data.date.toISOString()}>
+                      {displayDate(featured.data.date)}
+                    </time>
+                  </>
+                </div>
+              </>
+            </div>
+            <a
+              class="featured-action"
+              href={postPath(featured.id)}
+              aria-label={`Leer: ${featured.data.title}`}
+            >
+              <>
+                <span aria-hidden="true">↗</span>
+                <span>Leer publicación</span>
+              </>
+            </a>
+          </>
+        </article>
+      ) : (
+        <p class="empty-state">
+          Estamos preparando las primeras señales. Pueden seguir las novedades
+          en nuestro feed RSS.
+        </p>
+      )
+    }
+  </section>
+  <section class="shell section recent-section" aria-labelledby="recent-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow muted">EL CONTEXTO COMPLETO</p><h2 id="recent-title">
+          Últimas publicaciones
+        </h2>
+      </div><a class="text-link" href={path('rss.xml')}>Seguir por RSS ↗</a>
+    </div>
+    <div class="post-grid">
+      {posts.slice(0, 6).map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+  <section class="shell glossary-callout">
+    <div>
+      <p class="eyebrow">SEGURIDAD, SIN BARRERAS</p><h2>
+        Las siglas no deberían ser un obstáculo.
+      </h2><p>CVE, CVSS, KEV, IOC. Qué significan y por qué importan.</p>
+    </div><a class="button button-outline" href={path('glosario/')}
+      >Abrir el glosario <span aria-hidden="true">↗</span></a
+    >
+  </section>
+</Base>

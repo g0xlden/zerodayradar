@@ -1,0 +1,60 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { path, displayDate } from '../lib/posts';
+import { severities } from '../config';
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+---
+
+<aside class="post-reference" aria-label="Ficha de la publicación">
+  <p class="eyebrow">FICHA DE CONTEXTO</p>
+  <dl>
+    <div>
+      <dt>Severidad</dt><dd class:list={['severity-text', post.data.severity]}>
+        {severities[post.data.severity]}
+      </dd>
+    </div><div>
+      <dt>Explotación conocida</dt><dd>
+        {
+          post.data.kev
+            ? 'Sí, incluida en CISA KEV'
+            : 'No indicada en esta nota'
+        }
+      </dd>
+    </div><div>
+      <dt>Proveedores</dt><dd>
+        {post.data.vendors.join(', ') || 'Múltiples proveedores'}
+      </dd>
+    </div><div>
+      <dt>Fecha de referencia</dt><dd>{displayDate(post.data.date)}</dd>
+    </div>
+  </dl>
+  <h2>Vulnerabilidades</h2><ul class="cve-list">
+    {
+      post.data.cves.map((cve) => (
+        <li>
+          <a
+            href={`https://nvd.nist.gov/vuln/detail/${cve}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {cve} ↗
+          </a>
+        </li>
+      ))
+    }
+  </ul>{!post.data.cves.length && <p>Sin CVEs específicas.</p>}
+  <div class="glossary-links">
+    <h2>Entender los términos</h2><p>
+      Un poco de contexto, sin salir del tema.
+    </p><div>
+      {
+        ['cve', 'cvss', 'kev', 'ioc'].map((term) => (
+          <a href={path(`glosario/#${term}`)}>{term.toUpperCase()} ↗</a>
+        ))
+      }
+    </div>
+  </div>
+</aside>

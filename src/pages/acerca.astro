@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { path } from '../lib/posts';
+---
+
+<Base
+  title="Acerca de"
+  description="ZeroDayRadar es un proyecto editorial independiente de seguridad en español, con fuentes abiertas y perspectiva latinoamericana."
+>
+  <div class="shell page-section">
+    <a class="back-link" href={path()}>← Inicio</a><header class="page-heading">
+      <p class="eyebrow">EL PROYECTO</p><h1>
+        Una señal útil.<br />Una decisión mejor.
+      </h1><p>
+        Seguridad en español, con el contexto que necesita Latinoamérica.
+      </p>
+    </header><div class="reading-column prose">
+      <p>
+        ZeroDayRadar es un blog en español que resume las vulnerabilidades y
+        amenazas más relevantes para los equipos de IT y seguridad de América
+        Latina. Publicamos alertas breves, un Radar semanal y notas de análisis,
+        siempre con una recomendación concreta de qué hacer.
+      </p><h2>Qué van a encontrar</h2><ul>
+        <li>
+          <strong>Alertas rápidas:</strong> qué se sabe, a quién afecta y qué acciones
+          revisar.
+        </li><li>
+          <strong>Radar semanal:</strong> una mirada de conjunto a vulnerabilidades
+          y tendencias agregadas.
+        </li><li>
+          <strong>Análisis:</strong> contexto adicional cuando una puntuación o un
+          titular no alcanzan.
+        </li>
+      </ul><h2>De dónde salen los datos</h2><p>
+        Consultamos NVD, el catálogo CISA KEV y los avisos oficiales de cada
+        proveedor. Los feeds de IOC se utilizan solo para estadísticas
+        agregadas, con su atribución. Cada publicación debe pasar por revisión
+        humana antes de salir. La automatización de recolección y aprobación se
+        integra por separado; las notas de archivo no son resultados de ese
+        flujo.
+      </p><h2>Perspectiva LATAM, sin suposiciones</h2><p>
+        Prestamos atención a tecnologías presentes en organizaciones de la
+        región. No atribuimos una campaña a Latinoamérica ni afirmamos un
+        impacto regional sin evidencia verificable. La relevancia de una
+        tecnología no equivale a una medición de ataques.
+      </p><h2>Cómo trabajamos</h2><p>
+        Enlazamos fuentes primarias, distinguimos hechos de interpretación y
+        damos una fecha de referencia. Una alerta no sustituye el aviso del
+        proveedor ni una evaluación de su propio entorno. Las notas de ejemplo
+        están identificadas y conservan su fecha histórica: no son alertas en
+        tiempo real. Antes de aplicar cambios en producción, verifiquen las
+        versiones y mitigaciones en el aviso del proveedor. No publicamos
+        exploits ni indicadores crudos. Las marcas mencionadas pertenecen a sus
+        dueños.
+      </p><h2>Privacidad y transparencia</h2><p>
+        No usamos cookies publicitarias ni incorporamos comentarios, cuentas o
+        formularios de registro. Cuando está habilitada, la medición de visitas
+        usa GoatCounter sin cookies para entender lecturas, referentes y países
+        de forma agregada.
+      </p><p>
+        El sitio no publica listas crudas de IOC. Pueden consultar <a
+          href={path('fuentes/')}>las fuentes y la metodología</a
+        >, revisar el <a href={path('glosario/')}>glosario</a> o seguir las publicaciones
+        por <a href={path('rss.xml')}>RSS</a>.
+      </p>
+    </div>
+  </div>
+</Base>

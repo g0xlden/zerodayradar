@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formats } from '../config';
+import { displayDate, path } from '../lib/posts';
+import Badges from './Badges.astro';
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+---
+
+<a class="back-link" href={path(`${post.data.format}/`)}
+  >← {formats[post.data.format].plural}</a
+>
+<header class="article-heading">
+  <Badges post={post} /><h1>{post.data.title}</h1><p class="article-summary">
+    {post.data.summary}
+  </p><div class="byline">
+    <span class="author-mark" aria-hidden="true">ZR</span><span
+      >Redacción ZeroDayRadar</span
+    ><span aria-hidden="true">·</span><time
+      datetime={post.data.date.toISOString()}
+      >{displayDate(post.data.date)}</time
+    >
+  </div>
+</header>

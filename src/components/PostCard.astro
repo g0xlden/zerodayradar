@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formats } from '../config';
+import { displayDate, postPath } from '../lib/posts';
+import Badges from './Badges.astro';
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+---
+
+<article class="post-card">
+  <Badges post={post} />
+  <h3><a href={postPath(post.id)}>{post.data.title}</a></h3>
+  <p>{post.data.summary}</p>
+  <div class="card-vendors">
+    {post.data.vendors.join(' / ') || 'Múltiples proveedores'}
+  </div>
+  <div class="card-bottom">
+    <time datetime={post.data.date.toISOString()}
+      >{displayDate(post.data.date)}</time
+    ><a
+      href={postPath(post.id)}
+      aria-label={`${formats[post.data.format].action}: ${post.data.title}`}
+      >{formats[post.data.format].action} <span aria-hidden="true">↗</span></a
+    >
+  </div>
+</article>
