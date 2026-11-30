@@ -74,12 +74,23 @@ def test_radar_uses_top_ten_weekly_and_aggregate_counts(cve, settings, day):
     "192.0.2.33", "2001:db8::a", "suspicious.example", "https://example.test/report",
     "https://www.cisa.gov.example.test/", "https://nvd.nist.gov/?next=example%2Etest",
     "http://nvd.nist.gov/vuln/detail/CVE-2025-12345", "//example.test/p",
+    "evil-site.com", "sub.example.org", "EVIL-SITE.COM", "asp.net", "sub.ASP.NET",
+    "ASP.NET/path", "https://ASP.NET/", "https://nvd.nist.gov/?next=ASP.NET",
+    "ASP.NET:443", "user@ASP.NET", "ASP[.]NET", "evil-site[.]com", "hxxps://evil-site[.]com",
 ])
 def test_generator_rejects_raw_iocs(cve, settings, day, value):
     cve["description"] += f" The description mentions {value}."
     with pytest.raises(UnsafeContent):
         alert(cve, ["Cisco"], "Cisco Example", settings, day)
     assert candidates(Snapshot(cves=[cve]), settings, day, {})[0] == []
+
+
+@pytest.mark.parametrize("product", ["ASP.NET", "ASP.NET Core", "Node.js", "Vue.js"])
+def test_alert_keeps_recognized_product_names(cve, settings, day, product):
+    cve["description"] = f"Microsoft reported a vulnerability in {product}."
+    drafts, warnings = candidates(Snapshot(cves=[cve]), settings, day, {})
+    assert not warnings
+    assert f"> Microsoft reported a vulnerability in {product}." in drafts[0].markdown(day, settings)
 
 
 def test_guard_allows_real_attribution_and_versions(settings):
