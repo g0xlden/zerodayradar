@@ -85,6 +85,20 @@ def test_outbox_retries_and_radar_footer_is_not_persisted(tmp_path, settings, da
     assert "Aprobación en Telegram: sin datos" in message
 
 
+def test_radar_intervals_cover_cves_between_sunday_runs(tmp_path, cve, settings, day):
+    sunday = day.replace(day=9)
+    following_sunday = sunday + timedelta(days=7)
+    late_cve = dict(cve, published=f"{sunday}T18:00:00")
+    store = Store(tmp_path)
+    draft_batch(store, settings, Snapshot(), sunday)
+    draft_batch(store, settings, Snapshot(cves=[late_cve]), sunday)
+    first = json.loads(store.draft_path("radar-2025-s10").read_text(encoding="utf-8"))
+    assert first["cves"] == []
+    draft_batch(store, settings, Snapshot(cves=[late_cve]), following_sunday)
+    following = json.loads(store.draft_path("radar-2025-s11").read_text(encoding="utf-8"))
+    assert following["cves"] == [late_cve["id"]]
+
+
 def test_unavailable_source_does_not_block_remaining_sources(monkeypatch, cve, settings, day, tmp_path):
     unavailable = IOC_SOURCES[0]
     sample = SimpleNamespace(ips={"192.0.2.2"}, domains=set(), urls=set(), networks=[])

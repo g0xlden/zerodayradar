@@ -5,7 +5,7 @@ from dataclasses import asdict
 from datetime import date, timedelta
 
 from analytics import footer
-from generator import Draft, candidates
+from generator import Draft, candidates, radar_window
 from iocs import UnsafeContent
 from telegram import TelegramError, keyboard
 
@@ -78,7 +78,7 @@ def draft_batch(store, settings, snapshot, day, dry_run=False):
         preview = f"{draft.title}\n\n{draft.summary}"
         if dry_run:
             if draft.format == "radar":
-                preview += "\n\n" + footer(day - timedelta(days=6), day,
+                preview += "\n\n" + footer(*radar_window(day),
                                            store.data["records"], settings, store.posts)
             print(preview, draft.markdown(day, settings), draft.x_text, draft.intent(settings),
                   sep="\n\n")
@@ -158,8 +158,8 @@ def flush(store, telegram, settings, day):
                 record = store.data["records"][item["draft"]]
                 text = item["text"]
                 if record["format"] == "radar":
-                    end = date.fromisoformat(item["draft_day"])
-                    text += "\n\n" + footer(end - timedelta(days=6), end,
+                    draft_day = date.fromisoformat(item["draft_day"])
+                    text += "\n\n" + footer(*radar_window(draft_day),
                                              store.data["records"], settings, store.posts)
                 telegram.send(text, reply_markup=keyboard(item["draft"]))
                 record["sent_on"] = day.isoformat()

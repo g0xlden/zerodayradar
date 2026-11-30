@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 
 from config import ROOT, Settings
 from feeds import collect
+from generator import RADAR_PERIOD
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram, TelegramError
 
@@ -25,7 +26,9 @@ def main():
         store.data["deploy_pending"] = False
         store.save()
     elif args.command == "draft":
-        days = max(settings.alert_days, 7) if day.weekday() == 6 else settings.alert_days
+        days = settings.alert_days
+        if day.weekday() == 6:
+            days = max(days, RADAR_PERIOD.days + 1)
         draft_batch(store, settings, collect(days), day, args.dry_run)
         if not args.dry_run:
             store.save()

@@ -43,7 +43,8 @@ needs no paid services; X uses a Web Intent, not an API.
 
 ## Operation
 
-- Drafts run at 11:17 and 23:17 UTC; Sunday also includes an ISO-week Radar.
+- Drafts run at 11:17 and 23:17 UTC; Sunday also includes a Radar covering
+  the seven completed UTC days (previous Sunday through Saturday).
   Edit config/watchlist.yaml to change the LATAM vendor-to-product aliases.
   Critical or KEV-listed issues intersecting the watchlist qualify; KEV is
   ranked first. Radar sorts up to ten recent CVEs by CVSS and compares

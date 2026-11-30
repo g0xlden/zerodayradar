@@ -12,6 +12,7 @@ CISA = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
 CVE_ID = re.compile(r"CVE-\d{4}-\d{4,}")
 ACTION = "Si usan el producto, apliquen la actualización de seguridad del fabricante."
 RADAR_ACTION = "Prioricen las actualizaciones de productos afectados."
+RADAR_PERIOD = timedelta(days=7)
 FORMATS = ("alerta", "radar", "analisis")
 
 
@@ -184,17 +185,21 @@ def alert(row, vendors, product, settings, day):
     return draft
 
 
+def radar_window(day):
+    return day - RADAR_PERIOD, day - timedelta(days=1)
+
+
 def radar(snapshot, settings, day, baseline):
-    start = day - timedelta(days=6)
+    start, end = radar_window(day)
     year, week, _ = day.isocalendar()
     slug = f"radar-{year}-s{week:02d}"
     rows = sorted(
-        (row for row in snapshot.cves if start.isoformat() <= row["published"][:10] <= day.isoformat()),
+        (row for row in snapshot.cves if start.isoformat() <= row["published"][:10] <= end.isoformat()),
         key=lambda row: (-(row["cvss"] or 0), row["id"]),
     )[:10]
-    start_label, end_label = start.strftime("%d/%m"), day.strftime("%d/%m/%Y")
+    start_label, end_label = start.strftime("%d/%m"), end.strftime("%d/%m/%Y")
     title = f"Radar semanal | {start_label} al {end_label}"
-    additions = snapshot.kev_additions(start, day)
+    additions = snapshot.kev_additions(start, end)
     summary = (f"{additions} CVEs nuevas en CISA KEV." if additions is not None
                else "Altas de la semana en CISA KEV: sin datos.")
     lines, top, vendors = [], [], []

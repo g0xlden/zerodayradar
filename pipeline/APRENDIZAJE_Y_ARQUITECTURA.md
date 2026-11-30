@@ -34,7 +34,9 @@ flowchart TD
 - **Datos de terceros.** ThreatPulse-IOC se instala desde un commit fijo sin
   copiar su código. Los indicadores crudos no se publican en el blog ni en X.
   En el Radar se publican cantidades atribuidas a cada fuente y cambios
-  respecto de la semana anterior, nunca las listas. Se cita un extracto en
+  respecto de la semana anterior, nunca las listas. Cada Radar del domingo
+  cubre los siete días completos previos en UTC (del domingo anterior al
+  sábado). Se cita un extracto en
   inglés de NVD si pasa el filtro y no describe cómo reproducir el problema.
   Las referencias enlazan a NVD y
   CISA. Si KEV no responde, el texto indica que el estado está sin datos;
