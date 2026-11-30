@@ -1,0 +1,7 @@
+blog_base_url: https://g0xlden.github.io/zerodayradar/
+post_path: posts/{slug}/
+glossary_path: glosario/
+alert_days: 3
+alert_min_cvss: 9.0
+allowed_hosts: []
+remediations: {}

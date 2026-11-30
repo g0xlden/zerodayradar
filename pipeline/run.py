@@ -1,0 +1,49 @@
+import argparse
+import sys
+from datetime import UTC, datetime
+
+from config import ROOT, Settings
+from feeds import collect
+from publishing import Store, draft_batch, flush, inbox
+from telegram import Telegram, TelegramError
+
+
+def main():
+    parser = argparse.ArgumentParser(description="ZeroDayRadar editorial pipeline")
+    parser.add_argument("command", choices=("draft", "inbox", "flush", "deploy-status",
+                                            "deploy-dispatched"))
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    if args.dry_run and args.command != "draft":
+        parser.error("--dry-run is available only for draft")
+    store = Store(ROOT)
+    settings = Settings.load()
+    day = datetime.now(UTC).date()
+    if args.command == "deploy-status":
+        print(str(store.data["deploy_pending"]).lower())
+    elif args.command == "deploy-dispatched":
+        store.data["deploy_pending"] = False
+        store.save()
+    elif args.command == "draft":
+        days = max(settings.alert_days, 7) if day.weekday() == 6 else settings.alert_days
+        draft_batch(store, settings, collect(days), day, args.dry_run)
+        if not args.dry_run:
+            store.save()
+    else:
+        try:
+            telegram = Telegram.from_environment()
+            if args.command == "inbox":
+                inbox(store, telegram, settings, day)
+                store.save()
+            elif not flush(store, telegram, settings, day):
+                print("Some Telegram messages could not be delivered; they remain queued.",
+                      file=sys.stderr)
+                return 1
+        except TelegramError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

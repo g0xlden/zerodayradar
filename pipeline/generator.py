@@ -1,0 +1,257 @@
+import re
+from dataclasses import dataclass
+from datetime import date, timedelta
+from urllib.parse import urlencode
+
+import yaml
+
+from iocs import URL, UnsafeContent, validate
+
+NVD = "https://nvd.nist.gov/vuln/detail/"
+CISA = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+CVE_ID = re.compile(r"CVE-\d{4}-\d{4,}")
+ACTION = "Si usan el producto, apliquen la actualización de seguridad del fabricante."
+RADAR_ACTION = "Prioricen las actualizaciones de productos afectados."
+FORMATS = ("alerta", "radar", "analisis")
+
+
+@dataclass
+class Draft:
+    slug: str
+    title: str
+    summary: str
+    format: str
+    cves: list[str]
+    vendors: list[str]
+    severity: str
+    kev: bool
+    sources: list[dict]
+    body: str
+    x_text: str
+
+    def markdown(self, day, settings):
+        if self.format not in FORMATS:
+            raise ValueError("Invalid publication format")
+        frontmatter = dict(
+            title=self.title, date=day.isoformat(), format=self.format, summary=self.summary,
+            cves=self.cves, vendors=self.vendors, severity=self.severity, kev=self.kev,
+            sources=self.sources,
+        )
+        post = "---\n" + yaml.safe_dump(frontmatter, allow_unicode=True, sort_keys=False)
+        post += "---\n\n" + self.body + "\n"
+        validate(post, settings.trusted_hosts)
+        return post
+
+    def intent(self, settings):
+        validate(self.x_text, settings.trusted_hosts)
+        return "https://x.com/intent/post?" + urlencode(dict(text=self.x_text))
+
+
+def severity(score):
+    if score is None:
+        return "baja"
+    return next(label for threshold, label in (
+        (9, "critica"), (7, "alta"), (4, "media"), (0, "baja")
+    ) if score >= threshold)
+
+
+def match_vendors(text, settings):
+    return [vendor for vendor, products in settings.watchlist.items()
+            if any(re.search(rf"(?<!\w){re.escape(product)}(?!\w)", text, re.I)
+                   for product in (vendor, *products))]
+
+
+def opening(description):
+    return re.split(r"(?<=[.!?])\s+(?=[A-Z])", description.strip(), maxsplit=1)[0]
+
+
+def describe(row, snapshot, settings):
+    details = (snapshot.kev or {}).get(row["id"], {})
+    description = opening(row["description"])
+    subject = re.split(
+        r"\b(?:contains?|has|includes?|allows?|running on|on|for)\b", description,
+        maxsplit=1, flags=re.I,
+    )[0]
+    attribution = f"{details.get('vendorProject', '')} {details.get('product', '')}" if details else subject
+    vendors = match_vendors(attribution, settings)
+    product = "producto afectado"
+    if vendors:
+        product = details.get("product") or next((
+            term for term in sorted(settings.watchlist[vendors[0]], key=len, reverse=True)
+            if re.search(rf"(?<!\w){re.escape(term)}(?!\w)", subject, re.I)
+        ), vendors[0])
+    return vendors, product
+
+
+def score_text(row):
+    return str(row["cvss"]) if row["cvss"] is not None else "sin puntaje"
+
+
+def priority(row, vendors):
+    return (not bool(row["kev"]), not bool(vendors), -(row["cvss"] or 0), row["id"])
+
+
+def x_length(value):
+    parts = URL.split(value)
+    return 23 * (len(parts) - 1) + sum(
+        1 if ord(char) <= 0x10FF or 0x2000 <= ord(char) <= 0x200D
+        or 0x2010 <= ord(char) <= 0x201F or 0x2032 <= ord(char) <= 0x2037 else 2
+        for part in parts for char in part
+    )
+
+
+def x_template(head, context, product_names, action, link, hashtags):
+    def render():
+        return "\n\n".join(
+            part for part in (head, context, action, f"{link}\n{' '.join(hashtags)}") if part
+        )
+
+    if x_length(render()) > 280:
+        context = ""
+    if x_length(render()) > 280:
+        for product, short in product_names:
+            head = head.replace(product + ":", short + ":", 1)
+    if x_length(render()) > 280 and len(hashtags) > 1:
+        hashtags = hashtags[:-1]
+    result = render()
+    if x_length(result) > 280:
+        raise UnsafeContent("X template exceeds 280 weighted characters")
+    return result
+
+
+def escape(value):
+    return re.sub(r"([\\&<>*_{}|\x60\[\]])", lambda m: f"&#{ord(m[0])};", value)
+
+
+def sources(cves):
+    return [dict(name=f"NVD: {cve}", url=NVD + cve) for cve in cves] + [
+        dict(name="CISA KEV", url=CISA)
+    ]
+
+
+def glossary(settings):
+    return f"[Glosario de CVE, CVSS, KEV e IOC]({settings.blog_url(settings.glossary_path)})."
+
+
+def check_row(row, settings):
+    if not CVE_ID.fullmatch(row["id"]):
+        raise UnsafeContent("invalid CVE ID")
+    validate(row["description"], settings.trusted_hosts)
+    quote = opening(row["description"])
+    if not quote or re.search(r"(?i)\b(?:by|via|using|through|payload|commands?)\b|[<>{};]", quote):
+        raise UnsafeContent("NVD opening is missing or describes a reproduction method")
+    return quote
+
+
+def alert(row, vendors, product, settings, day):
+    description = check_row(row, settings)
+    cve = row["id"]
+    slug = cve.lower()
+    score = score_text(row)
+    kev = {True: "En CISA KEV: se explota.", False: "Sin explotación conocida según CISA KEV.",
+           None: "Estado en CISA KEV no disponible."}[row["kev"]]
+    title = f"Alerta | {product}: {cve}"
+    summary = f"{product}: CVSS {score}. {kev}"
+    references = sources([cve])
+    reviewed = settings.remediations.get(cve)
+    action = ACTION
+    if reviewed:
+        action = reviewed["action"].strip().rstrip(".") + "."
+        references.append(dict(name="Aviso del fabricante", url=reviewed["url"]))
+    impact = next((label for key, label in (
+        ("denial of service", "Riesgo de interrupción del servicio."),
+        ("information disclosure", "Riesgo de divulgación de información."),
+        ("privilege escalation", "Riesgo de elevación de privilegios."),
+        ("code execution", "Riesgo de ejecución de código."),
+    ) if key in description.lower()), "Revisen si usan una versión afectada.")
+    quote = "\n".join(f"> {escape(line)}" for line in description.splitlines())
+    body = (
+        f"{escape(summary)}\n\n{impact} "
+        "Consulten las versiones afectadas en el aviso del fabricante.\n\n"
+        f"Descripción de NVD (extracto en inglés):\n\n{quote}\n\n"
+        f"{glossary(settings)}\n\n## Qué hacer\n\n{action}"
+    )
+    x_text = x_template(
+        f"ALERTA | {product}: {cve} (CVSS {score})",
+        f"{impact} {kev}",
+        [(product, vendors[0])], f"Qué hacer: {action}", settings.post_url(slug, "x"),
+        [f"#{vendors[0]}", "#CVE", "#ciberseguridad"],
+    )
+    draft = Draft(slug, title, summary, "alerta", [cve], vendors, severity(row["cvss"]),
+                  row["kev"] is True, references, body, x_text)
+    draft.markdown(day, settings)
+    draft.intent(settings)
+    return draft
+
+
+def radar(snapshot, settings, day, baseline):
+    start = day - timedelta(days=6)
+    year, week, _ = day.isocalendar()
+    slug = f"radar-{year}-s{week:02d}"
+    rows = sorted(
+        (row for row in snapshot.cves if start.isoformat() <= row["published"][:10] <= day.isoformat()),
+        key=lambda row: (-(row["cvss"] or 0), row["id"]),
+    )[:10]
+    start_label, end_label = start.strftime("%d/%m"), day.strftime("%d/%m/%Y")
+    title = f"Radar semanal | {start_label} al {end_label}"
+    additions = snapshot.kev_additions(start, day)
+    summary = (f"{additions} CVEs nuevas en CISA KEV." if additions is not None
+               else "Altas de la semana en CISA KEV: sin datos.")
+    lines, top, vendors = [], [], []
+    for row in rows:
+        if not CVE_ID.fullmatch(row["id"]):
+            raise UnsafeContent("invalid CVE ID")
+        matches, product = describe(row, snapshot, settings)
+        vendors.extend(matches)
+        cvss = score_text(row)
+        kev_label = {True: " · en CISA KEV", False: "", None: " · estado KEV sin datos"}[row["kev"]]
+        lines.append(f"- {row['id']}, {escape(product)} (CVSS {cvss}){kev_label}")
+        if matches:
+            top.append(f"- {row['id']}, {product} ({cvss})")
+    cves = [row["id"] for row in rows]
+    trends = []
+    for name, count in sorted(snapshot.counts.items()):
+        change = f" (variación: {count - baseline[name]:+d})" if name in baseline else ""
+        trends.append(f"- {name}: {count} registros{change}")
+    body = "\n\n".join((
+        summary, "## CVEs de la semana por CVSS",
+        "\n".join(lines) or "No hay CVEs disponibles para esta semana.",
+        "## Indicadores agregados por fuente",
+        "\n".join(trends) or "No hay conteos disponibles.",
+        glossary(settings), f"## Qué hacer\n\n{RADAR_ACTION}",
+    ))
+    context = summary + ("\nPrioridad LATAM:\n" + "\n".join(top[:2]) if top else "")
+    x_text = x_template(
+        title, context, [], f"{RADAR_ACTION} Top 10 y qué hacer:",
+        settings.post_url(slug, "x"), ["#ZeroDayRadar", "#LATAM"],
+    )
+    biggest = rows[0]["cvss"] if rows else None
+    draft = Draft(slug, title, summary, "radar", cves, list(dict.fromkeys(vendors)),
+                  severity(biggest), any(row["kev"] is True for row in rows),
+                  sources(cves), body, x_text)
+    draft.markdown(day, settings)
+    draft.intent(settings)
+    return draft
+
+
+def candidates(snapshot, settings, day, baseline):
+    warnings = []
+    start = day - timedelta(days=settings.alert_days - 1)
+    ranked = []
+    for row in snapshot.cves:
+        vendors, product = describe(row, snapshot, settings)
+        if (start.isoformat() <= row["published"][:10] <= day.isoformat()
+                and vendors and (row["kev"] or (row["cvss"] or 0) >= settings.alert_min_cvss)):
+            ranked.append((priority(row, vendors), row, vendors, product))
+    drafts = []
+    for _, row, vendors, product in sorted(ranked, key=lambda item: item[0]):
+        try:
+            drafts.append(alert(row, vendors, product, settings, day))
+        except UnsafeContent:
+            warnings.append("Se omitió una alerta por la regla de contenido público seguro.")
+    if day.weekday() == 6:
+        try:
+            drafts.append(radar(snapshot, settings, day, baseline))
+        except UnsafeContent:
+            warnings.append("Se omitió el Radar por la regla de contenido público seguro.")
+    return drafts, list(dict.fromkeys(warnings))
