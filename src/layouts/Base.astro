@@ -40,11 +40,17 @@ if (code && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code))
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111412" />
+    <meta name="theme-color" content="#15191f" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={path('favicon.svg')} />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href={path('favicon.png')}
+    />
     <link rel="sitemap" href={path('sitemap-index.xml')} />
     <link
       rel="alternate"
@@ -63,7 +69,7 @@ if (code && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code))
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="ZeroDayRadar. Seguridad con contexto para Latinoamérica."
+      content="ZeroDayRadar — Ojo facetado. Inteligencia de amenazas para Latinoamérica."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
@@ -90,31 +96,7 @@ if (code && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code))
     <header class="site-header">
       <div class="shell header-inner">
         <a class="brand" href={path()} aria-label="ZeroDayRadar, inicio">
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 28 28"
-            fill="none"
-            aria-hidden="true"
-            ><circle
-              cx="14"
-              cy="14"
-              r="11"
-              stroke="currentColor"
-              stroke-width="1.5"></circle><circle
-              cx="14"
-              cy="14"
-              r="5.5"
-              stroke="currentColor"
-              stroke-width="1.5"></circle><path
-              d="M14 14 23 5M14 1v4M1 14h4M14 23v4M23 14h4"
-              stroke="currentColor"
-              stroke-width="1.5"></path><circle
-              cx="14"
-              cy="14"
-              r="1.5"
-              fill="currentColor"></circle></svg
-          >
+          <img src={path('brand-mark.svg')} alt="" width="36" height="36" />
           <span>ZeroDay<span class="brand-accent">Radar</span></span>
         </a>
         <nav aria-label="Navegación principal">
@@ -154,7 +136,12 @@ if (code && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code))
       <div class="shell footer-top">
         <div>
           <a class="brand" href={path()}
-            >ZeroDay<span class="brand-accent">Radar</span></a
+            ><img
+              src={path('brand-mark.svg')}
+              alt=""
+              width="36"
+              height="36"
+            /><span>ZeroDay<span class="brand-accent">Radar</span></span></a
           ><p>
             Información abierta. Criterio independiente.<br />Seguridad con
             perspectiva LATAM.

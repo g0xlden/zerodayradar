@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#111412"/><g fill="none" stroke="#c7ef83" stroke-width="2"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="9"/><path d="m24 24 13-13M24 4v5M4 24h5M24 39v5M39 24h5"/></g><circle cx="24" cy="24" r="2" fill="#c7ef83"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 400 400" role="img">
+  <title>ZeroDayRadar — Ojo facetado</title>
+  <defs>
+    <linearGradient id="coal" x2="1" y2="1"><stop stop-color="#242A31"/><stop offset="1" stop-color="#15191F"/></linearGradient>
+    <pattern id="technical" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#C6A27F" opacity=".28"/></pattern>
+  </defs>
+  <rect x="0" y="0" width="400" height="400" fill="url(#coal)" />
+  <rect x="0" y="0" width="400" height="400" fill="url(#technical)" />
+    <g transform="translate(200 200) scale(1.03)">
+    <rect x="-137" y="-84" width="274" height="168" fill="#20252B" />
+    <path d="M-114 -73H104L126 -51V69H-104L-126 47V-73H-114Z" fill="none" stroke="#725943" stroke-width="2" />
+    <path d="M-126 -52V-73H-105 M105 69H126V48" fill="none" stroke="#F1BD75" stroke-width="4" />
+    <path d="M-84 69H-52M52 -73H84" fill="none" stroke="#4D5962" stroke-width="2" />
+    <path d="M-88 -1L-37 -43H37L88 -1L37 41H-37Z" fill="none" stroke="#F1BD75" stroke-width="11" stroke-linejoin="bevel"/>
+    <path d="M0 -23L19 -12V10L0 21L-19 10V-12Z" fill="#F6EAD5"/>
+  </g>
+</svg>

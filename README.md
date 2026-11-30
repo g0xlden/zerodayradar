@@ -100,7 +100,7 @@ The owner supplied the public GoatCounter site code **`g0xlden`**. `src/config.t
 
 The owner should set the site's website URL to <https://g0xlden.github.io/zerodayradar/> in [GoatCounter settings](https://g0xlden.goatcounter.com/settings) and verify the first production page views in the dashboard. Localhost visits are not counted by default. Production collection cannot be verified until the first deployment; dashboard access is not part of this repository.
 
-SEO includes canonical URLs, per-post titles/descriptions and article dates, Open Graph and Twitter metadata with a fixed original `public/og.png`, sitemap at `/zerodayradar/sitemap-index.xml`, and RSS at `/zerodayradar/rss.xml`. `site` and `base` live in `astro.config.mjs`; update all base-aware helpers, the glossary plugin and `public/robots.txt` if the hosting URL changes. GitHub project Pages cannot serve this repository's robots file at the host's root.
+SEO includes canonical URLs, per-post titles/descriptions and article dates, Open Graph and Twitter metadata with the approved Ojo facetado banner in `public/og.png`, sitemap at `/zerodayradar/sitemap-index.xml`, and RSS at `/zerodayradar/rss.xml`. `site` and `base` live in `astro.config.mjs`; update all base-aware helpers, the glossary plugin and `public/robots.txt` if the hosting URL changes. GitHub project Pages cannot serve this repository's robots file at the host's root.
 
 ## Scope boundaries
 

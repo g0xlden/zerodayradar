@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Radar from '../components/Radar.astro';
 import PostCard from '../components/PostCard.astro';
 import Badges from '../components/Badges.astro';
 import { getPosts, path, postPath, displayDate } from '../lib/posts';
@@ -28,7 +27,13 @@ const featured =
       </div>
     </div>
     <div class="hero-visual">
-      <Radar /><span class="radar-caption">DETECTAR. ENTENDER. PRIORIZAR.</span>
+      <img
+        class="brand-graphic"
+        src={path('brand-mark.svg')}
+        width="400"
+        height="400"
+        alt=""
+      /><span class="brand-caption">DETECTAR. ENTENDER. PRIORIZAR.</span>
     </div>
   </section>
   <div class="principles">

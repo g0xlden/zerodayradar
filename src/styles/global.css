@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
-  --bg: #111412;
-  --surface: #191d1a;
-  --surface-raised: #20251f;
-  --line: #30372e;
-  --ink: #f1f2eb;
-  --muted: #a4aea1;
-  --accent: #c7ef83;
+  --bg: #15191f;
+  --surface: #1a1f25;
+  --surface-raised: #20252b;
+  --line: #3b3e43;
+  --ink: #f6ead5;
+  --muted: #b9b8b3;
+  --accent: #f1bd75;
   --danger: #ff9b87;
   --font: 'DM Sans Variable', system-ui, sans-serif;
   --display: 'Space Grotesk Variable', var(--font);
@@ -120,7 +120,10 @@ main:focus {
   letter-spacing: -0.05em;
   white-space: nowrap;
 }
-.brand svg,
+.brand img {
+  flex-shrink: 0;
+}
+
 .brand-accent {
   color: var(--accent);
 }
@@ -211,15 +214,15 @@ main:focus {
   border: 1px solid var(--accent);
   border-radius: 4px;
   background: var(--accent);
-  color: #182112;
+  color: #1a1f25;
   font-size: 0.8rem;
   font-weight: 650;
   white-space: nowrap;
   transition: background 0.15s;
 }
 .button:hover {
-  background: #daf5ae;
-  color: #15200f;
+  background: #f6cc91;
+  color: #15191f;
 }
 .text-link {
   font-size: 0.8rem;
@@ -232,12 +235,15 @@ main:focus {
   padding: 5px 15px 0;
   color: var(--accent);
 }
-.radar-graphic {
+.brand-graphic {
+  display: block;
+  height: auto;
   max-width: 355px;
   width: 100%;
-  opacity: 0.8;
+  border: 1px solid var(--line);
+  border-radius: 4px;
 }
-.radar-caption {
+.brand-caption {
   font-family: var(--display);
   font-size: 0.56rem;
   letter-spacing: 0.2em;
@@ -247,7 +253,7 @@ main:focus {
 .principles {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: #151915;
+  background: #1a1f25;
 }
 .principles > .shell {
   display: flex;
@@ -356,7 +362,7 @@ main:focus {
   color: var(--accent);
 }
 .kev-label {
-  color: #d6dcd2;
+  color: #e2dacd;
 }
 .featured-meta {
   display: flex;
@@ -405,7 +411,7 @@ main:focus {
   transition: border-color 0.15s;
 }
 .post-card:hover {
-  border-color: #58664b;
+  border-color: #776149;
 }
 .post-card h3 {
   margin: 20px 0 14px;
@@ -453,7 +459,7 @@ main:focus {
   padding: 36px;
   border: 1px solid var(--line);
   border-radius: 5px;
-  background: #171d15;
+  background: #20252b;
 }
 .glossary-callout .eyebrow {
   color: var(--accent);
@@ -470,7 +476,7 @@ main:focus {
 .button-outline {
   background: transparent;
   color: var(--accent);
-  border-color: #536640;
+  border-color: #776149;
 }
 .button-outline:hover {
   background: var(--accent);
@@ -488,7 +494,7 @@ main:focus {
 }
 .footer-top .brand {
   font-size: 1.2rem;
-  gap: 0;
+  gap: 10px;
 }
 .footer-top p {
   font-size: 0.75rem;
@@ -626,7 +632,7 @@ main:focus {
 .prose {
   line-height: 1.9;
   font-size: 0.98rem;
-  color: #d2d8ce;
+  color: #e2dacd;
   overflow-wrap: anywhere;
 }
 .prose h2 {
@@ -658,7 +664,7 @@ main:focus {
   margin: 24px 0;
   padding: 17px 22px;
   border-left: 2px solid var(--line);
-  background: #151915;
+  background: #1a1f25;
   font-size: 0.85rem;
   color: var(--muted);
 }
@@ -830,7 +836,7 @@ main:focus {
   margin-bottom: 20px;
 }
 .glossary-entry p {
-  color: #d2d8ce;
+  color: #e2dacd;
   font-size: 0.95rem;
   line-height: 1.9;
   margin-bottom: 16px;
@@ -965,7 +971,7 @@ main:focus {
     padding-inline: 0;
     margin-left: 10px;
   }
-  .radar-caption {
+  .brand-caption {
     font-size: 0.4rem;
   }
   .principles > .shell {
@@ -1056,7 +1062,7 @@ main:focus {
     opacity: 0.2;
     pointer-events: none;
   }
-  .radar-caption {
+  .brand-caption {
     display: none;
   }
   .hero-actions {
