@@ -1,7 +1,18 @@
 {
   "offset": 0,
-  "records": {},
-  "outbox": [],
+  "records": {
+    "cve-2026-123890": {
+      "format": "alerta",
+      "status": "pending"
+    }
+  },
+  "outbox": [
+    {
+      "text": "Alerta | VMware vCenter: CVE-2026-123890\n\nVMware vCenter: CVSS 9.8. En CISA KEV: se explota.",
+      "draft": "cve-2026-123890",
+      "draft_day": "2026-12-01"
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -12,7 +23,7 @@
       "CERT Polonia": 127918,
       "Emerging Threats": 586,
       "CINS": 15000,
-      "Tor exit nodes": 1262
+      "Tor exit nodes": 1263
     }
   }
 }
