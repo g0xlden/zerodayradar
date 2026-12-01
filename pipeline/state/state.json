@@ -16,14 +16,14 @@
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
-      "Spamhaus DROP IPv4": 1754,
+      "Spamhaus DROP IPv4": 1756,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41997,
-      "CERT Polonia": 127962,
-      "Emerging Threats": 586,
+      "PhishTank": 42017,
+      "CERT Polonia": 128140,
+      "Emerging Threats": 577,
       "CINS": 15000,
-      "Tor exit nodes": 1266
+      "Tor exit nodes": 1269
     }
   },
   "last_update": "2026-12-01"
