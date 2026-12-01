@@ -94,6 +94,8 @@ BOT should run `npm ci && npm run build` before publishing. An approved content 
 
 PRs run checks but **never deploy**. Only the deploy job has `pages: write` and `id-token: write`; other jobs have `contents: read`. Actions are pinned to verified commit SHAs. No personal token is required.
 
+BOT's Publish button dispatches `.github/workflows/deploy.yml` with `ref: main` after committing an approved Markdown post. The workflow supports `workflow_dispatch` with no inputs.
+
 ## Analytics and SEO
 
 The owner supplied the public GoatCounter site code **`g0xlden`**. `src/config.ts` controls it; set `goatCounterCode` to an empty string to disable analytics. The script uses `https://gc.zgo.at/count.js` and sends cookie-less page views to the configured GoatCounter endpoint. No analytics credentials are stored in the repo.
