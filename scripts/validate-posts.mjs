@@ -86,7 +86,7 @@ export function validatePost(text, filename) {
     }
     if (node.value) assertNoIndicators(node.value, filename);
     if (node.url) {
-      if (!/^#[a-z][a-z\d-]*$/i.test(node.url))
+      if (!/^#[\p{L}\p{N}][\p{L}\p{N}_-]*$/u.test(decodeURIComponent(node.url)))
         throw new Error(
           `${filename}: use sources for external links; only local fragment links are allowed in Markdown.`,
         );

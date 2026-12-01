@@ -12,6 +12,8 @@ sources:
     url: 'https://nvd.nist.gov/'
 ---
 
+[Ir a las acciones](#qué-hacer)
+
 ## Qué hacer
 
 Consulten las fuentes primarias antes de aplicar cambios.

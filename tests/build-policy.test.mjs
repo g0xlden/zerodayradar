@@ -41,6 +41,12 @@ test('builds work without editorial samples and reject invalid or unsafe posts',
       encoding: 'utf8',
     });
     assert.equal(valid.status, 0, valid.stderr + valid.stdout);
+    const rendered = await readFile(
+      join(sandbox, 'dist/posts/contract-fixture/index.html'),
+      'utf8',
+    );
+    assert.match(rendered, /id="qué-hacer"/u);
+    assert.match(rendered, /href="#(?:qué|qu%C3%A9)-hacer"/u);
     await writeFile(
       fixture,
       sample.replace('format: alerta', 'format: unsupported'),

@@ -134,11 +134,26 @@ test('defensive prose, versions, scores, aggregates and source links remain publ
   validatePost(
     markdown(
       valid,
-      'CVSS 9.8. FortiOS 7.0.17. 1.250 indicadores agregados.\n\n[Qué hacer](#que-hacer)',
+      'CVSS 9.8. FortiOS 7.0.17. 1.250 indicadores agregados.\n\n[Qué hacer](#qué-hacer)',
     ),
     'valid.md',
   );
   await validatePosts();
+});
+
+test('Spanish and encoded local fragments survive publication validation', () => {
+  for (const fragment of [
+    '#qué-hacer',
+    '#qu%C3%A9-hacer',
+    '#análisis',
+    '#2025-prioridades',
+  ])
+    assert.doesNotThrow(() =>
+      validatePost(
+        markdown(valid, `## Qué hacer\n\n[Acciones](${fragment})`),
+        'spanish.md',
+      ),
+    );
 });
 
 test('technical terms link their first occurrence to base-aware glossary entries', () => {
