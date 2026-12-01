@@ -17,6 +17,7 @@ def test_alert_contract_and_intent(cve, settings, day):
         vendors=["Cisco"], severity="critica", kev=False, sources=draft.sources,
     )
     assert f"> {cve['description']}" in body
+    assert "http://" not in body and "https://" not in body
     assert body.strip().endswith(ACTION)
     intent = urlsplit(draft.intent(settings))
     assert (intent.netloc, intent.path) == ("x.com", "/intent/post")
@@ -76,7 +77,10 @@ def test_radar_uses_top_ten_weekly_and_aggregate_counts(cve, settings, day):
     "http://nvd.nist.gov/vuln/detail/CVE-2025-12345", "//example.test/p",
     "evil-site.com", "sub.example.org", "EVIL-SITE.COM", "asp.net", "sub.ASP.NET",
     "ASP.NET/path", "https://ASP.NET/", "https://nvd.nist.gov/?next=ASP.NET",
-    "ASP.NET:443", "user@ASP.NET", "ASP[.]NET", "evil-site[.]com", "hxxps://evil-site[.]com",
+    "ASP.NET:443", "user@ASP.NET", "ASP[.]NET", "ASP(.)NET", "evil-site[.]com",
+    "evil-site(.)com", "hxxps://evil-site[.]com", "hxxps[:]//evil-site[.]com",
+    "https%253A%252F%252Fexample.org", "evil\u200bsite.com", "evil\uff0ecom",
+    "a" * 32, "a" * 40, "a" * 64, "a" * 128,
 ])
 def test_generator_rejects_raw_iocs(cve, settings, day, value):
     cve["description"] += f" The description mentions {value}."

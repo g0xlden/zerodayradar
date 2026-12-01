@@ -136,11 +136,26 @@ test('defensive prose, versions, scores, aggregates and source links remain publ
   validatePost(
     markdown(
       valid,
-      'CVSS 9.8. FortiOS 7.0.17. 1.250 indicadores agregados.\n\n[Qué hacer](#qué-hacer)',
+      'CVSS 9.8. FortiOS 7.0.17. ASP.NET Core, Node.js y Vue.js. 1.250 indicadores agregados.\n\n[Qué hacer](#qué-hacer)',
     ),
     'valid.md',
   );
   await validatePosts();
+});
+
+test('recognized product names still block lowercase, defanged, subdomain, email and URL forms', () => {
+  for (const value of [
+    'asp.net',
+    'sub.ASP.NET',
+    'ASP.NET/path',
+    'https://ASP.NET/',
+    'ASP.NET:443',
+    'user@ASP.NET',
+    'ASP[.]NET',
+    'ASP(.)NET',
+  ]) {
+    assert.throws(() => assertNoIndicators(value, 'test'), value);
+  }
 });
 
 test('Spanish and encoded local fragments survive publication validation', () => {

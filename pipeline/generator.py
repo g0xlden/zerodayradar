@@ -33,6 +33,10 @@ class Draft:
     def markdown(self, day, settings):
         if self.format not in FORMATS:
             raise ValueError("Invalid publication format")
+        if not self.title.strip() or len(self.title.strip()) > 160:
+            raise UnsafeContent("Title exceeds blog limit")
+        if not self.summary.strip() or len(self.summary.strip()) > 360:
+            raise UnsafeContent("Summary exceeds blog limit")
         frontmatter = dict(
             title=self.title, date=day.isoformat(), format=self.format, summary=self.summary,
             cves=self.cves, vendors=self.vendors, severity=self.severity, kev=self.kev,
@@ -130,8 +134,8 @@ def sources(cves):
     ]
 
 
-def glossary(settings):
-    return f"[Glosario de CVE, CVSS, KEV e IOC]({settings.blog_url(settings.glossary_path)})."
+def glossary():
+    return "Consulten las definiciones de CVE, CVSS, KEV e IOC en el glosario."
 
 
 def check_row(row, settings):
@@ -170,7 +174,7 @@ def alert(row, vendors, product, settings, day):
         f"{escape(summary)}\n\n{impact} "
         "Consulten las versiones afectadas en el aviso del fabricante.\n\n"
         f"Descripción de NVD (extracto en inglés):\n\n{quote}\n\n"
-        f"{glossary(settings)}\n\n## Qué hacer\n\n{action}"
+        f"{glossary()}\n\n## Qué hacer\n\n{action}"
     )
     x_text = x_template(
         f"ALERTA | {product}: {cve} (CVSS {score})",
@@ -223,7 +227,7 @@ def radar(snapshot, settings, day, baseline):
         "\n".join(lines) or "No hay CVEs disponibles para esta semana.",
         "## Indicadores agregados por fuente",
         "\n".join(trends) or "No hay conteos disponibles.",
-        glossary(settings), f"## Qué hacer\n\n{RADAR_ACTION}",
+        glossary(), f"## Qué hacer\n\n{RADAR_ACTION}",
     ))
     context = summary + ("\nPrioridad LATAM:\n" + "\n".join(top[:2]) if top else "")
     x_text = x_template(
