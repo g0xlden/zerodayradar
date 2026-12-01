@@ -117,6 +117,8 @@ test('standard IOC digests, including SHA-512, cannot reach public metadata or p
 test('Markdown destinations, HTML and embedded media cannot hide indicators or executable content', () => {
   for (const body of [
     '[Fuente](https://example.org)',
+    '[Acciones](%23qu%C3%A9-hacer)',
+    '[Acciones](%23qué-hacer)',
     '[Fuente][ref]\n\n[ref]: https://example.org',
     '<https://example.org>',
     '<script>alert(1)</script>',
