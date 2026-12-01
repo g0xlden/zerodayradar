@@ -13,6 +13,8 @@ CVE_ID = re.compile(r"CVE-\d{4}-\d{4,}")
 ACTION = "Si usan el producto, apliquen la actualización de seguridad del fabricante."
 RADAR_ACTION = "Prioricen las actualizaciones de productos afectados."
 RADAR_PERIOD = timedelta(days=7)
+MONTHS_ES = ("enero", "febrero", "marzo", "abril", "mayo", "junio",
+             "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
 FORMATS = ("alerta", "radar", "analisis")
 
 
@@ -105,18 +107,32 @@ def x_length(value):
     )
 
 
+def x_copy(head, context, action, link, hashtags):
+    return "\n\n".join(
+        part for part in (head, context, action, f"{link}\n{' '.join(hashtags)}") if part
+    )
+
+
 def x_template(head, context, product_names, action, link, hashtags):
     def render():
-        return "\n\n".join(
-            part for part in (head, context, action, f"{link}\n{' '.join(hashtags)}") if part
-        )
+        return x_copy(head, context, action, link, hashtags)
 
-    if x_length(render()) > 280:
-        context = ""
-    if x_length(render()) > 280:
+    result = render()
+    if x_length(result) <= 280:
+        return result
+    context = ""
+    shortened = x_length(render()) > 280
+    if shortened:
         for product, short in product_names:
             head = head.replace(product + ":", short + ":", 1)
-    if x_length(render()) > 280 and len(hashtags) > 1:
+    duplicate = next((
+        f"#{vendor}" for product, vendor in product_names
+        if f"#{vendor}" in hashtags
+        and re.search(rf"(?<!\w){re.escape(vendor)}(?!\w)", vendor if shortened else product, re.I)
+    ), None)
+    if duplicate and len(hashtags) > 1:
+        hashtags = [tag for tag in hashtags if tag != duplicate]
+    elif x_length(render()) > 280 and len(hashtags) > 1:
         hashtags = hashtags[:-1]
     result = render()
     if x_length(result) > 280:
@@ -148,6 +164,13 @@ def check_row(row, settings):
     return quote
 
 
+def x_impact(description, fallback):
+    if re.search(r"\b(?:contains|has|includes) an authentication bypass vulnerability\b",
+                 description, re.I) and not re.search(r"\b(?:no|not|never|without)\b", description, re.I):
+        return "La falla permite eludir la autenticación."
+    return fallback
+
+
 def alert(row, vendors, product, settings, day):
     description = check_row(row, settings)
     cve = row["id"]
@@ -155,6 +178,7 @@ def alert(row, vendors, product, settings, day):
     score = score_text(row)
     kev = {True: "En CISA KEV: se explota.", False: "Sin explotación conocida según CISA KEV.",
            None: "Estado en CISA KEV no disponible."}[row["kev"]]
+    x_kev = "Sin explotación conocida." if row["kev"] is False else kev
     title = f"Alerta | {product}: {cve}"
     summary = f"{product}: CVSS {score}. {kev}"
     references = sources([cve])
@@ -178,7 +202,7 @@ def alert(row, vendors, product, settings, day):
     )
     x_text = x_template(
         f"ALERTA | {product}: {cve} (CVSS {score})",
-        f"{impact} {kev}",
+        f"{x_impact(description, impact)} {x_kev}",
         [(product, vendors[0])], f"Qué hacer: {action}", settings.post_url(slug, "x"),
         [f"#{vendors[0]}", "#CVE", "#ciberseguridad"],
     )
@@ -191,6 +215,39 @@ def alert(row, vendors, product, settings, day):
 
 def radar_window(day):
     return day - RADAR_PERIOD, day - timedelta(days=1)
+
+
+def radar_x_title(start, end):
+    first = str(start.day)
+    if (start.year, start.month) != (end.year, end.month):
+        first += f" de {MONTHS_ES[start.month - 1]}"
+    if start.year != end.year:
+        first += f" de {start.year}"
+    return f"Radar semanal | {first} al {end.day} de {MONTHS_ES[end.month - 1]} de {end.year}"
+
+
+def radar_x_text(start, end, summary, highlights, link):
+    head = radar_x_title(start, end)
+    cta = "Top 10 y qué hacer:"
+    hashtags = ["#ZeroDayRadar", "#LATAM"]
+    for action, product_field, tags in (
+        (f"{RADAR_ACTION} {cta}", "product", hashtags),
+        (cta, "product", hashtags),
+        (cta, "vendor", hashtags),
+        (cta, None, hashtags),
+        (cta, None, hashtags[:-1]),
+    ):
+        context = summary
+        if highlights:
+            lines = [
+                f"- {item['cve']}{', ' + item[product_field] if product_field else ''} ({item['score']})"
+                for item in highlights
+            ]
+            context = "\n".join([f"{summary} Prioridad LATAM:", *lines])
+        result = x_copy(head, context, action, link, tags)
+        if x_length(result) <= 280:
+            return result
+    raise UnsafeContent("X template exceeds 280 weighted characters")
 
 
 def radar(snapshot, settings, day, baseline):
@@ -215,8 +272,8 @@ def radar(snapshot, settings, day, baseline):
         cvss = score_text(row)
         kev_label = {True: " · en CISA KEV", False: "", None: " · estado KEV sin datos"}[row["kev"]]
         lines.append(f"- {row['id']}, {escape(product)} (CVSS {cvss}){kev_label}")
-        if matches:
-            top.append(f"- {row['id']}, {product} ({cvss})")
+        if matches and len(top) < 2:
+            top.append(dict(cve=row["id"], product=product, vendor=matches[0], score=cvss))
     cves = [row["id"] for row in rows]
     trends = []
     for name, count in sorted(snapshot.counts.items()):
@@ -229,11 +286,7 @@ def radar(snapshot, settings, day, baseline):
         "\n".join(trends) or "No hay conteos disponibles.",
         glossary(), f"## Qué hacer\n\n{RADAR_ACTION}",
     ))
-    context = summary + ("\nPrioridad LATAM:\n" + "\n".join(top[:2]) if top else "")
-    x_text = x_template(
-        title, context, [], f"{RADAR_ACTION} Top 10 y qué hacer:",
-        settings.post_url(slug, "x"), ["#ZeroDayRadar", "#LATAM"],
-    )
+    x_text = radar_x_text(start, end, summary, top, settings.post_url(slug, "x"))
     biggest = rows[0]["cvss"] if rows else None
     draft = Draft(slug, title, summary, "radar", cves, list(dict.fromkeys(vendors)),
                   severity(biggest), any(row["kev"] is True for row in rows),
