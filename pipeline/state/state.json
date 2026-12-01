@@ -3,16 +3,11 @@
   "records": {
     "cve-2026-123890": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-01"
     }
   },
-  "outbox": [
-    {
-      "text": "Alerta | VMware vCenter: CVE-2026-123890\n\nVMware vCenter: CVSS 9.8. En CISA KEV: se explota.",
-      "draft": "cve-2026-123890",
-      "draft_day": "2026-12-01"
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
