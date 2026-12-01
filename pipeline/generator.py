@@ -141,20 +141,16 @@ def x_template(head, context, product_names, action, link, hashtags, *, kev="", 
     return result
 
 
-def minimal_alert_x_copy(head, short_head, action, link):
-    def render(text):
-        return x_copy(head, "", text, link, [])
-
-    if x_length(render("Qué hacer: …")) > 280:
-        head = short_head
-    if x_length(render(action)) <= 280:
-        return render(action)
-    words = []
-    for word in action.split():
-        if x_length(render(" ".join([*words, word, "…"]))) > 280:
-            break
-        words.append(word)
-    return render(" ".join([*words, "…"]))
+def minimal_alert_x_copy(head, short_head, action, link, kev):
+    result = x_copy(head, kev, action, link, [])
+    if x_length(result) <= 280:
+        return result
+    generic_action = f"Qué hacer: {ACTION}"
+    for title in (head, short_head):
+        result = x_copy(title, kev, generic_action, link, [])
+        if x_length(result) <= 280:
+            return result
+    return x_copy("ALERTA", kev, generic_action, link, [])
 
 
 def escape(value):
@@ -196,7 +192,8 @@ def alert(row, vendors, product, settings, day):
     kev = {True: "En CISA KEV: se explota.", False: "Sin explotación conocida según CISA KEV.",
            None: "Estado en CISA KEV no disponible."}[row["kev"]]
     x_kev = "Sin explotación conocida." if row["kev"] is False else kev
-    compact_kev = {True: "En CISA KEV.", False: "No consta explotación.", None: ""}[row["kev"]]
+    compact_kev = {True: "En CISA KEV.", False: "No figura en CISA KEV.",
+                   None: "CISA KEV: sin datos."}[row["kev"]]
     title = f"Alerta | {product}: {cve}"
     summary = f"{product}: CVSS {score}. {kev}"
     references = sources([cve])
@@ -227,7 +224,7 @@ def alert(row, vendors, product, settings, day):
             x_link, [f"#{vendors[0]}", "#CVE", "#ciberseguridad"], kev=x_kev, compact_kev=compact_kev,
         )
     except XCopyTooLong:
-        x_text = minimal_alert_x_copy(x_head, f"ALERTA | {cve} (CVSS {score})", x_action, x_link)
+        x_text = minimal_alert_x_copy(x_head, f"ALERTA | {cve} (CVSS {score})", x_action, x_link, compact_kev)
     draft = Draft(slug, title, summary, "alerta", [cve], vendors, severity(row["cvss"]),
                   row["kev"] is True, references, body, x_text)
     draft.markdown(day, settings)

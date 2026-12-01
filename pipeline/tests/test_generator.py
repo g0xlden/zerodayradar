@@ -188,7 +188,7 @@ def test_verified_remediation_must_have_safe_advisory(cve, settings, day):
 
 @pytest.mark.parametrize(("kev", "status"), [
     (True, "En CISA KEV."),
-    (False, "No consta explotación."),
+    (False, "No figura en CISA KEV."),
 ])
 def test_alert_x_keeps_long_reviewed_remediation_and_kev(cve, settings, day, kev, status):
     action = (

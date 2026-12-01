@@ -14,7 +14,7 @@ import feeds
 import run
 from analytics import GoatCounter, published_paths
 from feeds import Snapshot
-from generator import x_length
+from generator import ACTION, x_length
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram, TelegramError
 
@@ -116,13 +116,17 @@ def test_decision_persists_offset_and_is_idempotent(tmp_path, cve, settings, day
     assert not Store(tmp_path).data["outbox"]
 
 
-def test_x_overflow_preserves_full_blog_post_and_delivers_minimal_intent(tmp_path, cve, settings, day):
+@pytest.mark.parametrize(("kev", "status"), [
+    (True, "En CISA KEV."),
+    (False, "No figura en CISA KEV."),
+    (None, "CISA KEV: sin datos."),
+])
+def test_x_overflow_preserves_full_blog_post_and_delivers_minimal_intent(tmp_path, cve, settings, day, kev, status):
     action = (
-        "Actualicen la versión y verifiquen el servicio. "
-        "Consulten el aviso del fabricante antes de volver a habilitar el acceso externo. "
-        "Si aún no pueden aplicar el parche, limiten el acceso a la red de confianza. "
-        "Revisen que las restricciones sigan activas hasta completar la actualización. "
-        "Confirmen con el equipo responsable que todos los equipos tengan la corrección."
+        "Vuelvan a habilitar el acceso externo tras actualizar los equipos, confirmar con el "
+        "equipo responsable que las restricciones siguen activas, consultar el aviso del "
+        "fabricante para verificar que todos los sistemas afectados tienen la corrección, "
+        "y comprobar el estado del servicio, pero solo si terminó la auditoría de acceso."
     )
     settings.allowed_hosts.add("www.cisco.com")
     settings.remediations[cve["id"]] = {"action": action, "url": "https://www.cisco.com/advisory"}
@@ -130,7 +134,7 @@ def test_x_overflow_preserves_full_blog_post_and_delivers_minimal_intent(tmp_pat
     telegram = Mock(spec=Telegram)
     telegram.chat_id = 7
     slug = cve["id"].lower()
-    draft_batch(store, settings, Snapshot(cves=[cve]), day)
+    draft_batch(store, settings, Snapshot(cves=[dict(cve, kev=kev)]), day)
     telegram.updates.return_value = [event(1, "pubx", slug)]
     inbox(store, telegram, settings, day)
 
@@ -142,10 +146,11 @@ def test_x_overflow_preserves_full_blog_post_and_delivers_minimal_intent(tmp_pat
     reply = telegram.send.call_args.args[0]
     intent = next(line for line in reply.splitlines() if line.startswith("https://x.com/intent/post?"))
     copy = parse_qs(urlsplit(intent).query)["text"][0]
-    head, preview, link = copy.split("\n\n")
+    head, kev_status, preview, link = copy.split("\n\n")
     assert head.startswith("ALERTA | Cisco:")
-    assert preview.startswith("Qué hacer: Actualicen la versión y verifiquen el servicio.")
-    assert preview.endswith("…")
+    assert kev_status == status
+    assert preview == f"Qué hacer: {ACTION}"
+    assert "Vuelvan a habilitar" not in copy
     assert link == settings.post_url(slug, "x")
     assert x_length(copy) <= 280
 
