@@ -10,12 +10,14 @@ interface Props {
   description?: string;
   article?: boolean;
   date?: Date;
+  noindex?: boolean;
 }
 const {
   title,
   description = site.description,
   article = false,
   date,
+  noindex = false,
 } = Astro.props;
 const fullTitle = title
   ? `${title} · ${site.name}`
@@ -43,7 +45,13 @@ if (code && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code))
     <meta name="theme-color" content="#15191f" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={canonical} />
+      )
+    }
     <link rel="icon" type="image/svg+xml" href={path('favicon.svg')} />
     <link
       rel="icon"
@@ -63,7 +71,7 @@ if (code && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code))
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
