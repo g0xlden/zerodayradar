@@ -57,12 +57,12 @@ class Store:
         self.data["deploy_pending"] = True
 
 
-def draft_batch(store, settings, snapshot, day, dry_run=False):
+def draft_batch(store, settings, snapshot, day, dry_run=False, *, cve=None):
     history = store.data["counts"]
     last_week = day - timedelta(days=7)
     baseline = next((history[key] for key in sorted(history, reverse=True)
                      if str(last_week - timedelta(days=6)) <= key <= str(last_week)), {})
-    drafts, warnings = candidates(snapshot, settings, day, baseline)
+    drafts, warnings = candidates(snapshot, settings, day, baseline, cve=cve)
     combined = snapshot.warnings + warnings
     if combined:
         message = "Avisos de ZeroDayRadar\n\n" + "\n".join(combined)

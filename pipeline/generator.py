@@ -243,14 +243,20 @@ def radar(snapshot, settings, day, baseline):
     return draft
 
 
-def candidates(snapshot, settings, day, baseline):
+def candidates(snapshot, settings, day, baseline, *, cve=None):
     warnings = []
     start = day - timedelta(days=settings.alert_days - 1)
     ranked = []
-    for row in snapshot.cves:
+    rows = [row for row in snapshot.cves if row["id"] == cve] if cve else snapshot.cves
+    if cve and not rows:
+        return [], [f"No se encontró {cve} en el informe de ThreatPulse-IOC."]
+    for row in rows:
         vendors, product = describe(row, snapshot, settings)
-        if (start.isoformat() <= row["published"][:10] <= day.isoformat()
-                and vendors and (row["kev"] or (row["cvss"] or 0) >= settings.alert_min_cvss)):
+        if cve and not vendors:
+            return [], [f"{cve} no coincide con la lista de vigilancia."]
+        recent = start.isoformat() <= row["published"][:10] <= day.isoformat()
+        critical = row["kev"] or (row["cvss"] or 0) >= settings.alert_min_cvss
+        if vendors and (cve or (recent and critical)):
             ranked.append((priority(row, vendors), row, vendors, product))
     drafts = []
     for _, row, vendors, product in sorted(ranked, key=lambda item: item[0]):
@@ -258,7 +264,7 @@ def candidates(snapshot, settings, day, baseline):
             drafts.append(alert(row, vendors, product, settings, day))
         except UnsafeContent:
             warnings.append("Se omitió una alerta por la regla de contenido público seguro.")
-    if day.weekday() == 6:
+    if not cve and day.weekday() == 6:
         try:
             drafts.append(radar(snapshot, settings, day, baseline))
         except UnsafeContent:
