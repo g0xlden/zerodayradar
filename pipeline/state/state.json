@@ -8,16 +8,11 @@
     },
     "cve-2026-108044": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-01"
     }
   },
-  "outbox": [
-    {
-      "text": "Alerta | Windows: CVE-2026-108044\n\nWindows: CVSS 9.3. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-108044",
-      "draft_day": "2026-12-01"
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
