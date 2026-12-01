@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFile, unlink, readFile, mkdtemp, cp, rm } from 'node:fs/promises';
+import { writeFile, readFile, mkdtemp, mkdir, cp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-test('real builds reject an invalid contract and direct Astro builds cannot bypass the IOC guard', async () => {
+test('builds work without editorial samples and reject invalid or unsafe posts', async () => {
   // Isolate fixtures from the real collection and concurrent unit/UI tests.
   const sandbox = await mkdtemp(join(tmpdir(), 'zerodayradar-build-'));
   const { symlink } = await import('node:fs/promises');
@@ -27,14 +27,20 @@ test('real builds reject an invalid contract and direct Astro builds cannot bypa
       join(sandbox, 'node_modules'),
       'dir',
     );
-    const fixture = join(sandbox, 'src/content/posts/invalid-fixture.md');
+    const postsDirectory = join(sandbox, 'src/content/posts');
+    await rm(postsDirectory, { recursive: true });
+    await mkdir(postsDirectory);
+    const fixture = join(postsDirectory, 'contract-fixture.md');
     const sample = await readFile(
-      new URL(
-        '../src/content/posts/fortios-cve-2024-55591.md',
-        import.meta.url,
-      ),
+      new URL('./fixtures/valid-post.md', import.meta.url),
       'utf8',
     );
+    await writeFile(fixture, sample);
+    const valid = spawnSync('npm', ['run', 'build'], {
+      cwd: sandbox,
+      encoding: 'utf8',
+    });
+    assert.equal(valid.status, 0, valid.stderr + valid.stdout);
     await writeFile(
       fixture,
       sample.replace('format: alerta', 'format: unsupported'),
@@ -45,7 +51,6 @@ test('real builds reject an invalid contract and direct Astro builds cannot bypa
     });
     assert.notEqual(invalid.status, 0);
     assert.match(invalid.stderr + invalid.stdout, /format/);
-    await unlink(fixture);
     await writeFile(fixture, sample + '\nA raw indicator: 192.0.2.1\n');
     const unsafe = spawnSync('npx', ['--no-install', 'astro', 'build'], {
       cwd: sandbox,
