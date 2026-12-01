@@ -22,7 +22,8 @@ flowchart TD
 ## Decisiones
 
 - **Sondeo en lugar de webhook.** getUpdates y cron no requieren un endpoint
-  público ni mantenimiento continuo. Se persiste el último update_id procesado
+  público ni mantenimiento continuo. El sondeo se programa en los minutos
+  07, 22, 37 y 52 de cada hora (UTC). Se persiste el último update_id procesado
   más uno y se comprueba que el clic provenga del chat configurado. El estado
   compartido evita publicar dos veces, aunque Telegram repita un clic.
 - **Confirmación después del commit.** Un push con GITHUB_TOKEN no inicia
