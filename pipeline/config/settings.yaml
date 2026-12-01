@@ -3,5 +3,8 @@ post_path: posts/{slug}/
 glossary_path: glosario/
 alert_days: 3
 alert_min_cvss: 9.0
-allowed_hosts: []
+allowed_hosts:
+  - msrc.microsoft.com
+  - www.first.org
+  - www.fortiguard.com
 remediations: {}

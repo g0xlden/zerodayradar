@@ -85,6 +85,8 @@ The three seed posts are **clearly labeled historical editorial examples**, not 
 
 BOT should run `npm ci && npm run build` before publishing. Editorial Markdown is exempt from Prettier: validation and rendering, not whitespace style, gate publication. An approved content commit on `main` triggers the same checks and a full redeploy. A failure preserves the previous live artifact. `pipeline/` is excluded from content loading, lint, formatting, TypeScript checks and the deployment artifact; pipeline-only changes do not trigger the blog workflow.
 
+New official source hosts must also be approved in the pipeline's editorial allowlist, as documented in [its setup guide](pipeline/README.md). Its independent CI scan applies to all published Markdown. The sample articles use the configured FIRST, Fortinet PSIRT and Microsoft advisory hosts in addition to NVD and CISA.
+
 ## Pages deployment
 
 1. In [repository Settings → Pages](https://github.com/g0xlden/zerodayradar/settings/pages), select **GitHub Actions** under **Build and deployment → Source** (the owner has enabled this).
