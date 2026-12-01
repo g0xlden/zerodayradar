@@ -83,7 +83,7 @@ The three seed posts are **clearly labeled historical editorial examples**, not 
 - Use Spanish headings and prose, **ustedes**, a sober tone, full dates such as “14 de enero de 2025”, and CVSS decimals with a point. Finish every post with concrete “Qué hacer” guidance. Do not publish exploitation steps or unverified regional-impact claims.
 - The guard enforces a conservative publication policy, not feed licensing or editorial truth. A person must verify every source, score, KEV status, version and recommendation. Paraphrase in Spanish; if quoting the official NVD description, retain the original English and attribute it.
 
-BOT should run `npm ci && npm run build` before publishing. An approved content commit on `main` triggers the same checks and a full redeploy. A failure preserves the previous live artifact. `pipeline/` is excluded from content loading, lint, formatting, TypeScript checks and the deployment artifact; pipeline-only changes do not trigger the blog workflow.
+BOT should run `npm ci && npm run build` before publishing. Editorial Markdown is exempt from Prettier: validation and rendering, not whitespace style, gate publication. An approved content commit on `main` triggers the same checks and a full redeploy. A failure preserves the previous live artifact. `pipeline/` is excluded from content loading, lint, formatting, TypeScript checks and the deployment artifact; pipeline-only changes do not trigger the blog workflow.
 
 ## Pages deployment
 
