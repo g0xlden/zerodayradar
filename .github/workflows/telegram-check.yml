@@ -1,0 +1,57 @@
+name: Telegram credential check
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/telegram-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  telegram:
+    name: Telegram
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify the bot and send a message to the configured chat
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for secret in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+            if [[ -z "${!secret}" ]]; then
+              printf '::error::Missing repository secret %s\n' "$secret"
+              missing=1
+            fi
+          done
+          if (( missing )); then
+            exit 1
+          fi
+
+          response="$(mktemp)"
+          trap 'rm -f "$response"' EXIT
+          telegram() {
+            local method="$1" status
+            shift
+            if ! status="$(curl -q -fsS --globoff --max-time 20 \
+                --output "$response" --write-out '%{http_code}' \
+                "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/$method" "$@" 2>/dev/null)"; then
+              printf '::error::Telegram %s failed (HTTP %s)\n' "$method" "${status:-000}"
+              return 1
+            fi
+            if ! python3 -c 'import json, sys; sys.exit(json.load(sys.stdin).get("ok") is not True)' \
+                < "$response" 2>/dev/null; then
+              printf '::error::Telegram %s did not return ok (HTTP %s)\n' "$method" "$status"
+              return 1
+            fi
+            printf 'Telegram %s: ok (HTTP %s)\n' "$method" "$status"
+          }
+
+          telegram getMe
+          telegram sendMessage \
+            --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
+            --data-urlencode "text=ZeroDayRadar: verificación de secrets OK (GitHub Actions)."

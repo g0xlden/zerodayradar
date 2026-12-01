@@ -15,6 +15,7 @@ needs no paid services; X uses a Web Intent, not an API.
    **TELEGRAM_BOT_TOKEN** and **TELEGRAM_CHAT_ID**. Use a one-person chat if
    only one person should approve: any member of the configured chat can click.
    Do not configure a webhook or another poller for this bot.
+   Run **Telegram credential check** from Actions to verify both secrets and receive a test message.
 2. In the Astro repository, enable Pages via GitHub Actions. The Pages
    workflow must accept workflow_dispatch on the default branch and deploy
    the newest commit there. By default it is deploy.yml; set the repository
