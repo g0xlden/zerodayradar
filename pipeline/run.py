@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 from config import ROOT, Settings
 from feeds import collect
-from generator import RADAR_PERIOD
+from generator import CVE_ID, RADAR_PERIOD
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram, TelegramError
 
@@ -14,9 +14,12 @@ def main():
     parser.add_argument("command", choices=("draft", "inbox", "flush", "deploy-status",
                                             "deploy-dispatched"))
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--cve", type=str.upper, help="Draft one CVE from the last 30 days.")
     args = parser.parse_args()
     if args.dry_run and args.command != "draft":
         parser.error("--dry-run is available only for draft")
+    if args.cve is not None and (args.command != "draft" or not CVE_ID.fullmatch(args.cve)):
+        parser.error("--cve requires a valid CVE ID and the draft command")
     store = Store(ROOT)
     settings = Settings.load()
     day = datetime.now(UTC).date()
@@ -27,9 +30,11 @@ def main():
         store.save()
     elif args.command == "draft":
         days = settings.alert_days
-        if day.weekday() == 6:
+        if args.cve:
+            days = 30
+        elif day.weekday() == 6:
             days = max(days, RADAR_PERIOD.days + 1)
-        draft_batch(store, settings, collect(days), day, args.dry_run)
+        draft_batch(store, settings, collect(days), day, args.dry_run, cve=args.cve)
         if not args.dry_run:
             store.save()
     else:

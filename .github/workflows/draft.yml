@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 11,23 * * *'
   workflow_dispatch:
+    inputs:
+      cve:
+        description: Optional CVE ID to draft from the last 30 days
+        type: string
+        required: false
 
 permissions:
   actions: write
@@ -14,6 +19,7 @@ jobs:
     uses: ./.github/workflows/pipeline.yml
     with:
       mode: draft
+      cve: ${{ inputs.cve }}
     secrets:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

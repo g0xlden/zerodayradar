@@ -5,6 +5,9 @@ on:
       mode:
         required: true
         type: string
+      cve:
+        required: false
+        type: string
     secrets:
       TELEGRAM_BOT_TOKEN:
         required: true
@@ -38,6 +41,7 @@ jobs:
       - name: Persist state, dispatch deploy, and deliver Telegram messages
         env:
           MODE: ${{ inputs.mode }}
+          DRAFT_CVE: ${{ inputs.cve }}
           BRANCH: ${{ github.event.repository.default_branch }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -70,7 +74,11 @@ jobs:
             return 1
           }
 
-          python pipeline/run.py "$MODE"
+          args=("$MODE")
+          if [[ -n "$DRAFT_CVE" ]]; then
+            args+=(--cve "$DRAFT_CVE")
+          fi
+          python pipeline/run.py "${args[@]}"
           persist "Apply ZeroDayRadar $MODE updates"
           if [[ "$(python pipeline/run.py deploy-status)" == true ]]; then
             gh workflow run "$DEPLOY_WORKFLOW" --ref "$BRANCH"

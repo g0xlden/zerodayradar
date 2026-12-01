@@ -10,6 +10,7 @@ from threatpulse.http import FetchError
 from threatpulse.sources import IOC_SOURCES, KEV
 
 import feeds
+import run
 from analytics import GoatCounter, published_paths
 from feeds import Snapshot
 from publishing import Store, draft_batch, flush, inbox
@@ -21,6 +22,49 @@ def event(num, action, slug, chat=7):
         id=f"callback-{num}", data=f"{action}:{slug}",
         message=dict(message_id=11, chat=dict(id=chat)),
     ))
+
+
+def test_manual_cve_uses_normal_queue_and_buttons(tmp_path, cve, settings, day):
+    store = Store(tmp_path)
+    target = dict(cve, published="2025-02-28", cvss=6.0, kev=False)
+    other = dict(cve, id="CVE-2025-54321")
+    snapshot = Snapshot(cves=[other, target])
+    sunday = day.replace(day=9)
+    draft_batch(store, settings, snapshot, sunday, cve=target["id"])
+    slug = target["id"].lower()
+    assert list(store.data["records"]) == [slug]
+    telegram = Mock(spec=Telegram)
+    telegram.chat_id = 7
+    assert flush(store, telegram, settings, sunday)
+    buttons = telegram.send.call_args.kwargs["reply_markup"]["inline_keyboard"][0]
+    assert [button["text"] for button in buttons] == ["Publicar", "Publicar + X", "Descartar"]
+    draft_batch(store, settings, snapshot, sunday, cve=target["id"])
+    assert store.data["outbox"] == []
+    telegram.updates.return_value = [event(1, "dis", slug)]
+    inbox(store, telegram, settings, sunday)
+    assert flush(store, telegram, settings, sunday)
+    draft_batch(store, settings, snapshot, sunday, cve=target["id"])
+    assert store.data["records"][slug]["status"] == "discarded"
+    assert store.data["outbox"] == []
+
+
+def test_manual_cve_cli_uses_extended_lookback(monkeypatch, tmp_path, cve, settings):
+    collect = Mock(return_value=Snapshot(cves=[cve]))
+    monkeypatch.setattr(run, "collect", collect)
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    monkeypatch.setattr(run.Settings, "load", lambda: settings)
+    monkeypatch.setattr(run.sys, "argv", ["run.py", "draft", "--cve", cve["id"].lower()])
+    assert run.main() == 0
+    collect.assert_called_once_with(30)
+    assert Store(tmp_path).draft_path(cve["id"].lower()).is_file()
+
+
+@pytest.mark.parametrize(("command", "identifier"), [("inbox", "CVE-2025-12345"), ("draft", "invalid")])
+def test_manual_cve_cli_rejects_wrong_command_or_invalid_id(monkeypatch, command, identifier):
+    monkeypatch.setattr(run.sys, "argv", ["run.py", command, "--cve", identifier])
+    with pytest.raises(SystemExit) as error:
+        run.main()
+    assert error.value.code == 2
 
 
 @pytest.mark.parametrize("action", ["pub", "pubx", "dis"])

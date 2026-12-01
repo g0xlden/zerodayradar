@@ -51,6 +51,18 @@ def test_watchlist_and_priority(cve, settings, day):
     assert candidates(Snapshot(), settings, day, {}) == ([], [])
 
 
+@pytest.mark.parametrize(("description", "warning"), [
+    (None, "No se encontró"),
+    ("Unlisted Router contains a flaw.", "no coincide con la lista de vigilancia"),
+    ("Cisco contains a vulnerability at bad.example.", "regla de contenido público seguro"),
+])
+def test_manual_cve_keeps_publication_guards(cve, settings, day, description, warning):
+    rows = [dict(cve, description=description)] if description else []
+    drafts, warnings = candidates(Snapshot(cves=rows), settings, day, {}, cve=cve["id"])
+    assert drafts == []
+    assert len(warnings) == 1 and warning in warnings[0]
+
+
 def test_radar_uses_top_ten_weekly_and_aggregate_counts(cve, settings, day):
     sunday = day.replace(day=9)
     rows = [dict(cve, id=f"CVE-2025-{10000 + index}", cvss=float(index) / 2,
