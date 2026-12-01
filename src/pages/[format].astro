@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { formats } from '../config';
+import { getPosts, path } from '../lib/posts';
+export function getStaticPaths() {
+  return Object.keys(formats).map((format) => ({ params: { format } }));
+}
+const format = Astro.params.format as keyof typeof formats;
+const info = formats[format];
+const posts = (await getPosts()).filter((post) => post.data.format === format);
+---
+
+<Base title={info.plural} description={info.description}>
+  <div class="shell page-section">
+    <a class="back-link" href={path()}>← Inicio</a><header class="page-heading">
+      <p class="eyebrow">
+        PUBLICACIONES / {String(posts.length).padStart(2, '0')}
+      </p><h1>{info.plural}</h1><p>{info.description}</p>
+    </header><div class="post-grid">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>{
+      !posts.length && (
+        <p class="empty-state">
+          Todavía no hay publicaciones de este formato. Pronto habrá novedades.
+        </p>
+      )
+    }
+  </div>
+</Base>

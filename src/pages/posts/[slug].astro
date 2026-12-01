@@ -1,0 +1,40 @@
+---
+import { render } from 'astro:content';
+import { getPosts } from '../../lib/posts';
+import Base from '../../layouts/Base.astro';
+import PostHeader from '../../components/PostHeader.astro';
+import PostReference from '../../components/PostReference.astro';
+import Sources from '../../components/Sources.astro';
+import AlertPost from '../../layouts/AlertPost.astro';
+import RadarPost from '../../layouts/RadarPost.astro';
+import AnalysisPost from '../../layouts/AnalysisPost.astro';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const Template = {
+  alerta: AlertPost,
+  radar: RadarPost,
+  analisis: AnalysisPost,
+}[post.data.format];
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.summary}
+  article
+  date={post.data.date}
+>
+  <article class="shell article-section">
+    <PostHeader post={post} /><div class="article-grid">
+      <div>
+        <Template><Content /></Template><Sources sources={post.data.sources} />
+      </div><PostReference post={post} />
+    </div>
+  </article>
+</Base>

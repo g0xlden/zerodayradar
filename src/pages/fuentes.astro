@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, path } from '../lib/posts';
+const sources = [
+  ...new Map(
+    (await getPosts())
+      .flatMap((post) => post.data.sources)
+      .map((source) => [source.url, source]),
+  ).values(),
+];
+---
+
+<Base
+  title="Fuentes y metodología"
+  description="Fuentes primarias, atribución y límites editoriales de ZeroDayRadar. Cómo verificamos vulnerabilidades y tratamos los datos de IOC."
+>
+  <div class="shell page-section">
+    <a class="back-link" href={path()}>← Inicio</a><header class="page-heading">
+      <p class="eyebrow">EVIDENCIA ANTES QUE TITULARES</p><h1>
+        Fuentes abiertas.<br />Criterio transparente.
+      </h1><p>
+        Cada publicación incluye sus propias referencias. Estas son las bases de
+        nuestro trabajo.
+      </p>
+    </header><div class="reading-column prose">
+      <section class="source-entry">
+        <h2>NVD · NIST</h2><p>
+          Consultamos identificadores CVE, descripciones técnicas, métricas y
+          referencias de la National Vulnerability Database. Puede haber demoras
+          en el enriquecimiento o cambios en una puntuación; indicamos la fecha
+          de la nota y priorizamos el aviso del proveedor para confirmar
+          versiones.
+        </p><a
+          href="https://nvd.nist.gov/"
+          target="_blank"
+          rel="noopener noreferrer">Consultar NVD ↗</a
+        >
+      </section><section class="source-entry">
+        <h2>CISA · Catálogo KEV</h2><p>
+          La inclusión en el catálogo aporta evidencia de explotación conocida.
+          No interpretamos la ausencia de una CVE como prueba de que no se
+          explota. Los plazos de CISA tienen un ámbito específico y no son
+          automáticamente obligaciones para organizaciones de LATAM.
+        </p><a
+          href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+          target="_blank"
+          rel="noopener noreferrer">Consultar CISA KEV ↗</a
+        >
+      </section><section class="source-entry">
+        <h2>Avisos de proveedores</h2><p>
+          Son la referencia principal para versiones afectadas, parches y
+          mitigaciones. Las recomendaciones deben contrastarse con el aviso
+          vigente y el inventario de cada organización.
+        </p>
+      </section><h2>Datos de IOC: solo agregados</h2><p>
+        Los feeds tienen licencias y condiciones de redistribución propias. No
+        republicamos listas crudas de IPs, dominios ni URLs. Una tendencia o un
+        conteo debe acompañarse de atribución, período y límites del conjunto
+        observado. No equivale a una medición de toda la región.
+      </p><div class="info-panel">
+        <p>
+          <strong>Control de publicación:</strong> el build rechaza indicadores fuera
+          de los enlaces de atribución del campo de fuentes. Las fuentes se presentan
+          por su nombre, no como direcciones crudas.
+        </p>
+      </div><h2>Referencias utilizadas en el blog</h2><ul>
+        {
+          sources.map((source) => (
+            <li>
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.name} ↗
+              </a>
+            </li>
+          ))
+        }
+      </ul><h2>Correcciones</h2><p>
+        Si detectan un error, pueden <a
+          href="https://github.com/g0xlden/zerodayradar/issues"
+          target="_blank"
+          rel="noopener noreferrer">abrir un issue en el repositorio</a
+        > con la publicación afectada y una fuente que respalde la corrección. No
+        incluyan datos sensibles ni indicadores de feeds con restricciones.
+      </p>
+    </div>
+  </div>
+</Base>

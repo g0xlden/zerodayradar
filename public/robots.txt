@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://g0xlden.github.io/zerodayradar/sitemap-index.xml

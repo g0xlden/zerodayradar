@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formats, severities } from '../config';
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+---
+
+<div class="badges">
+  <span class:list={['format-label', post.data.format]}
+    >{formats[post.data.format].label}</span
+  ><span class:list={['severity', post.data.severity]}
+    ><span aria-hidden="true">●</span> {severities[post.data.severity]}</span
+  >{post.data.kev && <span class="kev-label">En CISA KEV</span>}
+</div>

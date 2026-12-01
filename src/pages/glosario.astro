@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import { path } from '../lib/posts';
+---
+
+<Base
+  title="Glosario"
+  description="CVE, CVSS, KEV e IOC explicados en español: una guía breve para entender y priorizar las señales de seguridad."
+>
+  <div class="shell page-section">
+    <a class="back-link" href={path()}>← Inicio</a><header class="page-heading">
+      <p class="eyebrow">CONTEXTO PARA TODAS LAS PERSONAS</p><h1>
+        Menos siglas.<br />Más claridad.
+      </h1><p>
+        Conceptos para leer una alerta sin perderse en el lenguaje técnico.
+      </p>
+    </header><div class="reading-column">
+      <nav class="glossary-nav" aria-label="Términos del glosario">
+        {
+          ['cve', 'cvss', 'kev', 'ioc'].map((term) => (
+            <a href={`#${term}`}>{term.toUpperCase()} ↓</a>
+          ))
+        }
+      </nav>
+      <section class="glossary-entry" id="cve">
+        <h2>CVE</h2><h3>
+          Common Vulnerabilities and Exposures · Identificador de vulnerabilidad
+        </h3><p>
+          Es el identificador público de una vulnerabilidad conocida. Su formato
+          incluye el prefijo CVE, un año y un número. Permite que proveedores,
+          investigadores y equipos de seguridad hablen del mismo problema.
+        </p><p>
+          <strong>Para qué sirve:</strong> una referencia para buscar el aviso original,
+          las versiones afectadas y las correcciones. Tener un CVE no implica que
+          el problema esté siendo explotado.
+        </p><a
+          href="https://www.cve.org/"
+          target="_blank"
+          rel="noopener noreferrer">Conocer el programa CVE ↗</a
+        >
+      </section>
+      <section class="glossary-entry" id="cvss">
+        <h2>CVSS</h2><h3>
+          Common Vulnerability Scoring System · Puntuación de severidad
+        </h3><p>
+          Es un marco para describir las características y la severidad técnica
+          de una vulnerabilidad. Su puntuación va de 0 a 10. Una cifra alta
+          indica mayor severidad según las métricas evaluadas, no necesariamente
+          mayor riesgo para una organización.
+        </p><p>
+          <strong>Para qué sirve:</strong> una señal inicial para priorizar, junto
+          con la exposición, el uso del producto y la evidencia de explotación. Comparen
+          también la versión del estándar y su vector, no solo el número.
+        </p><a
+          href="https://www.first.org/cvss/"
+          target="_blank"
+          rel="noopener noreferrer">Consultar el estándar de FIRST ↗</a
+        >
+      </section>
+      <section class="glossary-entry" id="kev">
+        <h2>KEV</h2><h3>
+          Known Exploited Vulnerabilities · Vulnerabilidades con explotación
+          conocida
+        </h3><p>
+          Es el catálogo de CISA que reúne vulnerabilidades con evidencia de
+          explotación activa o previa en el mundo real. Su inclusión es una
+          señal importante para priorizar la revisión y la remediación.
+        </p><p>
+          <strong>Para qué sirve:</strong> evidencia de que el problema no es solo
+          teórico. Que una vulnerabilidad no figure en KEV no demuestra que sea segura
+          o que nadie la esté explotando.
+        </p><a
+          href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+          target="_blank"
+          rel="noopener noreferrer">Consultar el catálogo de CISA ↗</a
+        >
+      </section>
+      <section class="glossary-entry" id="ioc">
+        <h2>IOC</h2><h3>Indicator of Compromise · Indicador de compromiso</h3><p
+        >
+          Es un dato observable que puede estar asociado a actividad maliciosa:
+          una dirección de red, una huella de archivo o un patrón de
+          comportamiento, entre otros. Un indicador aislado no prueba por sí
+          solo una intrusión.
+        </p><p>
+          <strong>Cómo lo tratamos:</strong> publicamos contexto y estadísticas agregadas
+          con atribución, nunca listas crudas de direcciones, dominios o enlaces de
+          feeds. Los indicadores pueden perder vigencia y requieren validación antes
+          de actuar.
+        </p><a href={path('fuentes/')}>Leer nuestra política de fuentes →</a>
+      </section>
+      <section class="glossary-entry" id="patch">
+        <h2>Patch</h2><h3>Parche o actualización correctiva</h3><p>
+          Cambio de software publicado para corregir un error o una
+          vulnerabilidad. Antes de aplicarlo en producción, verifiquen la
+          versión, los requisitos y las instrucciones del proveedor. Luego
+          confirmen que la corrección quedó instalada.
+        </p>
+      </section>
+      <section class="glossary-entry" id="exploit">
+        <h2>Exploit</h2><h3>
+          Técnica o código que aprovecha una vulnerabilidad
+        </h3><p>
+          Puede servir para demostrar un fallo o utilizarse para atacar. La
+          existencia de un exploit no demuestra por sí sola una campaña activa.
+          ZeroDayRadar explica el riesgo y las medidas defensivas, no publica
+          instrucciones de explotación.
+        </p>
+      </section>
+      <section class="glossary-entry" id="rce">
+        <h2>RCE</h2><h3>
+          Remote Code Execution · Ejecución remota de código
+        </h3><p>
+          Capacidad de ejecutar código en un sistema desde otro lugar. Las
+          condiciones varían según la vulnerabilidad: no siempre implica acceso
+          sin credenciales o exposición directa a internet. Revisen el aviso
+          técnico para entender los requisitos.
+        </p>
+      </section>
+      <section class="glossary-entry" id="bypass">
+        <h2>Bypass</h2><h3>Elusión de un control</h3><p>
+          Consiste en evitar una medida de seguridad, como una comprobación de
+          autenticación. Su impacto depende del control eludido y de los
+          permisos que permita obtener. Un bypass no tiene siempre el mismo
+          alcance.
+        </p>
+      </section>
+      <section class="glossary-entry" id="ssl-vpn">
+        <h2>SSL VPN</h2><h3>Acceso remoto cifrado</h3><p>
+          Nombre habitual para soluciones de acceso remoto basadas en TLS,
+          sucesor de SSL. La seguridad depende de la versión, la configuración,
+          la autenticación y las actualizaciones. Consulten las recomendaciones
+          específicas del proveedor.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>
