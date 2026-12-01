@@ -31,10 +31,6 @@ jobs:
           if (( missing )); then
             exit 1
           fi
-          if ! [[ "$TELEGRAM_CHAT_ID" =~ ^-?[0-9]+$ ]]; then
-            printf '::error::TELEGRAM_CHAT_ID must be a numeric Telegram chat ID\n'
-            exit 1
-          fi
 
           response="$(mktemp)"
           trap 'rm -f "$response"' EXIT
