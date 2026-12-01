@@ -13,6 +13,8 @@ on:
         required: true
       TELEGRAM_CHAT_ID:
         required: true
+      TELEGRAM_PUBLIC_CHANNEL_ID:
+        required: false
       GOATCOUNTER_TOKEN:
         required: false
 
@@ -45,6 +47,7 @@ jobs:
           BRANCH: ${{ github.event.repository.default_branch }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_PUBLIC_CHANNEL_ID: ${{ secrets.TELEGRAM_PUBLIC_CHANNEL_ID }}
           BLOG_BASE_URL: ${{ vars.BLOG_BASE_URL }}
           DEPLOY_WORKFLOW: ${{ vars.DEPLOY_WORKFLOW || 'deploy.yml' }}
           GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}

@@ -42,6 +42,19 @@ needs no paid services; X uses a Web Intent, not an API.
    approval commit, CSV, Pages dispatch and live URL. The **Publicar + X**
    reply must open X with prefilled copy; sending that post is still manual.
 
+### Canal público de Telegram (opcional)
+
+1. En Telegram, creen un canal **público** y agreguen como administrador al
+   mismo bot del chat privado. Denle permiso para publicar mensajes.
+2. En GitHub, vayan a **Settings → Secrets and variables → Actions →
+   New repository secret**. Guarden el `@nombre_del_canal` o su ID numérico
+   (`-100…`) como `TELEGRAM_PUBLIC_CHANNEL_ID`. No cambien
+   `TELEGRAM_CHAT_ID`: sigue apuntando al chat privado de revisión.
+3. Cuando el enlace de una entrada aprobada ya esté disponible, el bot publica
+   en el canal solo el título, los CVE si los hay y el enlace al blog (configurado
+   por `BLOG_BASE_URL`). No incluye resúmenes, botones ni indicadores crudos.
+   Sin el secreto, no se publica ningún aviso; la revisión privada sigue igual.
+
 ## Operation
 
 - Drafts run at 11:17 and 23:17 UTC; Sunday also includes a Radar covering

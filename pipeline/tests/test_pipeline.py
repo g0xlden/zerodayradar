@@ -2,7 +2,8 @@ import csv
 import json
 from datetime import timedelta
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
+from urllib.error import URLError
 
 import pytest
 from threatpulse.cache import Cache
@@ -10,10 +11,11 @@ from threatpulse.http import FetchError
 from threatpulse.sources import IOC_SOURCES, KEV
 
 import feeds
+import publishing
 import run
 from analytics import GoatCounter, published_paths
 from feeds import Snapshot
-from publishing import Store, draft_batch, flush, inbox
+from publishing import Store, draft_batch, flush, flush_announcements, inbox, post_is_live
 from telegram import Telegram, TelegramError
 
 
@@ -112,6 +114,106 @@ def test_decision_persists_offset_and_is_idempotent(tmp_path, cve, settings, day
     assert ("https://x.com/intent/post?" in reply) is (action == "pubx")
     assert ("utm_source=telegram" in reply) is (action != "dis")
     assert not Store(tmp_path).data["outbox"]
+    assert len(Store(tmp_path).data.get("announcements", [])) == (0 if action == "dis" else 1)
+
+
+def test_public_announcement_waits_for_live_post(tmp_path, cve, settings, day, monkeypatch):
+    settings.blog_base_url = "https://blog.example.org/custom/"
+    store = Store(tmp_path)
+    telegram = Mock(spec=Telegram)
+    telegram.chat_id = 7
+    draft_batch(store, settings, Snapshot(cves=[cve]), day)
+    slug = cve["id"].lower()
+    telegram.updates.return_value = [event(1, "pubx", slug)]
+    inbox(store, telegram, settings, day)
+    store.save()
+    store = Store(tmp_path)
+    live = Mock(return_value=False)
+    monkeypatch.setattr(publishing, "post_is_live", live)
+
+    flush_announcements(store, telegram, settings, "@canal")
+    live.assert_not_called()
+    telegram.send_announcement.assert_not_called()
+
+    store.data["deploy_pending"] = False
+    assert flush(store, telegram, settings, day)
+    url = f"https://blog.example.org/custom/posts/{slug}/"
+    flush_announcements(store, telegram, settings, "@canal")
+    live.assert_called_once_with(url)
+    telegram.send_announcement.assert_not_called()
+    assert Store(tmp_path).data["announcements"]
+
+    live.return_value = True
+    flush_announcements(Store(tmp_path), telegram, settings, "@canal")
+    telegram.send_announcement.assert_called_once_with(
+        "@canal", f"Alerta | Cisco: {cve['id']}\nCVE: {cve['id']}\n{url}",
+    )
+    flush_announcements(Store(tmp_path), telegram, settings, "@canal")
+    assert telegram.send_announcement.call_count == 1
+
+
+@pytest.mark.parametrize(
+    ("channel_id", "title", "cves", "send"),
+    [
+        ("", "Radar semanal", ["CVE-2025-12345"], False),
+        ("@canal", "Indicador en 192.0.2.1", ["CVE-2025-12345"], False),
+        ("@canal", "Fuente https://nvd.nist.gov/", ["CVE-2025-12345"], False),
+        ("@canal", "Radar semanal", ["CVE-2025-12345", "example.org"], False),
+        ("-100123456", "Radar semanal", ["CVE-2025-12345", "CVE-2025-54321"], True),
+        ("@canal", "Radar semanal", [], True),
+    ],
+)
+def test_public_announcement_only_sends_safe_fields_and_retries(
+    tmp_path, settings, monkeypatch, channel_id, title, cves, send,
+):
+    store = Store(tmp_path)
+    slug = "radar-2025-s10"
+    store.data["announcements"] = [dict(slug=slug, title=title, cves=cves)]
+    live = Mock(return_value=True)
+    monkeypatch.setattr(publishing, "post_is_live", live)
+    telegram = Telegram("test-token", 7)
+    telegram.call = Mock(side_effect=TelegramError("temporary"))
+
+    flush_announcements(store, telegram, settings, channel_id)
+    if send:
+        assert Store(tmp_path).data["announcements"]
+        telegram.call.reset_mock(side_effect=True)
+        flush_announcements(Store(tmp_path), telegram, settings, channel_id)
+        cve_line = "CVE: " + ", ".join(cves) + "\n" if cves else ""
+        telegram.call.assert_called_once_with(
+            "sendMessage", chat_id=int(channel_id) if channel_id.startswith("-") else channel_id,
+            text=f"{title}\n{cve_line}{settings.post_url(slug)}",
+            link_preview_options={"is_disabled": True},
+        )
+    else:
+        live.assert_not_called()
+        telegram.call.assert_not_called()
+    assert "announcements" not in Store(tmp_path).data
+
+
+def test_public_announcement_rejects_private_destination():
+    telegram = Telegram("test-token", -100123456)
+    telegram.call = Mock()
+    for channel_id in ("7", "-100123456"):
+        with pytest.raises(TelegramError):
+            telegram.send_announcement(channel_id, "Aviso")
+    telegram.call.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("status", "final_path", "expected"),
+    [(200, "/posts/alert/", True), (200, "/", False), (404, "/posts/alert/", False),
+     (None, None, False)],
+)
+def test_live_post_probe_requires_the_post_url(monkeypatch, status, final_path, expected):
+    base = "https://blog.example.org"
+    request = MagicMock(side_effect=URLError("not reachable") if status is None else None)
+    response = request.return_value.__enter__.return_value
+    response.status = status
+    response.geturl.return_value = f"{base}{final_path}"
+    monkeypatch.setattr(publishing, "urlopen", request)
+    assert post_is_live(f"{base}/posts/alert/") is expected
+    assert request.call_args.args[0].get_method() == "HEAD"
 
 
 def test_outbox_retries_and_radar_footer_is_not_persisted(tmp_path, settings, day):

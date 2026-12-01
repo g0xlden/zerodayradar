@@ -1,11 +1,12 @@
 import argparse
+import os
 import sys
 from datetime import UTC, datetime
 
 from config import ROOT, Settings
 from feeds import collect
 from generator import CVE_ID, RADAR_PERIOD
-from publishing import Store, draft_batch, flush, inbox
+from publishing import Store, draft_batch, flush, flush_announcements, inbox
 from telegram import Telegram, TelegramError
 
 
@@ -43,10 +44,14 @@ def main():
             if args.command == "inbox":
                 inbox(store, telegram, settings, day)
                 store.save()
-            elif not flush(store, telegram, settings, day):
-                print("Some Telegram messages could not be delivered; they remain queued.",
-                      file=sys.stderr)
-                return 1
+            else:
+                private_delivered = flush(store, telegram, settings, day)
+                flush_announcements(store, telegram, settings,
+                                    os.environ.get("TELEGRAM_PUBLIC_CHANNEL_ID", "").strip())
+                if not private_delivered:
+                    print("Some Telegram messages could not be delivered; they remain queued.",
+                          file=sys.stderr)
+                    return 1
         except TelegramError as exc:
             print(exc, file=sys.stderr)
             return 1

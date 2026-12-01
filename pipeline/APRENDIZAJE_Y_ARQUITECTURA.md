@@ -17,6 +17,8 @@ flowchart TD
     F -->|Publicar o Publicar + X| H["Commit de Markdown, estado y CSV"]
     H --> I["Disparo explícito del despliegue de Pages"]
     I --> J["Respuesta en Telegram; Web Intent si corresponde"]
+    I --> K["Enlace del blog disponible"]
+    K --> L["Aviso opcional al canal público: título, CVE y enlace"]
 ~~~
 
 ## Decisiones
@@ -31,6 +33,13 @@ flowchart TD
   pendiente hasta que GitHub acepte la solicitud. El commit de estado también
   permite recuperar mensajes que Telegram no haya recibido. El horario de
   GitHub Actions no garantiza un máximo de 45 minutos si hay demoras.
+- **Canal público opcional.** Creen un canal público en Telegram, agreguen al
+  bot existente como administrador con permiso de publicar y guarden el
+  `@nombre_del_canal` o ID `-100…` en el secreto `TELEGRAM_PUBLIC_CHANNEL_ID`.
+  No cambien el chat privado. Los avisos se guardan aparte y se envían cuando
+  el enlace de la entrada aprobada ya responde; si falla el envío, se reintenta
+  en la próxima ejecución. Sin el secreto, se omiten los avisos. El canal
+  recibe solo título, CVE si los hay y enlace, sin botones ni indicadores crudos.
 - **Datos de terceros.** ThreatPulse-IOC se instala desde un commit fijo sin
   copiar su código. Los indicadores crudos no se publican en el blog ni en X.
   En el Radar se publican cantidades atribuidas a cada fuente y cambios

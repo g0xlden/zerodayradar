@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from urllib.request import Request, urlopen
 
 
@@ -39,6 +40,16 @@ class Telegram:
     def send(self, text, **params):
         return self.call("sendMessage", chat_id=self.chat_id, text=text,
                          link_preview_options={"is_disabled": True}, **params)
+
+    def send_announcement(self, channel_id, text):
+        if not re.fullmatch(r"@[A-Za-z0-9_]+|-100[0-9]+", channel_id):
+            raise TelegramError("TELEGRAM_PUBLIC_CHANNEL_ID must be a channel @name or -100 ID")
+        if channel_id.startswith("-"):
+            channel_id = int(channel_id)
+        if channel_id == self.chat_id:
+            raise TelegramError("The public channel must differ from the private chat")
+        return self.call("sendMessage", chat_id=channel_id, text=text,
+                         link_preview_options={"is_disabled": True})
 
     def acknowledge(self, callback_id, text):
         try:

@@ -1,12 +1,15 @@
 import csv
 import json
 import re
+import sys
 from dataclasses import asdict
 from datetime import date, timedelta
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 from analytics import footer
-from generator import Draft, candidates, radar_window
-from iocs import UnsafeContent
+from generator import CVE_ID, Draft, candidates, radar_window
+from iocs import UnsafeContent, validate
 from telegram import TelegramError, keyboard
 
 SLUG = re.compile(r"(?:cve-\d{4}-\d{4,}|radar-\d{4}-s\d{2})")
@@ -55,6 +58,9 @@ class Store:
             writer.writerow((day.isoformat(), draft.format, ";".join(draft.cves),
                              ";".join(draft.vendors), channel))
         self.data["deploy_pending"] = True
+        self.data.setdefault("announcements", []).append(
+            dict(slug=draft.slug, title=draft.title, cves=draft.cves)
+        )
 
 
 def draft_batch(store, settings, snapshot, day, dry_run=False, *, cve=None):
@@ -170,3 +176,55 @@ def flush(store, telegram, settings, day):
     store.data["outbox"] = failed
     store.save()
     return not failed
+
+
+def post_is_live(url):
+    try:
+        with urlopen(Request(url, method="HEAD"), timeout=5) as response:
+            return response.status == 200 and response.geturl().rstrip("/") == url.rstrip("/")
+    except (OSError, ValueError):
+        return False
+
+
+def announcement_message(item, settings):
+    if not SLUG.fullmatch(item["slug"]):
+        raise UnsafeContent("Invalid announcement slug")
+    title = " ".join(item["title"].split())
+    validate(title, set())
+    cves = item["cves"]
+    if any(not CVE_ID.fullmatch(cve) for cve in cves):
+        raise UnsafeContent("Invalid CVE ID")
+    url = settings.post_url(item["slug"])
+    validate(url, {urlsplit(settings.blog_base_url).hostname})
+    cve_line = "CVE: " + ", ".join(cves) + "\n" if cves else ""
+    return url, f"{title}\n{cve_line}{url}"
+
+
+def flush_announcements(store, telegram, settings, channel_id):
+    queued = store.data.get("announcements")
+    if not queued or store.data["deploy_pending"]:
+        return
+    pending = []
+    if not channel_id:
+        print("Public Telegram announcements skipped: TELEGRAM_PUBLIC_CHANNEL_ID is unset.")
+    else:
+        for item in queued:
+            try:
+                url, text = announcement_message(item, settings)
+            except UnsafeContent:
+                print("Public Telegram announcement blocked by content validation.", file=sys.stderr)
+                continue
+            if not post_is_live(url):
+                pending.append(item)
+                continue
+            try:
+                telegram.send_announcement(channel_id, text)
+            except TelegramError:
+                print("Public Telegram announcement could not be delivered; it remains queued.",
+                      file=sys.stderr)
+                pending.append(item)
+    if pending:
+        store.data["announcements"] = pending
+    else:
+        del store.data["announcements"]
+    store.save()
