@@ -40,7 +40,11 @@ export function assertNoIndicators(input, location) {
     if (isIP(token.replace(/\.+$/g, '')))
       throw new Error(`${location}: raw IP address is not publishable.`);
   }
-  if (/\b(?:[a-f\d]{32}|[a-f\d]{40}|[a-f\d]{64})\b/i.test(text)) {
+  if (
+    /\b(?:[a-f\d]{32}|[a-f\d]{40}|[a-f\d]{56}|[a-f\d]{64}|[a-f\d]{96}|[a-f\d]{128})\b/i.test(
+      text,
+    )
+  ) {
     throw new Error(`${location}: raw IOC hashes are not publishable.`);
   }
 }

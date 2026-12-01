@@ -104,6 +104,16 @@ test('raw and common obfuscated network indicators are blocked everywhere outsid
   }
 });
 
+test('standard IOC digests, including SHA-512, cannot reach public metadata or prose', () => {
+  for (const length of [32, 40, 56, 64, 96, 128]) {
+    const digest = 'a'.repeat(length);
+    assert.throws(() => validatePost(markdown(valid, digest), 'hash.md'));
+    assert.throws(() =>
+      validatePost(markdown({ ...valid, summary: digest }), 'hash.md'),
+    );
+  }
+});
+
 test('Markdown destinations, HTML and embedded media cannot hide indicators or executable content', () => {
   for (const body of [
     '[Fuente](https://example.org)',
