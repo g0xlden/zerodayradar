@@ -107,3 +107,8 @@ SEO includes canonical URLs, per-post titles/descriptions and article dates, Ope
 ## Scope boundaries
 
 This repository root contains only the blog implementation. ThreatPulse-IOC integration, scheduling, Telegram approvals, X drafts, metrics CSVs and private IOC handling belong to BOT's `pipeline/` work. The blog does not claim those services are running. Security audit and the Spanish maintainer guide are coordinated separately.
+
+## Pipeline
+
+See the [pipeline setup and operations guide](pipeline/README.md) and the
+[architecture guide in Spanish](pipeline/APRENDIZAJE_Y_ARQUITECTURA.md).

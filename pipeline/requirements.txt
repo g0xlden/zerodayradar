@@ -1,0 +1,2 @@
+threatpulse-ioc @ git+https://github.com/g0xlden/threatpulse-ioc@4a6fc75ff0e807f743d47e664bcce0c53717ce16
+PyYAML>=6,<7
