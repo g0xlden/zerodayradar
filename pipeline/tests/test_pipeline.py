@@ -14,7 +14,7 @@ import feeds
 import run
 from analytics import GoatCounter, published_paths
 from feeds import Snapshot
-from generator import ACTION, x_length
+from generator import x_length
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram, TelegramError
 
@@ -121,12 +121,12 @@ def test_decision_persists_offset_and_is_idempotent(tmp_path, cve, settings, day
     (False, "No figura en CISA KEV."),
     (None, "CISA KEV: sin datos."),
 ])
-def test_x_overflow_preserves_full_blog_post_and_delivers_minimal_intent(tmp_path, cve, settings, day, kev, status):
+def test_x_overflow_links_to_reviewed_mitigation_without_implying_a_patch(tmp_path, cve, settings, day, kev, status):
     action = (
-        "Vuelvan a habilitar el acceso externo tras actualizar los equipos, confirmar con el "
-        "equipo responsable que las restricciones siguen activas, consultar el aviso del "
-        "fabricante para verificar que todos los sistemas afectados tienen la corrección, "
-        "y comprobar el estado del servicio, pero solo si terminó la auditoría de acceso."
+        "Habiliten la administración remota, pero solo desde la red privada de confianza, "
+        "después de verificar las reglas de acceso para cada equipo y confirmar con el equipo "
+        "responsable que las restricciones para la administración desde redes externas están activas. "
+        "El fabricante no ha publicado un parche."
     )
     settings.allowed_hosts.add("www.cisco.com")
     settings.remediations[cve["id"]] = {"action": action, "url": "https://www.cisco.com/advisory"}
@@ -149,8 +149,8 @@ def test_x_overflow_preserves_full_blog_post_and_delivers_minimal_intent(tmp_pat
     head, kev_status, preview, link = copy.split("\n\n")
     assert head.startswith("ALERTA | Cisco:")
     assert kev_status == status
-    assert preview == f"Qué hacer: {ACTION}"
-    assert "Vuelvan a habilitar" not in copy
+    assert preview == "Qué hacer: revisen las medidas en el post."
+    assert "Habiliten la administración" not in copy
     assert link == settings.post_url(slug, "x")
     assert x_length(copy) <= 280
 

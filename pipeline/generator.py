@@ -141,16 +141,15 @@ def x_template(head, context, product_names, action, link, hashtags, *, kev="", 
     return result
 
 
-def minimal_alert_x_copy(head, short_head, action, link, kev):
+def minimal_alert_x_copy(head, short_head, action, fallback_action, link, kev):
     result = x_copy(head, kev, action, link, [])
     if x_length(result) <= 280:
         return result
-    generic_action = f"Qué hacer: {ACTION}"
     for title in (head, short_head):
-        result = x_copy(title, kev, generic_action, link, [])
+        result = x_copy(title, kev, fallback_action, link, [])
         if x_length(result) <= 280:
             return result
-    return x_copy("ALERTA", kev, generic_action, link, [])
+    return x_copy("ALERTA", kev, fallback_action, link, [])
 
 
 def escape(value):
@@ -224,7 +223,10 @@ def alert(row, vendors, product, settings, day):
             x_link, [f"#{vendors[0]}", "#CVE", "#ciberseguridad"], kev=x_kev, compact_kev=compact_kev,
         )
     except XCopyTooLong:
-        x_text = minimal_alert_x_copy(x_head, f"ALERTA | {cve} (CVSS {score})", x_action, x_link, compact_kev)
+        fallback = "revisen las medidas en el post." if reviewed else ACTION
+        x_text = minimal_alert_x_copy(
+            x_head, f"ALERTA | {cve} (CVSS {score})", x_action, f"Qué hacer: {fallback}", x_link, compact_kev,
+        )
     draft = Draft(slug, title, summary, "alerta", [cve], vendors, severity(row["cvss"]),
                   row["kev"] is True, references, body, x_text)
     draft.markdown(day, settings)
