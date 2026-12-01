@@ -3,6 +3,7 @@ import json
 from datetime import timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from threatpulse.cache import Cache
@@ -13,6 +14,7 @@ import feeds
 import run
 from analytics import GoatCounter, published_paths
 from feeds import Snapshot
+from generator import x_length
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram, TelegramError
 
@@ -112,6 +114,45 @@ def test_decision_persists_offset_and_is_idempotent(tmp_path, cve, settings, day
     assert ("https://x.com/intent/post?" in reply) is (action == "pubx")
     assert ("utm_source=telegram" in reply) is (action != "dis")
     assert not Store(tmp_path).data["outbox"]
+
+
+@pytest.mark.parametrize(("kev", "status"), [
+    (True, "En CISA KEV."),
+    (False, "No figura en CISA KEV."),
+    (None, "CISA KEV: sin datos."),
+])
+def test_x_overflow_links_to_reviewed_mitigation_without_implying_a_patch(tmp_path, cve, settings, day, kev, status):
+    action = (
+        "Habiliten la administración remota, pero solo desde la red privada de confianza, "
+        "después de verificar las reglas de acceso para cada equipo y confirmar con el equipo "
+        "responsable que las restricciones para la administración desde redes externas están activas. "
+        "El fabricante no ha publicado un parche."
+    )
+    settings.allowed_hosts.add("www.cisco.com")
+    settings.remediations[cve["id"]] = {"action": action, "url": "https://www.cisco.com/advisory"}
+    store = Store(tmp_path)
+    telegram = Mock(spec=Telegram)
+    telegram.chat_id = 7
+    slug = cve["id"].lower()
+    draft_batch(store, settings, Snapshot(cves=[dict(cve, kev=kev)]), day)
+    telegram.updates.return_value = [event(1, "pubx", slug)]
+    inbox(store, telegram, settings, day)
+
+    assert store.data["records"][slug]["status"] == "published"
+    assert store.data["deploy_pending"]
+    assert (store.posts / f"{slug}.md").read_text(encoding="utf-8").strip().endswith(action)
+    store.data["deploy_pending"] = False
+    assert flush(store, telegram, settings, day)
+    reply = telegram.send.call_args.args[0]
+    intent = next(line for line in reply.splitlines() if line.startswith("https://x.com/intent/post?"))
+    copy = parse_qs(urlsplit(intent).query)["text"][0]
+    head, kev_status, preview, link = copy.split("\n\n")
+    assert head.startswith("ALERTA | Cisco:")
+    assert kev_status == status
+    assert preview == "Qué hacer: revisen las medidas en el post."
+    assert "Habiliten la administración" not in copy
+    assert link == settings.post_url(slug, "x")
+    assert x_length(copy) <= 280
 
 
 def test_outbox_retries_and_radar_footer_is_not_persisted(tmp_path, settings, day):

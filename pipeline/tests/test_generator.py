@@ -1,10 +1,11 @@
+from datetime import date
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
 import yaml
 
 from feeds import Snapshot
-from generator import ACTION, alert, candidates, severity, x_length, x_template
+from generator import ACTION, alert, candidates, radar, radar_x_title, severity, x_length, x_template
 from iocs import UnsafeContent, validate
 
 
@@ -27,6 +28,22 @@ def test_alert_contract_and_intent(cve, settings, day):
     assert settings.post_url(draft.slug, "x") in copy
     assert "utm_source=x&utm_medium=social&utm_campaign=cve-2025-12345" in copy
     assert x_length(copy) <= 280
+
+
+@pytest.mark.parametrize(("kev", "description", "context"), [
+    (True, "Cisco Example contains an authentication bypass vulnerability.",
+     "La falla permite eludir la autenticación. En CISA KEV: se explota."),
+    (True, "Cisco Example contains a vulnerability, but not an authentication bypass.",
+     "Revisen si usan una versión afectada. En CISA KEV: se explota."),
+    (False, "Cisco Example contains a vulnerability in its web interface.",
+     "Revisen si usan una versión afectada. Sin explotación conocida."),
+    (None, "Cisco Example contains a vulnerability in its web interface.",
+     "Revisen si usan una versión afectada. Estado en CISA KEV no disponible."),
+])
+def test_alert_x_context_uses_nvd_and_kev(cve, settings, day, kev, description, context):
+    draft = alert(dict(cve, kev=kev, description=description), ["Cisco"], "Cisco Example", settings, day)
+    assert draft.x_text.split("\n\n")[1] == context
+    assert draft.x_text.split("\n\n")[2] == f"Qué hacer: {ACTION}"
 
 
 @pytest.mark.parametrize(("score", "label"), [
@@ -78,9 +95,44 @@ def test_radar_uses_top_ten_weekly_and_aggregate_counts(cve, settings, day):
     assert "CVE-2025-10011, Cisco (CVSS 5.5) · en CISA KEV" in radar.body
     assert "OpenPhish: 120 registros (variación: +5)" in radar.body
     assert "1 CVEs nuevas en CISA KEV." in radar.x_text
+    assert radar.x_text.startswith("Radar semanal | 2 al 8 de marzo de 2025\n\n")
+    assert "1 CVEs nuevas en CISA KEV. Prioridad LATAM:\n- CVE-2025-10011, Cisco (5.5)" in radar.x_text
     assert "Métricas" not in radar.markdown(sunday, settings)
     empty, _ = candidates(Snapshot(), settings, sunday, {})
     assert "No hay CVEs disponibles" in empty[0].body
+    assert "Altas de la semana en CISA KEV: sin datos." in empty[0].x_text
+    assert "Prioridad LATAM:" not in empty[0].x_text
+
+
+@pytest.mark.parametrize(("start", "end", "expected"), [
+    (date(2025, 3, 30), date(2025, 4, 5), "30 de marzo al 5 de abril de 2025"),
+    (date(2024, 12, 29), date(2025, 1, 4), "29 de diciembre de 2024 al 4 de enero de 2025"),
+])
+def test_radar_x_date_ranges(start, end, expected):
+    assert radar_x_title(start, end) == f"Radar semanal | {expected}"
+
+
+def test_radar_x_trim_keeps_kev_and_both_highlights(cve, settings):
+    cves = [
+        dict(cve, published="2025-03-07", kev=True),
+        dict(cve, id="CVE-2025-23456", published="2025-03-07", cvss=9.0, kev=True),
+    ]
+    kev = {
+        cves[0]["id"]: dict(dateAdded="2025-03-07", vendorProject="Cisco",
+                            product="Cisco " + "Router " * 25),
+        cves[1]["id"]: dict(dateAdded="2025-03-07", vendorProject="Fortinet",
+                            product="Fortinet " + "Firewall " * 25),
+    }
+    draft = radar(Snapshot(cves=cves, kev=kev), settings, date(2025, 3, 9), {})
+    assert draft.x_text == (
+        "Radar semanal | 2 al 8 de marzo de 2025\n\n"
+        "2 CVEs nuevas en CISA KEV. Prioridad LATAM:\n"
+        "- CVE-2025-12345, Cisco (9.8)\n"
+        "- CVE-2025-23456, Fortinet (9.0)\n\n"
+        "Top 10 y qué hacer:\n\n"
+        f"{settings.post_url(draft.slug, 'x')}\n#ZeroDayRadar #LATAM"
+    )
+    assert x_length(draft.x_text) <= 280
 
 
 @pytest.mark.parametrize("value", [
@@ -134,6 +186,30 @@ def test_verified_remediation_must_have_safe_advisory(cve, settings, day):
         alert(cve, ["Cisco"], "Cisco Example", settings, day)
 
 
+@pytest.mark.parametrize(("kev", "status"), [
+    (True, "En CISA KEV."),
+    (False, "No figura en CISA KEV."),
+])
+def test_alert_x_keeps_long_reviewed_remediation_and_kev(cve, settings, day, kev, status):
+    action = (
+        "Actualicen el sistema a la versión corregida del fabricante y reinicien el servicio. "
+        "Si no pueden aplicar el parche de inmediato, restrinjan la administración a la red de confianza."
+    )
+    if not kev:
+        action = action.replace("de inmediato", "hoy")
+    settings.allowed_hosts.add("www.cisco.com")
+    settings.remediations[cve["id"]] = {"action": action, "url": "https://www.cisco.com/advisory"}
+
+    draft = alert(dict(cve, kev=kev), ["Cisco"], "Cisco Example", settings, day)
+
+    assert draft.x_text.startswith(f"ALERTA | Cisco: {cve['id']}")
+    assert draft.x_text.split("\n\n")[1] == status
+    assert f"Qué hacer: {action}" in draft.x_text
+    assert settings.post_url(draft.slug, "x") in draft.x_text
+    assert draft.x_text.endswith("#CVE")
+    assert x_length(draft.x_text) <= 280
+
+
 def test_x_trim_and_weight(settings):
     long = "Cisco " + "Long" * 90
     url = settings.post_url("cve-2025-12345", "x")
@@ -144,7 +220,40 @@ def test_x_trim_and_weight(settings):
         url, ["#Cisco", "#CVE", "#ciberseguridad"],
     )
     assert "Contexto" not in result and long not in result
-    assert result.endswith("#Cisco #CVE")
+    assert result.endswith("#CVE #ciberseguridad")
     assert "Qué hacer: " + "x" * 178 in result and url in result
     with pytest.raises(UnsafeContent):
         x_template("Radar", "", [], "Qué hacer: " + "x" * 280, url, ["#LATAM"])
+
+
+@pytest.mark.parametrize(("product", "tags"), [
+    ("Cisco IOS XE", "#CVE #ciberseguridad"),
+    ("IOS XE", "#Cisco #CVE #ciberseguridad"),
+])
+@pytest.mark.parametrize("kev", [
+    "En CISA KEV: se explota.",
+    "Sin explotación conocida.",
+    "Estado en CISA KEV no disponible.",
+])
+def test_x_context_trim_only_removes_repeated_vendor_tag(settings, product, tags, kev):
+    result = x_template(
+        f"ALERTA | {product}: CVE-2025-12345 (CVSS 9.8)", "Contexto " * 40,
+        [(product, "Cisco")], f"Qué hacer: {ACTION}",
+        settings.post_url("cve-2025-12345", "x"), ["#Cisco", "#CVE", "#ciberseguridad"],
+        kev=kev,
+    )
+    assert result.startswith(f"ALERTA | {product}:")
+    assert result.split("\n\n")[1] == kev
+    assert result.splitlines()[-1] == tags
+
+
+def test_x_limit_counts_long_utm_links_as_23(settings):
+    link = settings.post_url("cve-2025-12345", "x")
+    action = "Qué hacer: " + "ñ" * 200
+    remainder = 280 - x_length(x_template("Alerta", "", [], action, link, ["#CVE"]))
+    action += "ñ" * remainder
+    assert len(link) > 23
+    assert x_length(link) == 23
+    assert x_length(x_template("Alerta", "", [], action, link, ["#CVE"])) == 280
+    with pytest.raises(UnsafeContent, match="exceeds 280"):
+        x_template("Alerta", "", [], action + "ñ", link, ["#CVE"])
