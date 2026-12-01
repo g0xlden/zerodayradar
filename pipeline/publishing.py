@@ -181,7 +181,7 @@ def flush(store, telegram, settings, day):
 def post_is_live(url):
     try:
         with urlopen(Request(url, method="HEAD"), timeout=5) as response:
-            return response.status == 200 and response.geturl().rstrip("/") == url.rstrip("/")
+            return response.status == 200
     except (OSError, ValueError):
         return False
 

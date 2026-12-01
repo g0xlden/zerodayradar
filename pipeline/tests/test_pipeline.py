@@ -201,16 +201,21 @@ def test_public_announcement_rejects_private_destination():
 
 
 @pytest.mark.parametrize(
-    ("status", "final_path", "expected"),
-    [(200, "/posts/alert/", True), (200, "/", False), (404, "/posts/alert/", False),
-     (None, None, False)],
+    ("status", "final_url", "expected"),
+    [
+        (200, "https://blog.example.org/posts/alert/", True),
+        (200, "https://blog.example.org/", True),
+        (200, "https://canonical.example.org/posts/alert/", True),
+        (404, "https://blog.example.org/posts/alert/", False),
+        (None, None, False),
+    ],
 )
-def test_live_post_probe_requires_the_post_url(monkeypatch, status, final_path, expected):
+def test_live_post_probe_requires_final_200(monkeypatch, status, final_url, expected):
     base = "https://blog.example.org"
     request = MagicMock(side_effect=URLError("not reachable") if status is None else None)
     response = request.return_value.__enter__.return_value
     response.status = status
-    response.geturl.return_value = f"{base}{final_path}"
+    response.geturl.return_value = final_url
     monkeypatch.setattr(publishing, "urlopen", request)
     assert post_is_live(f"{base}/posts/alert/") is expected
     assert request.call_args.args[0].get_method() == "HEAD"
