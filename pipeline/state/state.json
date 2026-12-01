@@ -5,20 +5,30 @@
       "format": "alerta",
       "status": "published",
       "sent_on": "2026-12-01"
+    },
+    "cve-2026-108044": {
+      "format": "alerta",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Alerta | Windows: CVE-2026-108044\n\nWindows: CVSS 9.3. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-108044",
+      "draft_day": "2026-12-01"
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
-      "Spamhaus DROP IPv4": 1745,
+      "Spamhaus DROP IPv4": 1754,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41991,
-      "CERT Polonia": 127873,
+      "PhishTank": 41997,
+      "CERT Polonia": 127962,
       "Emerging Threats": 586,
       "CINS": 15000,
-      "Tor exit nodes": 1265
+      "Tor exit nodes": 1266
     }
   },
   "last_update": "2026-12-01"
