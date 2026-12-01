@@ -2,7 +2,9 @@
 
 A static, Spanish-language vulnerability and threat blog for LATAM. Built with Astro and Markdown, deployed to GitHub Pages with no paid hosting. Site content follows neutral LATAM Spanish and addresses readers as **ustedes**; code and documentation are in English.
 
-**Production URL after merge and deployment:** <https://g0xlden.github.io/zerodayradar/>
+**Production URL:** <https://g0xlden.github.io/zerodayradar/>
+
+**Spanish operations guide:** [MAINTAINER_GUIDE.md](MAINTAINER_GUIDE.md) (Telegram approvals, watchlist editing, metrics, secrets, and troubleshooting).
 
 ## Local development
 
@@ -89,10 +91,10 @@ New official source hosts must also be approved in the pipeline's editorial allo
 
 ## Pages deployment
 
-1. In [repository Settings → Pages](https://github.com/g0xlden/zerodayradar/settings/pages), select **GitHub Actions** under **Build and deployment → Source** (the owner has enabled this).
-2. Merge this PR into `main`. The **Blog checks and GitHub Pages** workflow runs lint, Astro checks, tests and build, then uploads `dist/` and deploys it to the `github-pages` environment.
-3. Open <https://g0xlden.github.io/zerodayradar/> after the deployment succeeds. Confirm one article of each format, glossary anchors, RSS, sitemap and social image.
-4. To retry deployment without another commit, run the workflow manually from the Actions tab on `main`.
+1. In [repository Settings → Pages](https://github.com/g0xlden/zerodayradar/settings/pages), **Build and deployment → Source** is set to **GitHub Actions**.
+2. Every push to `main` (outside `pipeline/**`) and every `workflow_dispatch` runs **Blog checks and GitHub Pages** (`.github/workflows/deploy.yml`): lint, Astro checks, tests, publication-policy validation, build, and deployment to the `github-pages` environment.
+3. Live site: <https://g0xlden.github.io/zerodayradar/> (including `/alerta/`, `/radar/`, `/analisis/`, `/glosario/`, `/rss.xml`, `/sitemap-index.xml`, and `/og.png`).
+4. To retry deployment without another commit, run **Blog checks and GitHub Pages** manually from the Actions tab on `main`.
 
 PRs run checks but **never deploy**. Only the deploy job has `pages: write` and `id-token: write`; other jobs have `contents: read`. Actions are pinned to verified commit SHAs. No personal token is required.
 
@@ -108,9 +110,10 @@ SEO includes canonical URLs, per-post titles/descriptions and article dates, Ope
 
 ## Scope boundaries
 
-This repository root contains only the blog implementation. ThreatPulse-IOC integration, scheduling, Telegram approvals, X drafts, metrics CSVs and private IOC handling belong to BOT's `pipeline/` work. The blog does not claim those services are running. Security audit and the Spanish maintainer guide are coordinated separately.
+The repository root contains the Astro blog (`src/`, `scripts/`, `tests/`), while `pipeline/` contains the ThreatPulse-IOC → Telegram → blog/X automation, watchlist config, and publications CSV. CI runs blog checks (`deploy.yml`), pipeline tests + IOC scan + pipeline-to-blog contract checks + `gitleaks` (`ci.yml`).
 
-## Pipeline
+## Pipeline and maintenance
 
-See the [pipeline setup and operations guide](pipeline/README.md) and the
-[architecture guide in Spanish](pipeline/APRENDIZAJE_Y_ARQUITECTURA.md).
+- [MAINTAINER_GUIDE.md](MAINTAINER_GUIDE.md) — Spanish maintainer guide (Telegram approvals, watchlist/settings edits, metrics, secrets, troubleshooting).
+- [pipeline/README.md](pipeline/README.md) — Pipeline setup and local check commands.
+- [pipeline/APRENDIZAJE_Y_ARQUITECTURA.md](pipeline/APRENDIZAJE_Y_ARQUITECTURA.md) — Pipeline architecture notes in Spanish.
