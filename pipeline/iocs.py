@@ -2,13 +2,15 @@ import argparse
 import html
 import ipaddress
 import re
+import unicodedata
 from urllib.parse import unquote, urlsplit
 
 from config import ROOT, Settings
 
 URL = re.compile(r"(?i)(?:\b[a-z][a-z0-9+.-]*://|(?<![:\w])//)[^\s<>\x22\x27\])]+")
+DEFANGED_URL = re.compile(r"(?i)\bhxxps?(?:\[:\]|:)//")
 DOMAIN = re.compile(
-    r"(?<![\w-])(?:[^\W_](?:[\w-]*[^\W_])?(?:\.|\[\.\]))+"
+    r"(?<![\w-])(?:[^\W_](?:[\w-]*[^\W_])?(?:\.|\[\.\]|\(\.\)))+"
     r"(?:[^\W\d_]{2,}|xn--[\w-]+)(?![\w-])",
     re.I,
 )
@@ -16,6 +18,11 @@ PROSE_PRODUCT_NAMES = {"ASP.NET", "Node.js", "Vue.js"}
 URL_SUFFIX = re.compile(r"[/#?]|:\d")
 IPV4 = re.compile(r"(?<![\w.])(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?![\w]|\.[0-9])")
 IPV6 = re.compile(r"(?i)(?<![\w:])(?=[a-f0-9:.]*:[a-f0-9:.]*:)[a-f0-9:.]+(?![\w:])")
+HEX_HASH = re.compile(
+    r"\b(?:[a-f0-9]{32}|[a-f0-9]{40}|[a-f0-9]{56}|[a-f0-9]{64}|[a-f0-9]{96}|[a-f0-9]{128})\b",
+    re.I,
+)
+ZERO_WIDTH = re.compile(r"[\u200b-\u200d\ufeff]")
 
 
 class UnsafeContent(ValueError):
@@ -54,9 +61,18 @@ def validate(text, trusted_hosts):
             raise UnsafeContent("domain inside URL")
         return " "
 
-    text = html.unescape(unquote(text))
+    text = ZERO_WIDTH.sub("", unicodedata.normalize("NFKC", text))
+    for _ in range(3):
+        decoded = html.unescape(unquote(text))
+        if decoded == text:
+            break
+        text = decoded
+    if DEFANGED_URL.search(text):
+        raise UnsafeContent("defanged URL")
     check_ips(text)
     prose = URL.sub(url, text)
+    if HEX_HASH.search(prose):
+        raise UnsafeContent("raw IOC hash")
     for match in DOMAIN.finditer(prose):
         if (
             match.group() not in PROSE_PRODUCT_NAMES

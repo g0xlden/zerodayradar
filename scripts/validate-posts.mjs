@@ -13,6 +13,7 @@ import { postSchema } from '../src/lib/post-schema.mjs';
 const linkify = new LinkifyIt()
   .tlds([...tlds, 'local', 'internal', 'invalid', 'test', 'example', 'onion'])
   .set({ fuzzyIP: true });
+const PROSE_PRODUCT_NAMES = new Set(['ASP.NET', 'Node.js', 'Vue.js']);
 
 export function assertNoIndicators(input, location) {
   let text = String(input)
@@ -26,11 +27,21 @@ export function assertNoIndicators(input, location) {
       /* Also inspect malformed encodings as plain text. */
     }
   }
+  const hasDefang = /\[\.\]|\(\.\)|\[:\]|\bhxxps?:/i.test(text);
   text = text
     .replace(/\[\.\]|\(\.\)/g, '.')
     .replace(/\[:\]/g, ':')
     .replace(/hxxps?:/gi, 'https:');
-  if (linkify.test(text) || /(?:[a-z][\w+.-]*:\/\/|www\.)/i.test(text)) {
+  const matches = linkify.match(text) ?? [];
+  const hasDisallowedMatch = matches.some(
+    (m) =>
+      hasDefang ||
+      m.schema !== '' ||
+      !PROSE_PRODUCT_NAMES.has(m.raw) ||
+      text[m.index - 1] === '@' ||
+      /^[/#?]|^:\d/.test(text.slice(m.lastIndex)),
+  );
+  if (hasDisallowedMatch || /(?:[a-z][\w+.-]*:\/\/|www\.)/i.test(text)) {
     throw new Error(
       `${location}: IPs, domains, URLs and email addresses are allowed only in sources.url.`,
     );
