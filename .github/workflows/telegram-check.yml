@@ -36,11 +36,19 @@ jobs:
           trap 'rm -f "$response"' EXIT
           telegram() {
             local method="$1" status
+            local -a http_error_flags=()
             shift
-            if ! status="$(curl -q -fsS --globoff --max-time 20 \
+            if [[ "$method" != sendMessage ]]; then
+              http_error_flags=(-f)
+            fi
+            if ! status="$(curl -q -sS "${http_error_flags[@]}" --globoff --max-time 20 \
                 --output "$response" --write-out '%{http_code}' \
                 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/$method" "$@" 2>/dev/null)"; then
               printf '::error::Telegram %s failed (HTTP %s)\n' "$method" "${status:-000}"
+              return 1
+            fi
+            if [[ "$status" != 2[0-9][0-9] ]]; then
+              printf '::error::Telegram %s failed (HTTP %s)\n' "$method" "$status"
               return 1
             fi
             if ! python3 -c 'import json, sys; sys.exit(json.load(sys.stdin).get("ok") is not True)' \
@@ -52,6 +60,54 @@ jobs:
           }
 
           telegram getMe
-          telegram sendMessage \
+          if ! telegram sendMessage \
             --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
-            --data-urlencode "text=ZeroDayRadar: verificación de secrets OK (GitHub Actions)."
+            --data-urlencode "text=ZeroDayRadar: verificación de secrets OK (GitHub Actions)."; then
+            python3 - "$response" <<'PY'
+          import json
+          import os
+          import re
+          import sys
+
+          chat = os.environ["TELEGRAM_CHAT_ID"]
+          trimmed = chat.strip()
+          quotes = ("'", '"')
+          hints = {
+              "numeric": bool(re.fullmatch(r"-?[0-9]+", chat)),
+              "starts with '-'": chat.startswith("-"),
+              "starts with '@'": chat.startswith("@"),
+              "leading whitespace": chat != chat.lstrip(),
+              "trailing whitespace": chat != chat.rstrip(),
+              "leading quote": trimmed.startswith(quotes),
+              "trailing quote": trimmed.endswith(quotes),
+          }
+          print("TELEGRAM_CHAT_ID shape: " + "; ".join(
+              f"{label}={'yes' if present else 'no'}" for label, present in hints.items()
+          ))
+
+          try:
+              with open(sys.argv[1], encoding="utf-8") as response:
+                  description = json.load(response).get("description")
+          except (OSError, ValueError, AttributeError):
+              description = None
+          # Only constant messages are safe to log; unknown descriptions may echo input.
+          safe_descriptions = (
+              "Bad Request: chat not found",
+              "Bad Request: chat_id is empty",
+              "Bad Request: invalid chat_id",
+              "Bad Request: peer_id_invalid",
+              "Bad Request: user not found",
+              "Bad Request: group chat was upgraded to a supergroup chat",
+              "Bad Request: not enough rights to send text messages to the chat",
+              "Forbidden: bot can't initiate conversation with a user",
+              "Forbidden: bot was blocked by the user",
+              "Forbidden: bot was kicked from the group chat",
+              "Forbidden: bot is not a member of the channel chat",
+          )
+          if description in safe_descriptions:
+              print(f"Telegram sendMessage description: {description}")
+          else:
+              print("Telegram sendMessage description: unavailable or unsafe to log")
+          PY
+            exit 1
+          fi
