@@ -186,6 +186,24 @@ def test_verified_remediation_must_have_safe_advisory(cve, settings, day):
         alert(cve, ["Cisco"], "Cisco Example", settings, day)
 
 
+def test_alert_x_keeps_long_reviewed_remediation_and_kev(cve, settings, day):
+    action = (
+        "Actualicen el sistema a la versión corregida del fabricante y reinicien el servicio. "
+        "Si no pueden aplicar el parche de inmediato, restrinjan la administración a la red de confianza."
+    )
+    settings.allowed_hosts.add("www.cisco.com")
+    settings.remediations[cve["id"]] = {"action": action, "url": "https://www.cisco.com/advisory"}
+
+    draft = alert(dict(cve, kev=True), ["Cisco"], "Cisco Example", settings, day)
+
+    assert draft.x_text.startswith(f"ALERTA | Cisco: {cve['id']}")
+    assert "En CISA KEV" in draft.x_text
+    assert f"Qué hacer: {action}" in draft.x_text
+    assert settings.post_url(draft.slug, "x") in draft.x_text
+    assert draft.x_text.endswith("#CVE")
+    assert x_length(draft.x_text) <= 280
+
+
 def test_x_trim_and_weight(settings):
     long = "Cisco " + "Long" * 90
     url = settings.post_url("cve-2025-12345", "x")
@@ -206,13 +224,20 @@ def test_x_trim_and_weight(settings):
     ("Cisco IOS XE", "#CVE #ciberseguridad"),
     ("IOS XE", "#Cisco #CVE #ciberseguridad"),
 ])
-def test_x_context_trim_only_removes_repeated_vendor_tag(settings, product, tags):
+@pytest.mark.parametrize("kev", [
+    "En CISA KEV: se explota.",
+    "Sin explotación conocida.",
+    "Estado en CISA KEV no disponible.",
+])
+def test_x_context_trim_only_removes_repeated_vendor_tag(settings, product, tags, kev):
     result = x_template(
         f"ALERTA | {product}: CVE-2025-12345 (CVSS 9.8)", "Contexto " * 40,
         [(product, "Cisco")], f"Qué hacer: {ACTION}",
         settings.post_url("cve-2025-12345", "x"), ["#Cisco", "#CVE", "#ciberseguridad"],
+        kev=kev,
     )
     assert result.startswith(f"ALERTA | {product}:")
+    assert result.split("\n\n")[1] == kev
     assert result.splitlines()[-1] == tags
 
 

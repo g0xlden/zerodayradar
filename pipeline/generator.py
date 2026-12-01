@@ -113,27 +113,25 @@ def x_copy(head, context, action, link, hashtags):
     )
 
 
-def x_template(head, context, product_names, action, link, hashtags):
+def x_template(head, context, product_names, action, link, hashtags, *, kev="", compact_kev=""):
     def render():
-        return x_copy(head, context, action, link, hashtags)
+        details = " ".join(part for part in (context, kev) if part)
+        return x_copy(head, details, action, link, hashtags)
 
     result = render()
     if x_length(result) <= 280:
         return result
     context = ""
-    shortened = x_length(render()) > 280
-    if shortened:
-        for product, short in product_names:
-            head = head.replace(product + ":", short + ":", 1)
-    duplicate = next((
-        f"#{vendor}" for product, vendor in product_names
-        if f"#{vendor}" in hashtags
-        and re.search(rf"(?<!\w){re.escape(vendor)}(?!\w)", vendor if shortened else product, re.I)
-    ), None)
-    if duplicate and len(hashtags) > 1:
-        hashtags = [tag for tag in hashtags if tag != duplicate]
-    elif x_length(render()) > 280 and len(hashtags) > 1:
+    for product, vendor in product_names:
+        if x_length(render()) > 280 and x_length(vendor) < x_length(product):
+            head = head.replace(product + ":", vendor + ":", 1)
+            product = vendor
+        if len(hashtags) > 1 and re.search(rf"(?<!\w){re.escape(vendor)}(?!\w)", product, re.I):
+            hashtags = [tag for tag in hashtags if tag != f"#{vendor}"]
+    while x_length(render()) > 280 and len(hashtags) > 1:
         hashtags = hashtags[:-1]
+    if x_length(render()) > 280 and compact_kev:
+        kev = compact_kev
     result = render()
     if x_length(result) > 280:
         raise UnsafeContent("X template exceeds 280 weighted characters")
@@ -202,9 +200,10 @@ def alert(row, vendors, product, settings, day):
     )
     x_text = x_template(
         f"ALERTA | {product}: {cve} (CVSS {score})",
-        f"{x_impact(description, impact)} {x_kev}",
+        x_impact(description, impact),
         [(product, vendors[0])], f"Qué hacer: {action}", settings.post_url(slug, "x"),
         [f"#{vendors[0]}", "#CVE", "#ciberseguridad"],
+        kev=x_kev, compact_kev="En CISA KEV." if row["kev"] is True else "",
     )
     draft = Draft(slug, title, summary, "alerta", [cve], vendors, severity(row["cvss"]),
                   row["kev"] is True, references, body, x_text)
