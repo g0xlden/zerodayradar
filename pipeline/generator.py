@@ -108,9 +108,12 @@ def x_length(value):
 
 
 def x_copy(head, context, action, link, hashtags):
-    return "\n\n".join(
-        part for part in (head, context, action, f"{link}\n{' '.join(hashtags)}") if part
-    )
+    footer = f"{link}\n{' '.join(hashtags)}" if hashtags else link
+    return "\n\n".join(part for part in (head, context, action, footer) if part)
+
+
+class XCopyTooLong(UnsafeContent):
+    pass
 
 
 def x_template(head, context, product_names, action, link, hashtags, *, kev="", compact_kev=""):
@@ -134,8 +137,24 @@ def x_template(head, context, product_names, action, link, hashtags, *, kev="", 
         kev = compact_kev
     result = render()
     if x_length(result) > 280:
-        raise UnsafeContent("X template exceeds 280 weighted characters")
+        raise XCopyTooLong("X template exceeds 280 weighted characters")
     return result
+
+
+def minimal_alert_x_copy(head, short_head, action, link):
+    def render(text):
+        return x_copy(head, "", text, link, [])
+
+    if x_length(render("Qué hacer: …")) > 280:
+        head = short_head
+    if x_length(render(action)) <= 280:
+        return render(action)
+    words = []
+    for word in action.split():
+        if x_length(render(" ".join([*words, word, "…"]))) > 280:
+            break
+        words.append(word)
+    return render(" ".join([*words, "…"]))
 
 
 def escape(value):
@@ -177,6 +196,7 @@ def alert(row, vendors, product, settings, day):
     kev = {True: "En CISA KEV: se explota.", False: "Sin explotación conocida según CISA KEV.",
            None: "Estado en CISA KEV no disponible."}[row["kev"]]
     x_kev = "Sin explotación conocida." if row["kev"] is False else kev
+    compact_kev = {True: "En CISA KEV.", False: "No consta explotación.", None: ""}[row["kev"]]
     title = f"Alerta | {product}: {cve}"
     summary = f"{product}: CVSS {score}. {kev}"
     references = sources([cve])
@@ -198,13 +218,16 @@ def alert(row, vendors, product, settings, day):
         f"Descripción de NVD (extracto en inglés):\n\n{quote}\n\n"
         f"{glossary()}\n\n## Qué hacer\n\n{action}"
     )
-    x_text = x_template(
-        f"ALERTA | {product}: {cve} (CVSS {score})",
-        x_impact(description, impact),
-        [(product, vendors[0])], f"Qué hacer: {action}", settings.post_url(slug, "x"),
-        [f"#{vendors[0]}", "#CVE", "#ciberseguridad"],
-        kev=x_kev, compact_kev="En CISA KEV." if row["kev"] is True else "",
-    )
+    x_head = f"ALERTA | {product}: {cve} (CVSS {score})"
+    x_action = f"Qué hacer: {action}"
+    x_link = settings.post_url(slug, "x")
+    try:
+        x_text = x_template(
+            x_head, x_impact(description, impact), [(product, vendors[0])], x_action,
+            x_link, [f"#{vendors[0]}", "#CVE", "#ciberseguridad"], kev=x_kev, compact_kev=compact_kev,
+        )
+    except XCopyTooLong:
+        x_text = minimal_alert_x_copy(x_head, f"ALERTA | {cve} (CVSS {score})", x_action, x_link)
     draft = Draft(slug, title, summary, "alerta", [cve], vendors, severity(row["cvss"]),
                   row["kev"] is True, references, body, x_text)
     draft.markdown(day, settings)

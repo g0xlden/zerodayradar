@@ -186,18 +186,24 @@ def test_verified_remediation_must_have_safe_advisory(cve, settings, day):
         alert(cve, ["Cisco"], "Cisco Example", settings, day)
 
 
-def test_alert_x_keeps_long_reviewed_remediation_and_kev(cve, settings, day):
+@pytest.mark.parametrize(("kev", "status"), [
+    (True, "En CISA KEV."),
+    (False, "No consta explotación."),
+])
+def test_alert_x_keeps_long_reviewed_remediation_and_kev(cve, settings, day, kev, status):
     action = (
         "Actualicen el sistema a la versión corregida del fabricante y reinicien el servicio. "
         "Si no pueden aplicar el parche de inmediato, restrinjan la administración a la red de confianza."
     )
+    if not kev:
+        action = action.replace("de inmediato", "hoy")
     settings.allowed_hosts.add("www.cisco.com")
     settings.remediations[cve["id"]] = {"action": action, "url": "https://www.cisco.com/advisory"}
 
-    draft = alert(dict(cve, kev=True), ["Cisco"], "Cisco Example", settings, day)
+    draft = alert(dict(cve, kev=kev), ["Cisco"], "Cisco Example", settings, day)
 
     assert draft.x_text.startswith(f"ALERTA | Cisco: {cve['id']}")
-    assert "En CISA KEV" in draft.x_text
+    assert draft.x_text.split("\n\n")[1] == status
     assert f"Qué hacer: {action}" in draft.x_text
     assert settings.post_url(draft.slug, "x") in draft.x_text
     assert draft.x_text.endswith("#CVE")
