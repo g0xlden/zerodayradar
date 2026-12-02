@@ -24,6 +24,16 @@
       "Emerging Threats": 577,
       "CINS": 15000,
       "Tor exit nodes": 1269
+    },
+    "2026-12-02": {
+      "Spamhaus DROP IPv4": 1756,
+      "Spamhaus DROP IPv6": 90,
+      "OpenPhish": 300,
+      "PhishTank": 42006,
+      "CERT Polonia": 128175,
+      "Emerging Threats": 577,
+      "CINS": 15000,
+      "Tor exit nodes": 1272
     }
   },
   "last_update": "2026-12-01"
