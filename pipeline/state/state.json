@@ -10,9 +10,19 @@
       "format": "alerta",
       "status": "published",
       "sent_on": "2026-12-01"
+    },
+    "cve-2026-131965": {
+      "format": "alerta",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Alerta | WordPress: CVE-2026-131965\n\nWordPress: CVSS 9.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-131965",
+      "draft_day": "2026-12-02"
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -26,14 +36,14 @@
       "Tor exit nodes": 1269
     },
     "2026-12-02": {
-      "Spamhaus DROP IPv4": 1756,
+      "Spamhaus DROP IPv4": 1758,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41979,
-      "CERT Polonia": 128037,
-      "Emerging Threats": 577,
+      "PhishTank": 42001,
+      "CERT Polonia": 128084,
+      "Emerging Threats": 618,
       "CINS": 15000,
-      "Tor exit nodes": 1273
+      "Tor exit nodes": 1277
     }
   },
   "last_update": "2026-12-01"
