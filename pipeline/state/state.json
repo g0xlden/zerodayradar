@@ -13,16 +13,11 @@
     },
     "cve-2026-131965": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-02"
     }
   },
-  "outbox": [
-    {
-      "text": "Alerta | WordPress: CVE-2026-131965\n\nWordPress: CVSS 9.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-131965",
-      "draft_day": "2026-12-02"
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
