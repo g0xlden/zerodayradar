@@ -44,11 +44,11 @@
       "Spamhaus DROP IPv4": 1759,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 42034,
-      "CERT Polonia": 127865,
-      "Emerging Threats": 618,
+      "PhishTank": 42015,
+      "CERT Polonia": 127146,
+      "Emerging Threats": 622,
       "CINS": 15000,
-      "Tor exit nodes": 1280
+      "Tor exit nodes": 1282
     }
   },
   "last_update": "2026-12-03"
