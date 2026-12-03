@@ -1,3 +1,4 @@
 date,format,cves,vendors,channel
 2026-12-01,alerta,CVE-2026-123890,VMware,blog+x
 2026-12-01,alerta,CVE-2026-108044,Microsoft,blog+x
+2026-12-03,alerta,CVE-2026-131965,WordPress,blog+x

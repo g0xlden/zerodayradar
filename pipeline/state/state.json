@@ -1,5 +1,5 @@
 {
-  "offset": 839386219,
+  "offset": 839386221,
   "records": {
     "cve-2026-123890": {
       "format": "alerta",
@@ -13,12 +13,19 @@
     },
     "cve-2026-131965": {
       "format": "alerta",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-02"
     }
   },
-  "outbox": [],
-  "deploy_pending": false,
+  "outbox": [
+    {
+      "text": "Alerta | WordPress: CVE-2026-131965\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/cve-2026-131965/?utm_source=telegram&utm_medium=social&utm_campaign=cve-2026-131965\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=ALERTA+%7C+WordPress%3A+CVE-2026-131965+%28CVSS+9.8%29%0A%0ARevisen+si+usan+una+versi%C3%B3n+afectada.+Sin+explotaci%C3%B3n+conocida.%0A%0AQu%C3%A9+hacer%3A+Si+usan+el+producto%2C+apliquen+la+actualizaci%C3%B3n+de+seguridad+del+fabricante.%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fcve-2026-131965%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcve-2026-131965%0A%23WordPress+%23CVE+%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508627824486696",
+      "message_id": 15
+    }
+  ],
+  "deploy_pending": true,
   "counts": {
     "2026-12-01": {
       "Spamhaus DROP IPv4": 1756,
@@ -51,5 +58,5 @@
       "Tor exit nodes": 1280
     }
   },
-  "last_update": "2026-12-01"
+  "last_update": "2026-12-03"
 }
