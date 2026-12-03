@@ -41,11 +41,11 @@
       "Tor exit nodes": 1277
     },
     "2026-12-03": {
-      "Spamhaus DROP IPv4": 1758,
+      "Spamhaus DROP IPv4": 1759,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 42033,
-      "CERT Polonia": 127958,
+      "PhishTank": 42034,
+      "CERT Polonia": 127865,
       "Emerging Threats": 618,
       "CINS": 15000,
       "Tor exit nodes": 1280
