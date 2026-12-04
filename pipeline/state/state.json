@@ -33,7 +33,8 @@
     },
     "cve-2026-142961": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-04"
     },
     "cve-2026-143063": {
       "format": "alerta",
@@ -41,14 +42,7 @@
       "sent_on": "2026-12-04"
     }
   },
-  "outbox": [
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-142961\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-142961",
-      "draft_day": "2026-12-04",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -94,6 +88,6 @@
   },
   "last_update": "2026-12-03",
   "daily_deliveries": {
-    "2026-12-04": 3
+    "2026-12-04": 4
   }
 }
