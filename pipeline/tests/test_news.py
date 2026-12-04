@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from unittest.mock import Mock
 from urllib.error import HTTPError
@@ -79,6 +80,9 @@ def test_news_model_request_and_publication(monkeypatch, tmp_path, day, settings
     draft_batch(store, settings, Snapshot(), day, news=news.news_candidates)
     request, _ = read.call_args.args
     assert request.full_url == news.MODELS_URL
+    assert request.get_header("Accept") == "application/vnd.github+json"
+    assert request.get_header("X-github-api-version") == "2022-11-28"
+    assert request.get_header("User-agent") == "ZeroDayRadar"
     payload = json.loads(request.data)
     assert payload["model"] == settings.news["model"]
     assert json.loads(payload["messages"][1]["content"])["snippet"] == article.snippet
@@ -142,6 +146,56 @@ def test_models_failure_warns_without_blocking_alerts(
         assert f"({reason})." in output
         assert "private-model-token" not in output
         assert "private response detail" not in output
+
+
+@pytest.fixture
+def model_articles(monkeypatch, article, day):
+    published = datetime.combine(day, datetime.min.time(), UTC)
+    articles = [replace(article, url=f"{article.url}{index}/") for index in range(6)]
+    monkeypatch.setattr(news, "feed_articles", lambda outlet, *_: [(published, a) for a in articles]
+                        if outlet == article.outlet else [])
+    return articles
+
+
+def test_model_failure_keeps_drafts_and_does_not_mark_failed_article_seen(
+        monkeypatch, settings, day, model_articles, capsys):
+    success = (TITLE, SUMMARY)
+    failure = HTTPError(news.MODELS_URL, 400, "private response detail", None, None)
+    model = Mock(side_effect=[success, failure, success])
+    monkeypatch.setattr(news, "model_summary", model)
+    seen = set()
+    drafts, warnings = news.news_candidates(settings, day, seen, 2)
+    expected = [model_articles[i].slug for i in (0, 2)]
+    assert [draft.slug for draft in drafts] == expected
+    assert seen == set(expected)
+    assert warnings == ["No se generó el resumen de una noticia con GitHub Models (HTTP 400)."]
+    assert capsys.readouterr().err == warnings[0] + "\n"
+
+
+@pytest.mark.parametrize(("failed_calls", "reasons"), [
+    ([HTTPError(news.MODELS_URL, 429, "Rate limit", None, None)], "HTTP 429"),
+    ([ValueError(), OSError(), ValueError()], "OSError, ValueError"),
+])
+def test_model_failure_cutoff_keeps_existing_draft(
+        monkeypatch, settings, day, model_articles, failed_calls, reasons):
+    model = Mock(side_effect=[(TITLE, SUMMARY), *failed_calls, (TITLE, SUMMARY)])
+    monkeypatch.setattr(news, "model_summary", model)
+    seen = set()
+    drafts, warnings = news.news_candidates(settings, day, seen, 2)
+    assert [draft.slug for draft in drafts] == [model_articles[0].slug]
+    assert seen == {model_articles[0].slug}
+    assert model.call_count == 1 + len(failed_calls)
+    assert len(warnings) == 1
+    assert warnings[0].endswith(f"({reasons}).")
+
+
+def test_successful_model_call_resets_failure_streak(monkeypatch, settings, day, model_articles):
+    success = (TITLE, SUMMARY)
+    model = Mock(side_effect=[ValueError(), ValueError(), success, ValueError(), ValueError(), success])
+    monkeypatch.setattr(news, "model_summary", model)
+    drafts, warnings = news.news_candidates(settings, day, set(), 2)
+    assert [draft.slug for draft in drafts] == [model_articles[i].slug for i in (2, 5)]
+    assert warnings == ["No se generaron los resúmenes de 4 noticias con GitHub Models (ValueError)."]
 
 
 def test_unsafe_model_output_is_not_reported_as_model_failure(monkeypatch, settings, day, article):
