@@ -5,7 +5,7 @@ import pytest
 import yaml
 
 from feeds import Snapshot
-from generator import ACTION, alert, candidates, radar, radar_x_title, severity, x_length, x_template
+from generator import ACTION, alert, candidates, describe, radar, radar_x_title, severity, x_length, x_template
 from iocs import UnsafeContent, validate
 
 
@@ -66,6 +66,67 @@ def test_watchlist_and_priority(cve, settings, day):
     assert [draft.slug for draft in drafts] == ["cve-2025-23456", "cve-2025-12345"]
     assert warnings == []
     assert candidates(Snapshot(), settings, day, {}) == ([], [])
+
+
+@pytest.mark.parametrize(("maker", "product", "vendor"), [
+    ("Apache", "Tomcat", "Apache"),
+    ("Apache", "HTTP Server", "Apache"),
+    ("Apache", "Struts 2", "Apache"),
+    ("Apache", "ActiveMQ", "Apache"),
+    ("Apache", "Axis", "Apache"),
+    ("Apache", "Roller", "Apache"),
+    ("Palo Alto Networks", "PAN-OS", "Palo Alto Networks"),
+    ("Palo Alto Networks", "GlobalProtect", "Palo Alto Networks"),
+    ("Ivanti", "Connect Secure", "Ivanti"),
+    ("Ivanti", "Endpoint Manager Mobile (EPMM)", "Ivanti"),
+    ("Citrix", "NetScaler ADC and Gateway", "Citrix"),
+    ("OpenSSL", "OpenSSL", "OpenSSL"),
+    ("F5", "NGINX", "Nginx"),
+    ("Atlassian", "Confluence Server", "Atlassian"),
+    ("Atlassian", "Jira Server", "Atlassian"),
+])
+def test_approved_kev_products_generate_alerts(cve, settings, day, maker, product, vendor):
+    snapshot = Snapshot(cves=[dict(cve, kev=True)], kev={
+        cve["id"]: {"vendorProject": maker, "product": product},
+    })
+    drafts, warnings = candidates(snapshot, settings, day, {})
+    assert not warnings
+    draft, = drafts
+    assert draft.vendors == [vendor]
+    assert draft.title == f"Alerta | {product}: {cve['id']}"
+    assert draft.x_text.endswith(f"#{vendor.replace(' ', '')} #CVE #ciberseguridad")
+
+
+@pytest.mark.parametrize(("subject", "expected"), [
+    ("Apache Tomcat", (["Apache"], "Tomcat")),
+    ("Apache HTTP Server", (["Apache"], "Apache HTTP Server")),
+    ("apache:http_server", (["Apache"], "Apache HTTP Server")),
+    ("paloaltonetworks:pan-os", (["Palo Alto Networks"], "PAN-OS")),
+    ("paloaltonetworks:pan_os", (["Palo Alto Networks"], "PAN-OS")),
+    ("ivanti:connect_secure", (["Ivanti"], "Connect Secure")),
+    ("citrix:netscaler_adc", (["Citrix"], "NetScaler")),
+    ("OpenSSL", (["OpenSSL"], "OpenSSL")),
+    ("f5:nginx", (["Nginx"], "Nginx")),
+    ("Atlassian Confluence", (["Atlassian"], "Confluence")),
+])
+def test_approved_products_match_nvd_subjects(cve, settings, subject, expected):
+    row = dict(cve, description=f"{subject} contains a vulnerability.")
+    assert describe(row, Snapshot(), settings) == expected
+
+
+@pytest.mark.parametrize(("maker", "product"), [
+    ("Apache", "Superset"),
+    ("Apache", ""),
+    ("Acme", "HTTP Server"),
+    ("Acme", "Axis"),
+    ("F5", "BIG-IP"),
+    ("Atlassian", "Bitbucket Server"),
+])
+def test_unlisted_products_do_not_match_a_vendor_key(cve, settings, day, maker, product):
+    row = dict(cve, description=f"{maker} {product} contains a vulnerability.")
+    kev = {cve["id"]: {"vendorProject": maker, "product": product}}
+    assert candidates(Snapshot(cves=[row], kev=kev), settings, day, {}) == ([], [])
+    assert candidates(Snapshot(cves=[row]), settings, day, {}) == ([], [])
 
 
 @pytest.mark.parametrize(("description", "warning"), [

@@ -46,7 +46,8 @@ needs no paid services; X uses a Web Intent, not an API.
 
 - Drafts run at 11:17 and 23:17 UTC; Sunday also includes a Radar covering
   the seven completed UTC days (previous Sunday through Saturday).
-  Edit config/watchlist.yaml to change the LATAM vendor-to-product aliases.
+  Edit config/watchlist.yaml to change the LATAM product aliases. Vendor keys
+  are display labels; list a vendor name as an alias only to match it on its own.
   Critical or KEV-listed issues intersecting the watchlist qualify; KEV is
   ranked first. Radar sorts up to ten recent CVEs by CVSS and compares
   aggregate feed counts with the latest available snapshot from the prior week.
