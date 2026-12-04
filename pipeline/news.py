@@ -413,6 +413,7 @@ def news_candidates(settings, day, seen, limit, *, on_model=None):
         except UnsafeContent:
             continue
         reasons = []
+        content_rejected = False
         for provider, summarize in providers.items():
             if provider in rate_limited:
                 continue
@@ -420,6 +421,7 @@ def news_candidates(settings, day, seen, limit, *, on_model=None):
                 title, summary, body = summarize(article)
                 draft = news_draft(article, title, summary, body, settings, day)
             except UnsafeContent as exc:
+                content_rejected = True
                 reason = f"{provider} contenido inválido: {exc}"
                 reasons.append(reason)
                 print(reason, file=sys.stderr)
@@ -436,7 +438,7 @@ def news_candidates(settings, day, seen, limit, *, on_model=None):
         else:
             failure_reasons.update(reasons)
             failures += 1
-            consecutive_failures += 1
+            consecutive_failures = 0 if content_rejected else consecutive_failures + 1
             if len(rate_limited) == len(providers) or consecutive_failures >= 3:
                 break
             continue

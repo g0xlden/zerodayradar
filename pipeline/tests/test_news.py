@@ -494,6 +494,18 @@ def test_successful_model_call_resets_failure_streak(monkeypatch, settings, day,
     assert warnings == ["No se generaron los resúmenes de 4 noticias (GitHub Models ValueError)."]
 
 
+def test_content_rejections_do_not_stop_the_batch(monkeypatch, settings, day, model_articles):
+    rejected = (TITLE, SUMMARY, "Un solo párrafo.")
+    accepted = (TITLE, SUMMARY, BODY)
+    model = Mock(side_effect=[ValueError(), rejected, rejected, rejected, accepted])
+    monkeypatch.setattr(news, "model_summary", model)
+    seen = set()
+    drafts, warnings = news.news_candidates(settings, day, seen, 1)
+    assert [draft.slug for draft in drafts] == [model_articles[4].slug]
+    assert seen == {model_articles[4].slug}
+    assert "GitHub Models contenido inválido: News body needs four to six paragraphs" in warnings[0]
+
+
 def test_unsafe_model_output_reports_distinct_rejection_reason(monkeypatch, settings, day, article):
     published = datetime.combine(day, datetime.min.time(), UTC)
     monkeypatch.setattr(news, "feed_articles", lambda *_: [(published, article)])
