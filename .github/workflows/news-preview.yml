@@ -1,6 +1,8 @@
 name: Preview news drafts
 on:
   workflow_dispatch:
+  pull_request:
+    types: [labeled]
 
 permissions:
   contents: read
@@ -8,6 +10,10 @@ permissions:
 
 jobs:
   preview:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'news-preview' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
