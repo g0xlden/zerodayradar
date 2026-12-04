@@ -42,7 +42,11 @@
       "sent_on": "2026-12-04"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se generaron noticias: no se pudo obtener un resumen válido (Gemini HTTP 404; GitHub Models JSONDecodeError)."
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -80,7 +84,7 @@
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
       "PhishTank": 42074,
-      "CERT Polonia": 127960,
+      "CERT Polonia": 127956,
       "Emerging Threats": 622,
       "CINS": 15000,
       "Tor exit nodes": 1288
