@@ -26,6 +26,11 @@ LATAM_COUNTRIES = (
     "Nicaragua", "Panamá", "Panama", "Paraguay", "Perú", "Peru", "República Dominicana",
     "Dominican Republic", "Uruguay", "Venezuela",
 )
+REGIONAL_TERMS = re.compile(
+    r"\b(?:latinoam\w*|sudam\w*|centroam\w*|am[eé]rica latina|latam|"
+    + "|".join(map(re.escape, LATAM_COUNTRIES)) + r")\b",
+    re.I,
+)
 PROMPT = (
     "Escribe una noticia en español neutro. Devuelve solo un objeto JSON con tres cadenas: "
     "title (máximo 160 caracteres), summary (2 o 3 frases, máximo 360 caracteres) y "
@@ -360,7 +365,7 @@ def news_draft(article, title, summary, body, settings, day):
         raise UnsafeContent("News title reproduces source title")
     if re.search(r"[<>`\[\]\\*_~]|https?://|^\s*(?:[#>-]|\d+[.)]\s)", copy, re.I | re.M):
         raise UnsafeContent("News copy contains markup or a URL")
-    if not article.latam_context and re.search(r"\blatinoam[eé]rica\b|\bam[eé]rica latina\b|\blatam\b", body, re.I):
+    if not article.latam_context and REGIONAL_TERMS.search(body):
         raise UnsafeContent("News body adds unsupported regional context")
     validate(copy, set())
     if article.outlet not in settings.news["feeds"]:

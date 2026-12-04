@@ -188,6 +188,16 @@ def test_news_rejects_invalid_body(article, settings, day, body, reason):
         news.news_draft(article, TITLE, SUMMARY, body, settings, day)
 
 
+@pytest.mark.parametrize("term", [
+    "organizaciones latinoamericanas", "una empresa sudamericana",
+    "el sector centroamericano", "América Latina", "LATAM",
+    "PERÚ", "República Dominicana",
+])
+def test_news_rejects_unsupported_regional_reference(article, settings, day, term):
+    with pytest.raises(UnsafeContent, match="unsupported regional context"):
+        news.news_draft(article, TITLE, SUMMARY, BODY + f"\n\nEl aviso menciona {term}.", settings, day)
+
+
 def test_news_accepts_regional_context_when_supported(monkeypatch, article, settings, day):
     monkeypatch.setattr(news, "article_text", lambda *_: "An organization in Mexico confirmed the incident.")
     article = news.enrich_article(article, settings)
