@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 
 import yaml
 
-from iocs import URL, UnsafeContent, validate
+from iocs import URL, UnsafeContent, validate, validate_post
 
 NVD = "https://nvd.nist.gov/vuln/detail/"
 CISA = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
@@ -32,6 +32,12 @@ class Draft:
     body: str
     x_text: str
 
+    @property
+    def image(self):
+        if self.format == "noticia" and re.fullmatch(r"noticia-[a-f0-9]{24}", self.slug):
+            return f"noticias/{self.slug}.png"
+        return None
+
     def markdown(self, day, settings, *, published_at=None):
         if self.format not in FORMATS:
             raise ValueError("Invalid publication format")
@@ -45,9 +51,11 @@ class Draft:
             cves=self.cves, vendors=self.vendors, severity=self.severity, kev=self.kev,
             sources=self.sources,
         )
+        if self.image:
+            frontmatter["image"] = self.image
         post = "---\n" + yaml.safe_dump(frontmatter, allow_unicode=True, sort_keys=False)
         post += "---\n\n" + self.body + "\n"
-        validate(post, settings.trusted_hosts)
+        validate_post(post, settings.trusted_hosts)
         return post
 
     def intent(self, settings):

@@ -60,6 +60,9 @@ jobs:
             if [[ -d src/content/posts ]]; then
               git add -A -- src/content/posts
             fi
+            if [[ -d public/noticias ]]; then
+              git add -A -- public/noticias
+            fi
             if git diff --cached --quiet; then
               return
             fi

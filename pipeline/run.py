@@ -1,30 +1,37 @@
 import argparse
 import sys
 from datetime import UTC, datetime
+from pathlib import Path
 
 from config import ARGENTINA, ROOT, Settings
 from feeds import collect
 from generator import CVE_ID, RADAR_PERIOD
 from news import news_candidates
+from news_preview import preview
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram, TelegramError
 
 
 def main():
     parser = argparse.ArgumentParser(description="ZeroDayRadar editorial pipeline")
-    parser.add_argument("command", choices=("draft", "inbox", "flush", "deploy-status",
+    parser.add_argument("command", choices=("draft", "news-preview", "inbox", "flush", "deploy-status",
                                             "deploy-dispatched"))
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--cve", type=str.upper, help="Draft one CVE from the last 30 days.")
+    parser.add_argument("--output", type=Path, help="Output directory for a news preview.")
     args = parser.parse_args()
     if args.dry_run and args.command != "draft":
         parser.error("--dry-run is available only for draft")
     if args.cve is not None and (args.command != "draft" or not CVE_ID.fullmatch(args.cve)):
         parser.error("--cve requires a valid CVE ID and the draft command")
-    store = Store(ROOT)
+    if args.output is not None and args.command != "news-preview":
+        parser.error("--output is available only for news-preview")
     settings = Settings.load()
     now = datetime.now(UTC)
     day = now.date()
+    if args.command == "news-preview":
+        return preview(settings, day, args.output or Path("news-preview"))
+    store = Store(ROOT)
     local_day = now.astimezone(ARGENTINA).date()
     if args.command == "deploy-status":
         print(str(store.data["deploy_pending"]).lower())

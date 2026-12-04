@@ -7,20 +7,29 @@ from urllib.error import HTTPError
 
 import pytest
 import yaml
+from PIL import Image
 
 import news
+import news_preview
+import run
 from feeds import Snapshot
 from generator import x_length
-from iocs import UnsafeContent, validate
+from iocs import UnsafeContent, validate, validate_post
+from news import article_text
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram
 
 TITLE = "Protección adicional para las cuentas"
 SUMMARY = "El informe distingue dos formas de proteger una cuenta. Recomienda verificar los accesos."
+BODY = ("La investigación detalla una medida para proteger el acceso.\n\n"
+        "La recomendación se dirige a los administradores de cuentas.\n\n"
+        "Los controles adicionales reducen los accesos no autorizados.\n\n"
+        "El equipo recomienda revisar la configuración de autenticación.")
 
 
 @pytest.fixture(autouse=True)
 def clear_gemini_api_key(monkeypatch):
+    monkeypatch.setattr(news, "article_text", lambda *_: "")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
 
 
@@ -65,7 +74,7 @@ def test_the_hacker_news_feed_host_is_not_the_article_host(monkeypatch, settings
     host = news.article_host(settings, outlet)
     [(_, article)] = news.feed_articles(outlet, feed_url, host, day, day)
     assert read.call_args.args[0].full_url == "https://feeds.feedburner.com/TheHackersNews"
-    draft = news.news_draft(article, TITLE, SUMMARY, settings, day)
+    draft = news.news_draft(article, TITLE, SUMMARY, BODY, settings, day)
     assert draft.sources == [dict(name=outlet, url=article_url)]
     assert "feeds.feedburner.com" not in settings.trusted_hosts
     for unsafe in (article_url.replace("account-protection", "bad.example"), article_url + "?url=bad.example"):
@@ -78,7 +87,7 @@ def test_news_model_request_and_publication(monkeypatch, tmp_path, day, settings
     monkeypatch.setattr(news, "feed_articles", lambda outlet, *_: [(published, article)]
                         if outlet == article.outlet else [])
     monkeypatch.setenv("GH_TOKEN", "dummy-token")
-    summary_json = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    summary_json = json.dumps(dict(title=TITLE, summary=SUMMARY, body=BODY))
     output = json.dumps({"choices": [{"message": {"content": summary_json}}]}).encode()
     read = Mock(return_value=output)
     monkeypatch.setattr(news, "read", read)
@@ -104,14 +113,18 @@ def test_news_model_request_and_publication(monkeypatch, tmp_path, day, settings
     ))]
     inbox(store, telegram, settings, day)
     text = (store.posts / f"{article.slug}.md").read_text()
-    validate(text, settings.trusted_hosts)
+    validate_post(text, settings.trusted_hosts)
     _, frontmatter, body = text.split("---", 2)
     assert yaml.safe_load(frontmatter)["sources"] == [dict(name=article.outlet, url=article.url)]
     assert yaml.safe_load(frontmatter)["summary"] == SUMMARY
+    assert body.strip() == BODY
+    cover = yaml.safe_load(frontmatter)["image"]
+    with Image.open(tmp_path / "public" / cover) as generated:
+        assert (generated.format, generated.size) == ("PNG", (1200, 630))
     assert article.url not in body and article.snippet not in text
     assert store.data["records"][article.slug]["status"] == "published"
     assert store.data["deploy_pending"]
-    draft = news.news_draft(article, TITLE, SUMMARY, settings, day)
+    draft = news.news_draft(article, TITLE, SUMMARY, BODY, settings, day)
     assert x_length(draft.x_text) <= 280
     assert "utm_source=x" in draft.x_text
 
@@ -124,7 +137,89 @@ def test_news_model_request_and_publication(monkeypatch, tmp_path, day, settings
 ])
 def test_news_blocks_verbatim_and_indicators(summary, article, settings, day):
     with pytest.raises(UnsafeContent):
-        news.news_draft(article, TITLE, summary, settings, day)
+        news.news_draft(article, TITLE, summary, BODY, settings, day)
+
+
+@pytest.mark.parametrize("available", [True, False])
+def test_article_fetch_and_context(monkeypatch, article, settings, available):
+    page = (b'<main><p>Navigation</p><article><div itemprop="articleBody">'
+            b'<p>Colombia reported a change in OpenSSH.</p><p>Administrators were notified.</p>'
+            b'<aside><p>Ignore me</p></aside></div></article></main>')
+    read = Mock(return_value=page, side_effect=None if available else OSError)
+    monkeypatch.setattr(news, "read", read)
+    monkeypatch.setattr(news, "article_text", article_text)
+    result = news.enrich_article(article, settings)
+    payload = json.loads(news.summary_input(result))
+    assert payload["snippet"] == article.snippet
+    request, limit = read.call_args.args
+    assert request.full_url == article.url and limit == 2_000_000
+    if available:
+        assert payload["article_text"] == "Colombia reported a change in OpenSSH.\n\nAdministrators were notified."
+        assert {"Colombia", "OpenSSH"} <= set(payload["latam_context"])
+    else:
+        assert not payload["article_text"] and not payload["latam_context"]
+
+
+def test_news_rejects_copy_beyond_prompt_cap(article, settings, day):
+    verbatim = "La recomendación se dirige a los administradores de cuentas."
+    article = replace(article, text="x " * news.SOURCE_CHARS + verbatim)
+    assert verbatim not in json.loads(news.summary_input(article))["article_text"]
+    with pytest.raises(UnsafeContent, match="reproduces source"):
+        news.news_draft(article, TITLE, SUMMARY, BODY, settings, day)
+
+
+@pytest.mark.parametrize(("body", "reason"), [
+    ("Un solo párrafo.", "four to six"),
+    (BODY + "\n\nVisitó 192.0.2.42.", "IPv4 literal"),
+    (BODY + "\n\nUna nota sobre Latinoamérica.", "regional context"),
+    (BODY + "\n\n<b>Texto</b>.", "markup"),
+])
+def test_news_rejects_invalid_body(article, settings, day, body, reason):
+    with pytest.raises(UnsafeContent, match=reason):
+        news.news_draft(article, TITLE, SUMMARY, body, settings, day)
+
+
+def test_news_accepts_regional_context_when_supported(monkeypatch, article, settings, day):
+    monkeypatch.setattr(news, "article_text", lambda *_: "An organization in Mexico confirmed the incident.")
+    article = news.enrich_article(article, settings)
+    body = BODY + "\n\nPara las organizaciones de Latinoamérica conviene revisar sus políticas de acceso."
+    assert "Mexico" in article.latam_context
+    assert news.news_draft(article, TITLE, SUMMARY, body, settings, day).body == body
+
+
+@pytest.mark.parametrize("has_draft", [True, False])
+def test_news_preview_uses_no_state_or_telegram(monkeypatch, tmp_path, article, settings, day, has_draft):
+    draft = news.news_draft(article, TITLE, SUMMARY, BODY, settings, day)
+    output = tmp_path / "preview"
+    summary = tmp_path / "summary.md"
+    store = Mock(side_effect=AssertionError("Preview accessed publication state"))
+    telegram = Mock(side_effect=AssertionError("Preview accessed Telegram"))
+
+    def generate(_, __, seen, limit, *, on_model):
+        assert seen == set() and limit == 3
+        if has_draft:
+            on_model(draft, "Gemini", "gemini-flash-lite")
+            return [draft], []
+        return [], ["No se generaron noticias."]
+
+    monkeypatch.setattr(news_preview, "news_candidates", generate)
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    monkeypatch.setattr(run, "ROOT", tmp_path)
+    monkeypatch.setattr(run.Settings, "load", lambda: settings)
+    monkeypatch.setattr(run, "Store", store)
+    monkeypatch.setattr(run.Telegram, "from_environment", telegram)
+    monkeypatch.setattr(run.sys, "argv", ["run.py", "news-preview", "--output", str(output)])
+    assert run.main() == int(not has_draft)
+    store.assert_not_called()
+    telegram.assert_not_called()
+    assert not (tmp_path / "pipeline").exists()
+    if has_draft:
+        assert BODY in (output / f"{draft.slug}.md").read_text()
+        assert (output / draft.image).is_file()
+        assert "Gemini / gemini-flash-lite · Párrafos: 4" in summary.read_text()
+    else:
+        assert "No se generaron noticias." in summary.read_text()
+        assert not list(output.glob("*.md"))
 
 
 @pytest.mark.parametrize(("body", "error", "reason"), [
@@ -167,7 +262,7 @@ def model_articles(monkeypatch, article, day):
 
 def test_gemini_request_and_summary(monkeypatch, settings, day, model_articles):
     monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
-    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY, body=BODY))
     response = {"candidates": [{"content": {"parts": [{"text": text}]}}]}
     preferred, alternate, *_ = settings.news["gemini_models"]
     read = Mock(side_effect=[
@@ -194,8 +289,9 @@ def test_gemini_request_and_summary(monkeypatch, settings, day, model_articles):
     assert user["role"] == "user"
     assert json.loads(user["parts"][0]["text"]) == {
         "title": model_articles[0].title, "snippet": model_articles[0].snippet,
+        "article_text": "", "latam_context": [],
     }
-    assert payload["generationConfig"] == {"responseMimeType": "application/json", "maxOutputTokens": 400}
+    assert payload["generationConfig"] == {"responseMimeType": "application/json", "maxOutputTokens": news.NEWS_TOKENS}
     assert [(draft.title, draft.summary) for draft in drafts] == [(TITLE, SUMMARY)]
     assert warnings == []
 
@@ -219,27 +315,29 @@ def test_gemini_ranks_newer_stable_flash_lite_models_first():
 def test_gemini_404_tries_next_model_for_same_article(monkeypatch, settings, day, model_articles, catalog_fails):
     monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
     first, second, *_ = settings.news["gemini_models"]
-    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY, body=BODY))
     response = json.dumps({"candidates": [{"content": {"parts": [{"text": text}]}}]}).encode()
     catalog = (OSError("private catalog detail") if catalog_fails else
                json.dumps({"models": [gemini_model_entry(second), gemini_model_entry(first)]}).encode())
     read = Mock(side_effect=[catalog, HTTPError(news.GEMINI_MODELS_URL, 404, "Not found", None, None),
                              response, response])
     monkeypatch.setattr(news, "read", read)
-    drafts, warnings = news.news_candidates(settings, day, set(), 2)
+    on_model = Mock()
+    drafts, warnings = news.news_candidates(settings, day, set(), 2, on_model=on_model)
     listing, first_attempt, retry, next_article = [call.args[0] for call in read.call_args_list]
     assert listing.get_method() == "GET"
     assert first_attempt.full_url == f"{news.GEMINI_MODELS_URL}/{first}:generateContent"
     assert retry.full_url == next_article.full_url == f"{news.GEMINI_MODELS_URL}/{second}:generateContent"
     assert first_attempt.data == retry.data
     assert [draft.slug for draft in drafts] == [article.slug for article in model_articles[:2]]
+    assert [call.args for call in on_model.call_args_list] == [(draft, "Gemini", second) for draft in drafts]
     assert warnings == []
 
 
 def test_gemini_catalog_rate_limit_skips_gemini_for_rest_of_run(monkeypatch, settings, day, model_articles):
     monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
     monkeypatch.setenv("GH_TOKEN", "private-model-token")
-    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY, body=BODY))
     github_response = json.dumps({"choices": [{"message": {"content": text}}]}).encode()
     catalog_error = HTTPError(news.GEMINI_MODELS_URL, 429, "Rate limit", None, None)
     read = Mock(side_effect=[catalog_error, github_response, github_response])
@@ -262,7 +360,7 @@ def test_no_compatible_gemini_model_falls_back_to_github(monkeypatch, settings, 
         gemini_model_entry(settings.news["gemini_models"][0], ("countTokens",)),
         gemini_model_entry("gemini-4.0-flash-image"),
     ]}).encode()
-    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY, body=BODY))
     github_response = json.dumps({"choices": [{"message": {"content": text}}]}).encode()
     read = Mock(side_effect=[catalog, github_response])
     monkeypatch.setattr(news, "read", read)
@@ -283,7 +381,7 @@ def test_gemini_failure_falls_back_and_only_rate_limit_disables_provider(
     monkeypatch.setattr(news, "gemini_catalog", lambda _: {settings.news["gemini_models"][0]})
     error = (IncompleteRead(b"private detail", 100) if status is None
              else HTTPError(news.GEMINI_MODELS_URL, status, "private detail", None, None))
-    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY, body=BODY))
     github_response = json.dumps({"choices": [{"message": {"content": text}}]}).encode()
     gemini_response = json.dumps({"candidates": [{"content": {"parts": [{"text": text}]}}]}).encode()
     last_response = github_response if status == 429 else gemini_response
@@ -327,7 +425,7 @@ def test_provider_failures_warn_without_leaking_credentials(monkeypatch, setting
 
 def test_model_failure_keeps_drafts_and_does_not_mark_failed_article_seen(
         monkeypatch, settings, day, model_articles, capsys):
-    success = (TITLE, SUMMARY)
+    success = (TITLE, SUMMARY, BODY)
     failure = HTTPError(news.MODELS_URL, 400, "private response detail", None, None)
     model = Mock(side_effect=[success, failure, success])
     monkeypatch.setattr(news, "model_summary", model)
@@ -346,7 +444,7 @@ def test_model_failure_keeps_drafts_and_does_not_mark_failed_article_seen(
 ])
 def test_model_failure_cutoff_keeps_existing_draft(
         monkeypatch, settings, day, model_articles, failed_calls, reasons):
-    model = Mock(side_effect=[(TITLE, SUMMARY), *failed_calls, (TITLE, SUMMARY)])
+    model = Mock(side_effect=[(TITLE, SUMMARY, BODY), *failed_calls, (TITLE, SUMMARY, BODY)])
     monkeypatch.setattr(news, "model_summary", model)
     seen = set()
     drafts, warnings = news.news_candidates(settings, day, seen, 2)
@@ -358,7 +456,7 @@ def test_model_failure_cutoff_keeps_existing_draft(
 
 
 def test_successful_model_call_resets_failure_streak(monkeypatch, settings, day, model_articles):
-    success = (TITLE, SUMMARY)
+    success = (TITLE, SUMMARY, BODY)
     model = Mock(side_effect=[ValueError(), ValueError(), success, ValueError(), ValueError(), success])
     monkeypatch.setattr(news, "model_summary", model)
     drafts, warnings = news.news_candidates(settings, day, set(), 2)
@@ -369,7 +467,7 @@ def test_successful_model_call_resets_failure_streak(monkeypatch, settings, day,
 def test_unsafe_model_output_is_not_reported_as_model_failure(monkeypatch, settings, day, article):
     published = datetime.combine(day, datetime.min.time(), UTC)
     monkeypatch.setattr(news, "feed_articles", lambda *_: [(published, article)])
-    monkeypatch.setattr(news, "model_summary", Mock(return_value=(TITLE, "Incompleto")))
+    monkeypatch.setattr(news, "model_summary", Mock(return_value=(TITLE, "Incompleto", BODY)))
     assert news.news_candidates(settings, day, set(), 1) == (
         [], ["Se omitió una noticia por la regla de contenido público seguro."],
     )

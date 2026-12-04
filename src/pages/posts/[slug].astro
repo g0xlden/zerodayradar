@@ -1,6 +1,6 @@
 ---
 import { render } from 'astro:content';
-import { getPosts } from '../../lib/posts';
+import { getPosts, path } from '../../lib/posts';
 import Base from '../../layouts/Base.astro';
 import PostHeader from '../../components/PostHeader.astro';
 import PostReference from '../../components/PostReference.astro';
@@ -17,6 +17,7 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
+const source = post.data.sources[0];
 const Template =
   post.data.format === 'noticia'
     ? null
@@ -32,6 +33,7 @@ const Template =
   description={post.data.summary}
   article
   date={post.data.date}
+  cover={post.data.image}
 >
   <article class="shell article-section">
     <PostHeader post={post} /><div class="article-grid">
@@ -43,6 +45,20 @@ const Template =
             </Template>
           ) : (
             <div class="prose">
+              {post.data.image && (
+                <img
+                  class="news-cover"
+                  src={path(post.data.image)}
+                  alt=""
+                  width="1200"
+                  height="630"
+                />
+              )}
+              <p>
+                <strong>
+                  Fuente original: <a href={source.url}>{source.name}</a>
+                </strong>
+              </p>
               <Content />
             </div>
           )
@@ -52,3 +68,11 @@ const Template =
     </div>
   </article>
 </Base>
+
+<style>
+  .news-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

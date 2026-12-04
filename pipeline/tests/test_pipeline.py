@@ -17,6 +17,7 @@ from analytics import GoatCounter, published_paths
 from feeds import Snapshot
 from generator import x_length
 from news import Article, news_draft
+from test_news import BODY
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram, TelegramError
 
@@ -36,7 +37,7 @@ def test_daily_argentina_cap_persists_and_prioritizes_kev_alerts_then_news(tmp_p
     source = "https://www.bleepingcomputer.com/news/security/"
     items = [news_draft(Article("BleepingComputer", source + str(i), "Account protection", "A source."),
                         f"Protección de cuentas {i}", "El informe repasa medidas. También ofrece contexto.",
-                        settings, day) for i in range(4)]
+                        BODY, settings, day) for i in range(4)]
     collect_news = Mock(side_effect=lambda _, __, seen, limit:
                         ([draft for draft in items if draft.slug not in seen][:limit], []))
     local_day = day - timedelta(days=1)
@@ -79,7 +80,7 @@ def test_news_only_run_does_not_use_alert_capacity(tmp_path, cve, settings, day)
     telegram = Mock(spec=Telegram)
     items = [news_draft(Article("BleepingComputer", f"https://www.bleepingcomputer.com/news/security/{i}/",
                                "Account protection", "A source."), f"Protección de cuentas {i}",
-                        "El informe repasa medidas. También ofrece contexto.", settings, day)
+                        "El informe repasa medidas. También ofrece contexto.", BODY, settings, day)
              for i in range(6)]
     collect_news = Mock(side_effect=lambda _, __, seen, limit:
                         ([draft for draft in items if draft.slug not in seen][:limit], []))
@@ -109,7 +110,7 @@ def test_queued_news_obey_their_own_cap_and_do_not_preempt_an_alert(tmp_path, cv
     prior = day - timedelta(days=1)
     news_items = [news_draft(Article("BleepingComputer", f"https://www.bleepingcomputer.com/news/security/{i}/",
                                     "Account protection", "A source."), f"Protección de cuentas {i}",
-                             "El informe repasa medidas. También ofrece contexto.", settings, prior)
+                             "El informe repasa medidas. También ofrece contexto.", BODY, settings, prior)
                   for i in range(4)]
     for draft in news_items:
         store.queue(draft, draft.title, prior)
@@ -150,7 +151,7 @@ def test_publication_dates_use_local_approval_time(monkeypatch, tmp_path, settin
     telegram.chat_id = 7
     drafts = [news_draft(Article("BleepingComputer", f"https://www.bleepingcomputer.com/news/security/{i}/",
                                 "Account protection", "A source."), f"Protección de cuentas {i}",
-                         "El informe repasa medidas. También ofrece contexto.", settings, day) for i in range(2)]
+                         "El informe repasa medidas. También ofrece contexto.", BODY, settings, day) for i in range(2)]
     for draft in drafts:
         store.queue(draft, draft.title, day)
     telegram.updates.return_value = [event(i, "pub", draft.slug) for i, draft in enumerate(drafts, 1)]

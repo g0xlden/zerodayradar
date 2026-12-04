@@ -32,8 +32,12 @@ flowchart TD
   El Radar dominical no cuenta para esos límites.
 - **Noticias.** Se leen únicamente los RSS de BleepingComputer, The Hacker
   News y WeLiveSecurity, definidos en config/news.yaml. Gemini Flash-Lite
-  redacta un título y un resumen original en español neutro a partir del
-  título y el extracto públicos. Para habilitarlo, creen una clave en
+  redacta un título, un resumen breve para Telegram y X y una nota original
+  de cuatro a seis párrafos en español neutro. Lee el texto principal de
+  la página aprobada o, si no está disponible, usa el extracto del RSS.
+  Solo añade contexto latinoamericano si la fuente menciona un país de la
+  región o un producto o proveedor de la lista de seguimiento. Para
+  habilitarlo sin costo, creen una clave del nivel gratuito en
   [Google AI Studio](https://aistudio.google.com/apikey) y guárdenla como
   **GEMINI_API_KEY** con **New repository secret** en
   [Secrets de Actions](https://github.com/g0xlden/zerodayradar/settings/secrets/actions).
@@ -49,7 +53,10 @@ flowchart TD
   resumen, se avisa en Telegram sin descartar los borradores ya generados
   ni interrumpir las alertas. Se rechazan coincidencias textuales largas y
   contenido inseguro; el enlace al artículo va en las fuentes. Las noticias
-  pasan por los mismos tres botones.
+  pasan por los mismos tres botones. Al aprobar una noticia se guarda una
+  portada PNG en public/noticias/; las alertas no cambian. El flujo manual
+  **News preview** genera hasta tres borradores reales con portadas y los
+  sube como artefacto, sin tocar Telegram, el estado ni el CSV.
 - **Sondeo en lugar de webhook.** getUpdates y cron no requieren un endpoint
   público ni mantenimiento continuo. El sondeo se programa en los minutos
   07, 22, 37 y 52 de cada hora (UTC). Se persiste el último update_id procesado

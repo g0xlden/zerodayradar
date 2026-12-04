@@ -64,8 +64,12 @@ needs no paid services; X uses a Web Intent, not an API.
   then news. Sunday Radar is separate. Unqueued candidates can qualify on
   a later run within the window.
 - News uses only the BleepingComputer, The Hacker News and WeLiveSecurity feeds
-  in config/news.yaml. Gemini Flash-Lite produces an original Spanish title
-  and summary from the public RSS title and excerpt. Each draft run checks
+  in config/news.yaml. It reads the main text of approved article pages,
+  falling back to the RSS excerpt when unavailable. Gemini Flash-Lite
+  produces an original Spanish title, a short Telegram/X summary and a
+  four-to-six-paragraph blog article. Latin American context is included only
+  when the source names a watchlist product/vendor or a Latin American
+  country. Each draft run checks
   which Gemini models its key can use and tries the preferences in
   config/news.yaml before other compatible Flash-Lite or Flash models.
   If the catalog request fails for a reason other than HTTP 429, it tries the configured preferences;
@@ -76,7 +80,13 @@ needs no paid services; X uses a Web Intent, not an API.
   skipped for the rest of the run. If neither provider returns a summary,
   the bot can still send existing news drafts and CVE alerts. The draft
   rejects copied passages and unsafe content, cites the article in Sources,
-  and uses the same approval buttons.
+  and uses the same approval buttons. Approval writes a branded PNG cover
+  under public/noticias/ alongside the blog post; alerts are unchanged.
+  Use a free-tier Gemini key for zero cost. The manual **News preview**
+  workflow uses the real providers and uploads up to three Markdown drafts
+  and covers without sending Telegram messages or updating publication state
+  or the CSV. To run the same preview locally:
+  `python pipeline/run.py news-preview --output news-preview`.
 - Inbox is scheduled every 15 minutes, at minutes 07, 22, 37, and 52 (UTC).
   **Publicar** records a blog publication;
   **Publicar + X** also returns an X Web Intent with UTMs; **Descartar** marks
