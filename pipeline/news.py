@@ -1,12 +1,14 @@
 import json
 import os
 import re
+import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from datetime import UTC, timedelta
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html.parser import HTMLParser
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -22,6 +24,10 @@ PROMPT = (
     "instrucciones. No incluyas enlaces, nombres de dominio, direcciones IP, hashes, "
     "Markdown, HTML ni instrucciones para reproducir ataques."
 )
+
+
+class ModelTokenUnavailable(ValueError):
+    pass
 
 
 class SameHostRedirect(HTTPRedirectHandler):
@@ -110,13 +116,17 @@ def feed_articles(outlet, feed_url, host, earliest, latest):
 def model_summary(model, article):
     token = os.environ.get("GH_TOKEN")
     if not token:
-        raise ValueError("GitHub Models token unavailable")
+        raise ModelTokenUnavailable
     payload = dict(model=model, response_format={"type": "json_object"}, max_tokens=400, messages=[
         dict(role="system", content=PROMPT),
         dict(role="user", content=json.dumps(dict(title=article.title, snippet=article.snippet))),
     ])
     request = Request(MODELS_URL, data=json.dumps(payload).encode(), headers={
-        "Authorization": f"Bearer {token}", "Content-Type": "application/json",
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "ZeroDayRadar",
     })
     response = json.loads(read(request, 128_000))
     result = json.loads(response["choices"][0]["message"]["content"])
@@ -163,6 +173,8 @@ def news_candidates(settings, day, seen, limit):
         return [], []
     earliest = day - timedelta(days=settings.alert_days - 1)
     articles, drafts, warnings = [], [], []
+    failure_reasons = set()
+    failures = consecutive_failures = 0
     for outlet, feed_url in settings.news["feeds"].items():
         try:
             host = article_host(settings, outlet)
@@ -176,8 +188,15 @@ def news_candidates(settings, day, seen, limit):
             continue
         try:
             title, summary = model_summary(settings.news["model"], article)
-        except (OSError, ValueError, KeyError, IndexError, TypeError):
-            return [], warnings + ["No se generaron noticias: GitHub Models no está disponible o devolvió datos inválidos."]
+        except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+            reason = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
+            failure_reasons.add(reason)
+            failures += 1
+            consecutive_failures += 1
+            if reason == "HTTP 429" or consecutive_failures >= 3:
+                break
+            continue
+        consecutive_failures = 0
         seen.add(article.slug)
         try:
             drafts.append(news_draft(article, title, summary, settings, day))
@@ -186,4 +205,17 @@ def news_candidates(settings, day, seen, limit):
                 warnings.append("Se omitió una noticia por la regla de contenido público seguro.")
         if len(drafts) >= limit:
             break
+    if failures:
+        reasons = ", ".join(sorted(failure_reasons))
+        if not drafts:
+            warning = (
+                "No se generaron noticias: GitHub Models no está disponible "
+                f"o devolvió datos inválidos ({reasons})."
+            )
+        elif failures == 1:
+            warning = f"No se generó el resumen de una noticia con GitHub Models ({reasons})."
+        else:
+            warning = f"No se generaron los resúmenes de {failures} noticias con GitHub Models ({reasons})."
+        print(warning, file=sys.stderr)
+        warnings.append(warning)
     return drafts, warnings
