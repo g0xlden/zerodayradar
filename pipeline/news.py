@@ -91,6 +91,7 @@ class ArticleText(HTMLParser):
     VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
             "link", "meta", "param", "source", "track", "wbr"}
     IGNORE = {"aside", "footer", "nav", "script", "style", "noscript", "template", "svg"}
+    BLOCKS = {"p", "li", "h2", "h3"}
     BODY = re.compile(r"(?:article[-_ ]?(?:body|content)|news[-_ ]story[-_ ]content|post[-_ ]content)", re.I)
 
     def __init__(self):
@@ -103,7 +104,7 @@ class ArticleText(HTMLParser):
             return
         metadata = " ".join(value or "" for key, value in attrs if key in ("id", "class", "itemprop"))
         rank = 3 if self.BODY.search(metadata) else {"main": 1, "article": 2}.get(tag, 0)
-        self.stack.append((tag, rank, [] if tag == "p" else None))
+        self.stack.append((tag, rank, [] if tag in self.BLOCKS else None))
 
     def handle_data(self, data):
         if any(tag in self.IGNORE for tag, _, _ in self.stack):

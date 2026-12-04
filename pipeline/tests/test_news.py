@@ -168,6 +168,15 @@ def test_news_rejects_copy_beyond_prompt_cap(article, settings, day):
         news.news_draft(article, TITLE, SUMMARY, BODY, settings, day)
 
 
+def test_article_text_includes_listed_defensive_steps():
+    parser = news.ArticleText()
+    parser.feed("<article><h2>Defensive steps</h2><p>Review the settings.</p>"
+                "<ul><li>Enable alerts.</li><li><p>Revoke unused access.</p></li></ul></article>")
+    assert parser.content().split("\n\n") == [
+        "Defensive steps", "Review the settings.", "Enable alerts.", "Revoke unused access.",
+    ]
+
+
 @pytest.mark.parametrize(("body", "reason"), [
     ("Un solo párrafo.", "four to six"),
     (BODY + "\n\nVisitó 192.0.2.42.", "IPv4 literal"),
