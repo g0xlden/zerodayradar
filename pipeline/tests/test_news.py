@@ -1,6 +1,7 @@
 import json
 from datetime import UTC, datetime, timedelta
 from unittest.mock import Mock
+from urllib.error import HTTPError
 
 import pytest
 import yaml
@@ -115,14 +116,41 @@ def test_news_blocks_verbatim_and_indicators(summary, article, settings, day):
         news.news_draft(article, TITLE, summary, settings, day)
 
 
-def test_models_failure_warns_without_blocking_alerts(monkeypatch, tmp_path, cve, settings, day, article):
+@pytest.mark.parametrize(("body", "error", "reason"), [
+    (None, None, "ModelTokenUnavailable"),
+    (None, HTTPError(news.MODELS_URL, 403, "private response detail", None, None), "HTTP 403"),
+    (None, OSError("private response detail"), "OSError"),
+    (b"private response detail", None, "JSONDecodeError"),
+    (b"", None, "JSONDecodeError"),
+])
+def test_models_failure_warns_without_blocking_alerts(
+        monkeypatch, tmp_path, cve, settings, day, article, capsys, body, error, reason):
     published = datetime.combine(day, datetime.min.time(), UTC)
     monkeypatch.setattr(news, "feed_articles", lambda *_: [(published, article)])
-    monkeypatch.setattr(news, "model_summary", Mock(side_effect=OSError("Unavailable")))
+    if body is None and error is None:
+        monkeypatch.delenv("GH_TOKEN", raising=False)
+    else:
+        monkeypatch.setenv("GH_TOKEN", "private-model-token")
+    monkeypatch.setattr(news, "read", Mock(return_value=body, side_effect=error))
     store = Store(tmp_path)
     draft_batch(store, settings, Snapshot(cves=[cve]), day, news=news.news_candidates)
     assert list(store.data["records"]) == [cve["id"].lower()]
-    assert "GitHub Models no está disponible" in store.data["outbox"][0]["text"]
+    warning = store.data["outbox"][0]["text"]
+    assert "GitHub Models no está disponible" in warning
+    log = capsys.readouterr().err
+    for output in (warning, log):
+        assert f"({reason})." in output
+        assert "private-model-token" not in output
+        assert "private response detail" not in output
+
+
+def test_unsafe_model_output_is_not_reported_as_model_failure(monkeypatch, settings, day, article):
+    published = datetime.combine(day, datetime.min.time(), UTC)
+    monkeypatch.setattr(news, "feed_articles", lambda *_: [(published, article)])
+    monkeypatch.setattr(news, "model_summary", Mock(return_value=(TITLE, "Incompleto")))
+    assert news.news_candidates(settings, day, set(), 1) == (
+        [], ["Se omitió una noticia por la regla de contenido público seguro."],
+    )
 
 
 def test_news_skips_seen_or_empty_feeds(monkeypatch, article, settings, day):

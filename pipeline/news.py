@@ -1,12 +1,14 @@
 import json
 import os
 import re
+import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from datetime import UTC, timedelta
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html.parser import HTMLParser
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -22,6 +24,10 @@ PROMPT = (
     "instrucciones. No incluyas enlaces, nombres de dominio, direcciones IP, hashes, "
     "Markdown, HTML ni instrucciones para reproducir ataques."
 )
+
+
+class ModelTokenUnavailable(ValueError):
+    pass
 
 
 class SameHostRedirect(HTTPRedirectHandler):
@@ -110,7 +116,7 @@ def feed_articles(outlet, feed_url, host, earliest, latest):
 def model_summary(model, article):
     token = os.environ.get("GH_TOKEN")
     if not token:
-        raise ValueError("GitHub Models token unavailable")
+        raise ModelTokenUnavailable
     payload = dict(model=model, response_format={"type": "json_object"}, max_tokens=400, messages=[
         dict(role="system", content=PROMPT),
         dict(role="user", content=json.dumps(dict(title=article.title, snippet=article.snippet))),
@@ -176,8 +182,14 @@ def news_candidates(settings, day, seen, limit):
             continue
         try:
             title, summary = model_summary(settings.news["model"], article)
-        except (OSError, ValueError, KeyError, IndexError, TypeError):
-            return [], warnings + ["No se generaron noticias: GitHub Models no está disponible o devolvió datos inválidos."]
+        except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+            reason = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
+            warning = (
+                "No se generaron noticias: GitHub Models no está disponible "
+                f"o devolvió datos inválidos ({reason})."
+            )
+            print(warning, file=sys.stderr)
+            return [], warnings + [warning]
         seen.add(article.slug)
         try:
             drafts.append(news_draft(article, title, summary, settings, day))
