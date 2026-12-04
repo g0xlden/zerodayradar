@@ -77,9 +77,14 @@ def article_url(url, host):
     return canonical
 
 
-def feed_articles(outlet, feed_url, allowed_hosts, earliest, latest):
-    host = urlsplit(feed_url).netloc
-    if host not in allowed_hosts or urlsplit(feed_url).scheme != "https":
+def article_host(settings, outlet):
+    feed_url = settings.news["feeds"][outlet]
+    return settings.news.get("article_hosts", {}).get(outlet, urlsplit(feed_url).netloc)
+
+
+def feed_articles(outlet, feed_url, host, earliest, latest):
+    feed = urlsplit(feed_url)
+    if feed.scheme != "https" or not feed.hostname or feed.netloc != feed.hostname:
         raise ValueError("Unapproved news feed")
     request = Request(feed_url, headers={"User-Agent": "ZeroDayRadar RSS reader"})
     channel = ET.fromstring(read(request, 2_000_000)).find("channel")
@@ -137,8 +142,9 @@ def news_draft(article, title, summary, settings, day):
     if re.search(r"[<>`]|!\[|https?://", title + " " + summary, re.I):
         raise UnsafeContent("News copy contains markup or a URL")
     validate(title + "\n" + summary, set())
-    feed = settings.news["feeds"].get(article.outlet, "")
-    url = article_url(article.url, urlsplit(feed).netloc)
+    if article.outlet not in settings.news["feeds"]:
+        raise UnsafeContent("Unapproved news outlet")
+    url = article_url(article.url, article_host(settings, article.outlet))
     link = settings.post_url(article.slug, "x")
     try:
         x_text = x_template(f"NOTICIA | {title}", summary, [], "", link, ["#ciberseguridad"])
@@ -159,7 +165,10 @@ def news_candidates(settings, day, seen, limit):
     articles, drafts, warnings = [], [], []
     for outlet, feed_url in settings.news["feeds"].items():
         try:
-            articles.extend(feed_articles(outlet, feed_url, settings.allowed_hosts, earliest, day))
+            host = article_host(settings, outlet)
+            if host not in settings.allowed_hosts:
+                raise ValueError("Unapproved news article host")
+            articles.extend(feed_articles(outlet, feed_url, host, earliest, day))
         except (OSError, ValueError, ET.ParseError):
             warnings.append(f"No se pudo leer el RSS de {outlet}.")
     for _, article in sorted(articles, key=lambda entry: entry[0], reverse=True):

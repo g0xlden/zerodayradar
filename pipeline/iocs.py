@@ -16,6 +16,7 @@ DOMAIN = re.compile(
 )
 PROSE_PRODUCT_NAMES = {"ASP.NET", "Node.js", "Vue.js"}
 URL_SUFFIX = re.compile(r"[/#?]|:\d")
+THN_ARTICLE = re.compile(r"/\d{4}/\d{2}/[a-z0-9-]+\.html", re.I)
 IPV4 = re.compile(r"(?<![\w.])(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?![\w]|\.[0-9])")
 IPV6 = re.compile(r"(?i)(?<![\w:])(?=[a-f0-9:.]*:[a-f0-9:.]*:)[a-f0-9:.]+(?![\w:])")
 HEX_HASH = re.compile(
@@ -55,7 +56,10 @@ def validate(text, trusted_hosts):
                 raise UnsafeContent("unapproved URL")
         except ValueError as exc:
             raise UnsafeContent("unapproved URL") from exc
-        tail = parts.path + "?" + parts.query + "#" + parts.fragment
+        path = parts.path
+        if parts.hostname == "thehackernews.com" and THN_ARTICLE.fullmatch(path):
+            path = path.removesuffix(".html")
+        tail = path + "?" + parts.query + "#" + parts.fragment
         check_ips(tail)
         if DOMAIN.search(tail):
             raise UnsafeContent("domain inside URL")

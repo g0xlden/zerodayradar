@@ -37,11 +37,32 @@ def test_rss_filters_dates_and_links_and_parses_text(monkeypatch, settings, day)
     ]) + "</channel></rss>"
     monkeypatch.setattr(news, "read", Mock(return_value=page.encode()))
     outlet = "BleepingComputer"
-    [(_, result)] = news.feed_articles(outlet, settings.news["feeds"][outlet], settings.allowed_hosts,
+    [(_, result)] = news.feed_articles(outlet, settings.news["feeds"][outlet], news.article_host(settings, outlet),
                                        day - timedelta(days=1), day)
     assert result.url == "https://www.bleepingcomputer.com/news/security/accounts/"
     assert result.title == "Security & privacy"
     assert result.snippet.split() == ["Read", "this", "report", "."]
+
+
+def test_the_hacker_news_feed_host_is_not_the_article_host(monkeypatch, settings, day):
+    outlet = "The Hacker News"
+    article_url = "https://thehackernews.com/2025/03/account-protection.html"
+    page = f"""<rss><channel><item>
+    <title>Account safeguards</title><description>New guidance was published this week.</description>
+    <link>{article_url}</link><pubDate>Wed, 05 Mar 2025 23:00:00 GMT</pubDate>
+    </item></channel></rss>"""
+    read = Mock(return_value=page.encode())
+    monkeypatch.setattr(news, "read", read)
+    feed_url = settings.news["feeds"][outlet]
+    host = news.article_host(settings, outlet)
+    [(_, article)] = news.feed_articles(outlet, feed_url, host, day, day)
+    assert read.call_args.args[0].full_url == "https://feeds.feedburner.com/TheHackersNews"
+    draft = news.news_draft(article, TITLE, SUMMARY, settings, day)
+    assert draft.sources == [dict(name=outlet, url=article_url)]
+    assert "feeds.feedburner.com" not in settings.trusted_hosts
+    for unsafe in (article_url.replace("account-protection", "bad.example"), article_url + "?url=bad.example"):
+        with pytest.raises(UnsafeContent):
+            validate(unsafe, settings.trusted_hosts)
 
 
 def test_news_model_request_and_publication(monkeypatch, tmp_path, day, settings, article):
