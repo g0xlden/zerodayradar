@@ -15,6 +15,8 @@ class Settings:
     glossary_path: str
     alert_days: int
     alert_min_cvss: float
+    news_early_max: int
+    news_fill_from_hour: int
     allowed_hosts: set[str]
     remediations: dict[str, dict[str, str]]
     watchlist: dict[str, list[str]]

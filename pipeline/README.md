@@ -56,6 +56,9 @@ needs no paid services; X uses a Web Intent, not an API.
 - The bot sends at most four candidates per Argentina calendar day, in
   priority order: KEV alerts, other watchlist alerts, then news. Sunday Radar
   is separate. Unqueued candidates can qualify on a later run within the window.
+  Runs starting before 20:00 Argentina time can use at most two of the day's
+  slots for news. The 20:17 run can fill any slots left after alerts. Both
+  the early news limit and the cutoff hour are in config/settings.yaml.
 - News uses only the BleepingComputer, The Hacker News and WeLiveSecurity feeds
   in config/news.yaml. GitHub Models uses the draft workflow's GITHUB_TOKEN
   with models: read and the configured small model to produce an original

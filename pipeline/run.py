@@ -1,4 +1,5 @@
 import argparse
+import os
 import sys
 from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
@@ -26,7 +27,11 @@ def main():
     settings = Settings.load()
     now = datetime.now(UTC)
     day = now.date()
-    local_day = now.astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date()
+    zone = ZoneInfo("America/Argentina/Buenos_Aires")
+    local = now.astimezone(zone)
+    started = os.environ.get("PIPELINE_STARTED_AT")
+    local_start = datetime.fromtimestamp(int(started), zone) if started else local
+    local_hour = local_start.hour if local_start.date() == local.date() else local.hour
     if args.command == "deploy-status":
         print(str(store.data["deploy_pending"]).lower())
     elif args.command == "deploy-dispatched":
@@ -39,7 +44,7 @@ def main():
         elif day.weekday() == 6:
             days = max(days, RADAR_PERIOD.days + 1)
         draft_batch(store, settings, collect(days), day, args.dry_run, cve=args.cve,
-                    local_day=local_day, news=news_candidates)
+                    local_day=local.date(), local_hour=local_hour, news=news_candidates)
         if not args.dry_run:
             store.save()
     else:
@@ -48,7 +53,7 @@ def main():
             if args.command == "inbox":
                 inbox(store, telegram, settings, day)
                 store.save()
-            elif not flush(store, telegram, settings, day, local_day=local_day):
+            elif not flush(store, telegram, settings, day, local_day=local.date(), local_hour=local_hour):
                 print("Some Telegram messages could not be delivered; they remain queued.",
                       file=sys.stderr)
                 return 1

@@ -58,7 +58,15 @@ class Store:
         self.data["deploy_pending"] = True
 
 
-def draft_batch(store, settings, snapshot, day, dry_run=False, *, cve=None, local_day=None, news=None):
+def news_capacity(store, settings, day_key, hour):
+    if hour >= settings.news_fill_from_hour:
+        return DAILY_LIMIT
+    sent = store.data.get("daily_news_deliveries", {}).get(day_key, 0)
+    return max(0, settings.news_early_max - sent)
+
+
+def draft_batch(store, settings, snapshot, day, dry_run=False, *, cve=None,
+                local_day=None, local_hour=0, news=None):
     history = store.data["counts"]
     last_week = day - timedelta(days=7)
     baseline = next((history[key] for key in sorted(history, reverse=True)
@@ -66,11 +74,15 @@ def draft_batch(store, settings, snapshot, day, dry_run=False, *, cve=None, loca
     drafts, warnings = candidates(snapshot, settings, day, baseline, cve=cve)
     drafts = [draft for draft in drafts if draft.slug not in store.data["records"]
               and not (store.posts / f"{draft.slug}.md").exists()]
-    sent = store.data.get("daily_deliveries", {}).get(str(local_day or day), 0)
-    queued = sum("draft" in item and store.data["records"][item["draft"]]["format"] != "radar"
-                 for item in store.data["outbox"])
-    remaining = max(0, DAILY_LIMIT - sent - queued)
-    if not cve and news and (news_slots := remaining - sum(draft.format != "radar" for draft in drafts)) > 0:
+    day_key = str(local_day or day)
+    sent = store.data.get("daily_deliveries", {}).get(day_key, 0)
+    queued = [store.data["records"][item["draft"]] for item in store.data["outbox"] if "draft" in item]
+    pending_formats = [record["format"] for record in queued if record["status"] == "pending"]
+    remaining = max(0, DAILY_LIMIT - sent - pending_formats.count("alerta"))
+    alert_slots = sum(draft.format == "alerta" for draft in drafts)
+    news_slots = min(remaining - alert_slots, news_capacity(store, settings, day_key, local_hour))
+    news_slots -= pending_formats.count("noticia")
+    if not cve and news and news_slots > 0:
         seen = set(store.data["records"]) | {post.stem for post in store.posts.glob("noticia-*.md")}
         articles, news_warnings = news(settings, day, seen, news_slots)
         drafts.extend(articles)
@@ -160,13 +172,16 @@ def inbox(store, telegram, settings, day):
         store.data["last_update"] = str(day)
 
 
-def flush(store, telegram, settings, day, *, local_day=None):
+def flush(store, telegram, settings, day, *, local_day=None, local_hour=0):
     if store.data["deploy_pending"]:
         raise ValueError("Dispatch the deployment before flushing the Telegram outbox")
     failed = []
     local_day = local_day or day
+    day_key = str(local_day)
     deliveries = store.data.get("daily_deliveries", {})
-    delivered = deliveries.get(str(local_day), 0)
+    news_deliveries = store.data.get("daily_news_deliveries", {})
+    delivered = deliveries.get(day_key, 0)
+    news_remaining = news_capacity(store, settings, day_key, local_hour)
     deferred = []
 
     def priority(item):
@@ -186,26 +201,31 @@ def flush(store, telegram, settings, day, *, local_day=None):
                 record = store.data["records"][item["draft"]]
                 if record["status"] != "pending":
                     continue
-                if record["format"] != "radar" and delivered >= DAILY_LIMIT:
+                fmt = record["format"]
+                if (fmt != "radar" and delivered >= DAILY_LIMIT) or (fmt == "noticia" and not news_remaining):
                     deferred.append(item)
                     continue
                 text = item["text"]
-                if record["format"] == "radar":
+                if fmt == "radar":
                     draft_day = date.fromisoformat(item["draft_day"])
                     text += "\n\n" + footer(*radar_window(draft_day),
                                              store.data["records"], settings, store.posts)
                 telegram.send(text, reply_markup=keyboard(item["draft"]))
                 record["sent_on"] = day.isoformat()
-                if record["format"] != "radar":
+                if fmt != "radar":
                     delivered += 1
-                    deliveries[str(local_day)] = delivered
+                    deliveries[day_key] = delivered
+                if fmt == "noticia":
+                    news_remaining -= 1
+                    news_deliveries[day_key] = news_deliveries.get(day_key, 0) + 1
             elif "text" in item:
                 telegram.send(item["text"])
         except TelegramError:
             failed.append(item)
     store.data["outbox"] = failed + deferred
-    if deliveries:
-        store.data["daily_deliveries"] = {key: value for key, value in deliveries.items()
-                                          if key >= str(local_day - timedelta(days=14))}
+    cutoff = str(local_day - timedelta(days=14))
+    for counter, counts in (("daily_deliveries", deliveries), ("daily_news_deliveries", news_deliveries)):
+        if counts:
+            store.data[counter] = {key: value for key, value in counts.items() if key >= cutoff}
     store.save()
     return not failed
