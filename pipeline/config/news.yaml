@@ -1,4 +1,5 @@
 model: openai/gpt-4o-mini
+gemini_model: gemini-2.5-flash-lite
 feeds:
   BleepingComputer: https://www.bleepingcomputer.com/feed/
   The Hacker News: https://feeds.feedburner.com/TheHackersNews

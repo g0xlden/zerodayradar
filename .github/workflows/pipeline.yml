@@ -15,6 +15,8 @@ on:
         required: true
       GOATCOUNTER_TOKEN:
         required: false
+      GEMINI_API_KEY:
+        required: false
 
 concurrency:
   group: zerodayradar-state-writer
@@ -46,6 +48,7 @@ jobs:
           GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
           GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
           export GIT_AUTHOR_NAME='github-actions[bot]'
