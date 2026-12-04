@@ -18,16 +18,11 @@
     },
     "cve-2026-118743": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-04"
     }
   },
-  "outbox": [
-    {
-      "text": "Alerta | Microsoft: CVE-2026-118743\n\nMicrosoft: CVSS 9.6. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-118743",
-      "draft_day": "2026-12-04"
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
