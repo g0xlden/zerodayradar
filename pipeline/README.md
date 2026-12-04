@@ -39,6 +39,11 @@ needs no paid services; X uses a Web Intent, not an API.
 5. Configure the external draft schedule on cron-job.org to dispatch draft.yml
    at 08:17, 14:17 and 20:17 Argentina time (11:17, 17:17 and 23:17 UTC).
    Verify changes locally and in CI without manually dispatching production runs.
+6. For Gemini news summaries, create an API key in
+   [Google AI Studio](https://aistudio.google.com/apikey). In the repository's
+   [Actions secrets](https://github.com/g0xlden/zerodayradar/settings/secrets/actions),
+   choose **New repository secret** and save the key as **GEMINI_API_KEY**.
+   Do not paste it into chat, logs, or the repository.
 
 ## Operation
 
@@ -59,12 +64,15 @@ needs no paid services; X uses a Web Intent, not an API.
   then news. Sunday Radar is separate. Unqueued candidates can qualify on
   a later run within the window.
 - News uses only the BleepingComputer, The Hacker News and WeLiveSecurity feeds
-  in config/news.yaml. GitHub Models uses the draft workflow's GITHUB_TOKEN
-  with models: read and the configured small model to produce an original
-  Spanish title and summary. The draft rejects copied passages and unsafe
-  content, cites the article in Sources, and uses the same approval buttons.
-  If Models fails or reaches its free rate limit, the bot warns on Telegram
-  and can still deliver CVE alerts.
+  in config/news.yaml. Gemini Flash-Lite produces an original Spanish title
+  and summary from the public RSS title and excerpt. Without a Gemini key,
+  or if a Gemini request fails, GitHub Models is the fallback and uses the
+  draft workflow's GITHUB_TOKEN with models: read. Both model IDs are
+  configurable in config/news.yaml. A provider that returns HTTP 429 is
+  skipped for the rest of the run. If neither provider returns a summary,
+  the bot can still send existing news drafts and CVE alerts. The draft
+  rejects copied passages and unsafe content, cites the article in Sources,
+  and uses the same approval buttons.
 - Inbox is scheduled every 15 minutes, at minutes 07, 22, 37, and 52 (UTC).
   **Publicar** records a blog publication;
   **Publicar + X** also returns an X Web Intent with UTMs; **Descartar** marks

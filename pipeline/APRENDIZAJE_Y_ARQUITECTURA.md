@@ -9,7 +9,7 @@ prepara borradores; una persona decide qué publicar.
 ~~~mermaid
 flowchart TD
     A["GitHub Actions: tres veces al día"] --> B["ThreatPulse-IOC: NVD, CISA KEV y feeds"]
-    A --> K["RSS de noticias y resumen con GitHub Models"]
+    A --> K["RSS de noticias: Gemini con respaldo de GitHub Models"]
     B --> C["Selección LATAM y plantillas en español"]
     C --> D["Filtro de contenido público y borrador en Git"]
     K --> D
@@ -31,11 +31,19 @@ flowchart TD
   hasta tres alertas y tres noticias. Dentro de las alertas, KEV va primero.
   El Radar dominical no cuenta para esos límites.
 - **Noticias.** Se leen únicamente los RSS de BleepingComputer, The Hacker
-  News y WeLiveSecurity, definidos en config/news.yaml. GitHub Models redacta
-  un título y un resumen original en español neutro. Se rechazan coincidencias
-  textuales largas y contenido inseguro; el enlace al artículo va en las
-  fuentes. Si falla el modelo, se avisa en Telegram y las alertas siguen
-  su curso. Las noticias pasan por los mismos tres botones.
+  News y WeLiveSecurity, definidos en config/news.yaml. Gemini Flash-Lite
+  redacta un título y un resumen original en español neutro a partir del
+  título y el extracto públicos. Para habilitarlo, creen una clave en
+  [Google AI Studio](https://aistudio.google.com/apikey) y guárdenla como
+  **GEMINI_API_KEY** con **New repository secret** en
+  [Secrets de Actions](https://github.com/g0xlden/zerodayradar/settings/secrets/actions).
+  No compartan la clave en chats, logs ni commits. Si falta la clave o falla
+  Gemini, se intenta con GitHub Models. Se dejan de hacer solicitudes a un
+  proveedor que devuelva HTTP 429 durante esa corrida. Si no se obtiene un
+  resumen, se avisa en Telegram sin descartar los borradores ya generados
+  ni interrumpir las alertas. Se rechazan coincidencias textuales largas y
+  contenido inseguro; el enlace al artículo va en las fuentes. Las noticias
+  pasan por los mismos tres botones.
 - **Sondeo en lugar de webhook.** getUpdates y cron no requieren un endpoint
   público ni mantenimiento continuo. El sondeo se programa en los minutos
   07, 22, 37 y 52 de cada hora (UTC). Se persiste el último update_id procesado

@@ -18,6 +18,11 @@ TITLE = "Protección adicional para las cuentas"
 SUMMARY = "El informe distingue dos formas de proteger una cuenta. Recomienda verificar los accesos."
 
 
+@pytest.fixture(autouse=True)
+def clear_gemini_api_key(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+
+
 @pytest.fixture
 def article():
     return news.Article("BleepingComputer", "https://www.bleepingcomputer.com/news/security/accounts/",
@@ -79,6 +84,7 @@ def test_news_model_request_and_publication(monkeypatch, tmp_path, day, settings
     store = Store(tmp_path)
     draft_batch(store, settings, Snapshot(), day, news=news.news_candidates)
     request, _ = read.call_args.args
+    read.assert_called_once()
     assert request.full_url == news.MODELS_URL
     assert request.get_header("Accept") == "application/vnd.github+json"
     assert request.get_header("X-github-api-version") == "2022-11-28"
@@ -140,10 +146,10 @@ def test_models_failure_warns_without_blocking_alerts(
     draft_batch(store, settings, Snapshot(cves=[cve]), day, news=news.news_candidates)
     assert list(store.data["records"]) == [cve["id"].lower()]
     warning = store.data["outbox"][0]["text"]
-    assert "GitHub Models no está disponible" in warning
+    assert "No se generaron noticias:" in warning
     log = capsys.readouterr().err
     for output in (warning, log):
-        assert f"({reason})." in output
+        assert f"(GitHub Models {reason})." in output
         assert "private-model-token" not in output
         assert "private response detail" not in output
 
@@ -157,6 +163,76 @@ def model_articles(monkeypatch, article, day):
     return articles
 
 
+def test_gemini_request_and_summary(monkeypatch, settings, day, model_articles):
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    response = {"candidates": [{"content": {"parts": [{"text": text}]}}]}
+    read = Mock(return_value=json.dumps(response).encode())
+    monkeypatch.setattr(news, "read", read)
+    drafts, warnings = news.news_candidates(settings, day, set(), 1)
+    read.assert_called_once()
+    request, _ = read.call_args.args
+    assert request.get_method() == "POST"
+    assert request.full_url == f"{news.GEMINI_MODELS_URL}/{settings.news['gemini_model']}:generateContent"
+    assert request.get_header("X-goog-api-key") == "private-gemini-key"
+    assert request.get_header("Authorization") is None
+    assert "private-gemini-key" not in request.data.decode()
+    payload = json.loads(request.data)
+    assert payload["systemInstruction"]["parts"] == [{"text": news.PROMPT}]
+    user = payload["contents"][0]
+    assert user["role"] == "user"
+    assert json.loads(user["parts"][0]["text"]) == {
+        "title": model_articles[0].title, "snippet": model_articles[0].snippet,
+    }
+    assert payload["generationConfig"] == {"responseMimeType": "application/json", "maxOutputTokens": 400}
+    assert [(draft.title, draft.summary) for draft in drafts] == [(TITLE, SUMMARY)]
+    assert warnings == []
+
+
+@pytest.mark.parametrize("status", [400, 429])
+def test_gemini_failure_falls_back_and_only_rate_limit_disables_provider(
+        monkeypatch, settings, day, model_articles, status):
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    monkeypatch.setenv("GH_TOKEN", "private-model-token")
+    error = HTTPError(news.GEMINI_MODELS_URL, status, "private detail", None, None)
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    github_response = json.dumps({"choices": [{"message": {"content": text}}]}).encode()
+    gemini_response = json.dumps({"candidates": [{"content": {"parts": [{"text": text}]}}]}).encode()
+    last_response = github_response if status == 429 else gemini_response
+    read = Mock(side_effect=[error, github_response, last_response])
+    monkeypatch.setattr(news, "read", read)
+    drafts, warnings = news.news_candidates(settings, day, set(), 2)
+    requests = [call.args[0] for call in read.call_args_list]
+    assert requests[0].full_url.startswith(news.GEMINI_MODELS_URL)
+    assert requests[1].full_url == news.MODELS_URL
+    assert requests[1].get_header("X-goog-api-key") is None
+    assert requests[1].get_header("Authorization") == "Bearer private-model-token"
+    assert requests[2].full_url.startswith(news.MODELS_URL if status == 429 else news.GEMINI_MODELS_URL)
+    assert [draft.slug for draft in drafts] == [article.slug for article in model_articles[:2]]
+    assert warnings == []
+
+
+def test_provider_failures_warn_without_leaking_credentials(monkeypatch, settings, day, model_articles, capsys):
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    monkeypatch.setenv("GH_TOKEN", "private-model-token")
+    read = Mock(side_effect=[
+        HTTPError(news.GEMINI_MODELS_URL, 429, "private-gemini-key", None, None),
+        b"private-model-token",
+        HTTPError(news.MODELS_URL, 429, "private-model-token", None, None),
+    ])
+    monkeypatch.setattr(news, "read", read)
+    seen = set()
+    drafts, warnings = news.news_candidates(settings, day, seen, 2)
+    assert read.call_count == 3
+    assert drafts == []
+    assert seen == set()
+    assert len(warnings) == 1
+    for output in (warnings[0], capsys.readouterr().err):
+        assert "Gemini HTTP 429; GitHub Models HTTP 429; GitHub Models JSONDecodeError" in output
+        assert "private-gemini-key" not in output
+        assert "private-model-token" not in output
+
+
 def test_model_failure_keeps_drafts_and_does_not_mark_failed_article_seen(
         monkeypatch, settings, day, model_articles, capsys):
     success = (TITLE, SUMMARY)
@@ -168,13 +244,13 @@ def test_model_failure_keeps_drafts_and_does_not_mark_failed_article_seen(
     expected = [model_articles[i].slug for i in (0, 2)]
     assert [draft.slug for draft in drafts] == expected
     assert seen == set(expected)
-    assert warnings == ["No se generó el resumen de una noticia con GitHub Models (HTTP 400)."]
+    assert warnings == ["No se generó el resumen de una noticia (GitHub Models HTTP 400)."]
     assert capsys.readouterr().err == warnings[0] + "\n"
 
 
 @pytest.mark.parametrize(("failed_calls", "reasons"), [
-    ([HTTPError(news.MODELS_URL, 429, "Rate limit", None, None)], "HTTP 429"),
-    ([ValueError(), OSError(), ValueError()], "OSError, ValueError"),
+    ([HTTPError(news.MODELS_URL, 429, "Rate limit", None, None)], "GitHub Models HTTP 429"),
+    ([ValueError(), OSError(), ValueError()], "GitHub Models OSError; GitHub Models ValueError"),
 ])
 def test_model_failure_cutoff_keeps_existing_draft(
         monkeypatch, settings, day, model_articles, failed_calls, reasons):
@@ -195,7 +271,7 @@ def test_successful_model_call_resets_failure_streak(monkeypatch, settings, day,
     monkeypatch.setattr(news, "model_summary", model)
     drafts, warnings = news.news_candidates(settings, day, set(), 2)
     assert [draft.slug for draft in drafts] == [model_articles[i].slug for i in (2, 5)]
-    assert warnings == ["No se generaron los resúmenes de 4 noticias con GitHub Models (ValueError)."]
+    assert warnings == ["No se generaron los resúmenes de 4 noticias (GitHub Models ValueError)."]
 
 
 def test_unsafe_model_output_is_not_reported_as_model_failure(monkeypatch, settings, day, article):

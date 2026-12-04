@@ -9,13 +9,14 @@ from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html.parser import HTMLParser
 from urllib.error import HTTPError
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from generator import Draft, XCopyTooLong, escape, x_copy, x_template
 from iocs import UnsafeContent, validate
 
 MODELS_URL = "https://models.github.ai/inference/chat/completions"
+GEMINI_MODELS_URL = "https://generativelanguage.googleapis.com/v1beta/models"
 PROMPT = (
     "Escribe una noticia breve en español neutro. Devuelve solo un objeto JSON con dos cadenas: "
     "title (máximo 160 caracteres) y summary (2 o 3 frases, máximo 360 caracteres). "
@@ -113,13 +114,25 @@ def feed_articles(outlet, feed_url, host, earliest, latest):
             yield date, Article(outlet, url, title, snippet)
 
 
+def summary_input(article):
+    return json.dumps(dict(title=article.title, snippet=article.snippet))
+
+
+def parse_summary(content):
+    result = json.loads(content)
+    title, summary = result["title"], result["summary"]
+    if not isinstance(title, str) or not isinstance(summary, str):
+        raise ValueError("Invalid model response")
+    return title, summary
+
+
 def model_summary(model, article):
     token = os.environ.get("GH_TOKEN")
     if not token:
         raise ModelTokenUnavailable
     payload = dict(model=model, response_format={"type": "json_object"}, max_tokens=400, messages=[
         dict(role="system", content=PROMPT),
-        dict(role="user", content=json.dumps(dict(title=article.title, snippet=article.snippet))),
+        dict(role="user", content=summary_input(article)),
     ])
     request = Request(MODELS_URL, data=json.dumps(payload).encode(), headers={
         "Authorization": f"Bearer {token}",
@@ -129,11 +142,22 @@ def model_summary(model, article):
         "User-Agent": "ZeroDayRadar",
     })
     response = json.loads(read(request, 128_000))
-    result = json.loads(response["choices"][0]["message"]["content"])
-    title, summary = result["title"], result["summary"]
-    if not isinstance(title, str) or not isinstance(summary, str):
-        raise ValueError("Invalid model response")
-    return title, summary
+    return parse_summary(response["choices"][0]["message"]["content"])
+
+
+def gemini_summary(model, article, api_key):
+    payload = dict(
+        systemInstruction=dict(parts=[dict(text=PROMPT)]),
+        contents=[dict(role="user", parts=[dict(text=summary_input(article))])],
+        generationConfig=dict(responseMimeType="application/json", maxOutputTokens=400),
+    )
+    request = Request(f"{GEMINI_MODELS_URL}/{quote(model, safe='')}:generateContent",
+                      data=json.dumps(payload).encode(), headers={
+                          "x-goog-api-key": api_key,
+                          "Content-Type": "application/json",
+                      })
+    response = json.loads(read(request, 128_000))
+    return parse_summary(response["candidates"][0]["content"]["parts"][0]["text"])
 
 
 def ngrams(text, size=6):
@@ -175,6 +199,12 @@ def news_candidates(settings, day, seen, limit):
     articles, drafts, warnings = [], [], []
     failure_reasons = set()
     failures = consecutive_failures = 0
+    providers = {}
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if api_key:
+        providers["Gemini"] = lambda article: gemini_summary(settings.news["gemini_model"], article, api_key)
+    providers["GitHub Models"] = lambda article: model_summary(settings.news["model"], article)
+    rate_limited = set()
     for outlet, feed_url in settings.news["feeds"].items():
         try:
             host = article_host(settings, outlet)
@@ -186,14 +216,24 @@ def news_candidates(settings, day, seen, limit):
     for _, article in sorted(articles, key=lambda entry: entry[0], reverse=True):
         if article.slug in seen:
             continue
-        try:
-            title, summary = model_summary(settings.news["model"], article)
-        except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
-            reason = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
-            failure_reasons.add(reason)
+        reasons = []
+        for provider, summarize in providers.items():
+            if provider in rate_limited:
+                continue
+            try:
+                title, summary = summarize(article)
+                break
+            except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+                status = exc.code if isinstance(exc, HTTPError) else None
+                reason = f"HTTP {status}" if status is not None else type(exc).__name__
+                reasons.append(f"{provider} {reason}")
+                if status == 429:
+                    rate_limited.add(provider)
+        else:
+            failure_reasons.update(reasons)
             failures += 1
             consecutive_failures += 1
-            if reason == "HTTP 429" or consecutive_failures >= 3:
+            if len(rate_limited) == len(providers) or consecutive_failures >= 3:
                 break
             continue
         consecutive_failures = 0
@@ -206,16 +246,16 @@ def news_candidates(settings, day, seen, limit):
         if len(drafts) >= limit:
             break
     if failures:
-        reasons = ", ".join(sorted(failure_reasons))
+        details = "; ".join(sorted(failure_reasons))
         if not drafts:
             warning = (
-                "No se generaron noticias: GitHub Models no está disponible "
-                f"o devolvió datos inválidos ({reasons})."
+                "No se generaron noticias: no se pudo obtener un resumen válido "
+                f"({details})."
             )
         elif failures == 1:
-            warning = f"No se generó el resumen de una noticia con GitHub Models ({reasons})."
+            warning = f"No se generó el resumen de una noticia ({details})."
         else:
-            warning = f"No se generaron los resúmenes de {failures} noticias con GitHub Models ({reasons})."
+            warning = f"No se generaron los resúmenes de {failures} noticias ({details})."
         print(warning, file=sys.stderr)
         warnings.append(warning)
     return drafts, warnings
