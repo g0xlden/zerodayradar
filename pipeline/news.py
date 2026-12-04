@@ -10,7 +10,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from http.client import HTTPException
 from urllib.error import HTTPError
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from generator import Draft, XCopyTooLong, escape, x_copy, x_template
@@ -30,6 +30,15 @@ PROMPT = (
 
 class ModelTokenUnavailable(ValueError):
     pass
+
+
+class GeminiFailure(Exception):
+    def __init__(self, reasons, rate_limited=False):
+        self.reasons = reasons
+        self.rate_limited = rate_limited
+
+
+MODEL_ERRORS = (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError)
 
 
 class SameHostRedirect(HTTPRedirectHandler):
@@ -161,6 +170,78 @@ def gemini_summary(model, article, api_key):
     return parse_summary(response["candidates"][0]["content"]["parts"][0]["text"])
 
 
+def gemini_catalog(api_key):
+    models, seen_tokens = set(), set()
+    query = {"pageSize": 1000}
+    while True:
+        request = Request(f"{GEMINI_MODELS_URL}?{urlencode(query)}",
+                          headers={"x-goog-api-key": api_key})
+        response = json.loads(read(request, 2_000_000))
+        if not isinstance(response, dict):
+            raise ValueError("Invalid Gemini model catalog")
+        for entry in response.get("models", []):
+            name = entry["name"]
+            if not isinstance(name, str):
+                raise ValueError("Invalid Gemini model name")
+            name = name.removeprefix("models/")
+            if ("generateContent" in entry.get("supportedGenerationMethods", [])
+                    and re.fullmatch(r"gemini-[a-z0-9][a-z0-9.-]*", name)):
+                models.add(name)
+        token = response.get("nextPageToken")
+        if not token:
+            return models
+        if not isinstance(token, str) or token in seen_tokens:
+            raise ValueError("Invalid Gemini page token")
+        seen_tokens.add(token)
+        query["pageToken"] = token
+
+
+def gemini_version(model):
+    match = re.match(r"gemini-(\d+(?:\.\d+)*)-", model)
+    return tuple(map(int, match[1].split("."))) if match else ()
+
+
+def gemini_model_order(preferred, available):
+    ranked = sorted(
+        (name for name in available if "-flash" in name
+         and not {"preview", "exp", "tts", "image", "live", "audio"}.intersection(name.split("-"))),
+        key=lambda name: ("-flash-lite" in name, gemini_version(name), name), reverse=True,
+    )
+    return list(dict.fromkeys([*(name for name in preferred if name in available), *ranked]))
+
+
+def model_failure_reason(exc):
+    return f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
+
+
+class GeminiSummarizer:
+    def __init__(self, preferred, api_key):
+        self.preferred = preferred
+        self.api_key = api_key
+        self.models = None
+        self.unavailable_reasons = []
+
+    def __call__(self, article):
+        if self.models is None:
+            try:
+                self.models = gemini_model_order(self.preferred, gemini_catalog(self.api_key))
+            except MODEL_ERRORS as exc:
+                self.models = list(self.preferred)
+                self.unavailable_reasons.append(f"Gemini ListModels {model_failure_reason(exc)}")
+        while self.models:
+            model = self.models[0]
+            try:
+                return gemini_summary(model, article, self.api_key)
+            except MODEL_ERRORS as exc:
+                reason = f"Gemini {model_failure_reason(exc)} en {model}"
+                status = exc.code if isinstance(exc, HTTPError) else None
+                if status != 404:
+                    raise GeminiFailure([*self.unavailable_reasons, reason], status == 429) from None
+                self.unavailable_reasons.append(reason)
+                self.models.pop(0)
+        raise GeminiFailure(self.unavailable_reasons or ["Gemini sin modelos compatibles"])
+
+
 def ngrams(text, size=6):
     words = re.findall(r"[^\W_]+", text.casefold())
     return {tuple(words[i:i + size]) for i in range(len(words) - size + 1)}
@@ -203,7 +284,7 @@ def news_candidates(settings, day, seen, limit):
     providers = {}
     api_key = os.environ.get("GEMINI_API_KEY")
     if api_key:
-        providers["Gemini"] = lambda article: gemini_summary(settings.news["gemini_model"], article, api_key)
+        providers["Gemini"] = GeminiSummarizer(settings.news["gemini_models"], api_key)
     providers["GitHub Models"] = lambda article: model_summary(settings.news["model"], article)
     rate_limited = set()
     for outlet, feed_url in settings.news["feeds"].items():
@@ -224,11 +305,13 @@ def news_candidates(settings, day, seen, limit):
             try:
                 title, summary = summarize(article)
                 break
-            except (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError) as exc:
-                status = exc.code if isinstance(exc, HTTPError) else None
-                reason = f"HTTP {status}" if status is not None else type(exc).__name__
-                reasons.append(f"{provider} {reason}")
-                if status == 429:
+            except GeminiFailure as exc:
+                reasons.extend(exc.reasons)
+                if exc.rate_limited:
+                    rate_limited.add(provider)
+            except MODEL_ERRORS as exc:
+                reasons.append(f"{provider} {model_failure_reason(exc)}")
+                if isinstance(exc, HTTPError) and exc.code == 429:
                     rate_limited.add(provider)
         else:
             failure_reasons.update(reasons)

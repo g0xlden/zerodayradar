@@ -65,10 +65,14 @@ needs no paid services; X uses a Web Intent, not an API.
   a later run within the window.
 - News uses only the BleepingComputer, The Hacker News and WeLiveSecurity feeds
   in config/news.yaml. Gemini Flash-Lite produces an original Spanish title
-  and summary from the public RSS title and excerpt. Without a Gemini key,
-  or if a Gemini request fails, GitHub Models is the fallback and uses the
-  draft workflow's GITHUB_TOKEN with models: read. Both model IDs are
-  configurable in config/news.yaml. A provider that returns HTTP 429 is
+  and summary from the public RSS title and excerpt. Each draft run checks
+  which Gemini models its key can use and tries the preferences in
+  config/news.yaml before other compatible Flash-Lite or Flash models.
+  If the catalog request fails, it tries the configured preferences;
+  if a model returns HTTP 404, it tries the next one without waiting for
+  another run. Without a Gemini key or usable Gemini response, GitHub Models
+  is the fallback and uses the draft workflow's GITHUB_TOKEN with models: read.
+  Its model ID is also configurable. A provider that returns HTTP 429 is
   skipped for the rest of the run. If neither provider returns a summary,
   the bot can still send existing news drafts and CVE alerts. The draft
   rejects copied passages and unsafe content, cites the article in Sources,
