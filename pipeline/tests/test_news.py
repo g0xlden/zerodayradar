@@ -217,6 +217,25 @@ def test_regional_context_requires_vendor_for_product_matches(monkeypatch, artic
     assert news.enrich_article(article, settings).latam_context == expected
 
 
+@pytest.mark.parametrize(("text", "country"), [
+    ("Brazilian organizations were notified.", "Brasil"),
+    ("Organizaciones brasileñas recibieron el aviso.", "Brasil"),
+    ("Mexican and Argentinian agencies reviewed the incident.", "México"),
+    ("Las autoridades argentinas investigan.", "Argentina"),
+    ("Latin American companies received a warning.", "América Latina"),
+    ("The report has no regional references.", None),
+])
+def test_regional_context_detects_source_demonyms(monkeypatch, article, settings, day, text, country):
+    monkeypatch.setattr(news, "article_text", lambda *_: text)
+    enriched = news.enrich_article(article, settings)
+    if country:
+        assert country in enriched.latam_context
+        body = BODY + f"\n\nEl aviso es relevante para las organizaciones de {country}."
+        assert news.news_draft(enriched, TITLE, SUMMARY, body, settings, day).body == body
+    else:
+        assert not enriched.latam_context
+
+
 @pytest.mark.parametrize("has_draft", [True, False])
 def test_news_preview_uses_no_state_or_telegram(monkeypatch, tmp_path, article, settings, day, has_draft):
     draft = news.news_draft(article, TITLE, SUMMARY, BODY, settings, day)

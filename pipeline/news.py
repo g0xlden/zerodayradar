@@ -26,6 +26,29 @@ LATAM_COUNTRIES = (
     "Nicaragua", "Panamá", "Panama", "Paraguay", "Perú", "Peru", "República Dominicana",
     "Dominican Republic", "Uruguay", "Venezuela",
 )
+LATAM_DEMONYMS = {
+    "Argentina": r"argentine(?:s)?|argentinian(?:s)?|argentin[oa]s?",
+    "Bolivia": r"bolivian(?:s|[oa]s?)?",
+    "Brasil": r"brazilian(?:s)?|brasileñ[oa]s?",
+    "Chile": r"chilean(?:s)?|chilen[oa]s?",
+    "Colombia": r"colombian(?:s|[oa]s?)?",
+    "Costa Rica": r"costa[ -]rican(?:s)?|costarricenses?",
+    "Cuba": r"cuban(?:s|[oa]s?)?",
+    "Ecuador": r"ecuadorian(?:s)?|ecuatorian[oa]s?",
+    "El Salvador": r"salvadoran(?:s)?|salvadoreñ[oa]s?",
+    "Guatemala": r"guatemalan(?:s)?|guatemaltec[oa]s?",
+    "Haití": r"haitian(?:s|[oa]s?)?",
+    "Honduras": r"honduran(?:s)?|hondureñ[oa]s?",
+    "México": r"mexican(?:s|[oa]s?)?",
+    "Nicaragua": r"nicaraguan(?:s)?|nicaragüenses?",
+    "Panamá": r"panamanian(?:s)?|panameñ[oa]s?",
+    "Paraguay": r"paraguayan(?:s)?|paraguay[oa]s?",
+    "Perú": r"peruvian(?:s)?|peruan[oa]s?",
+    "República Dominicana": r"dominican(?:s|[oa]s?)?",
+    "Uruguay": r"uruguayan(?:s)?|uruguay[oa]s?",
+    "Venezuela": r"venezuelan(?:s|[oa]s?)?",
+    "América Latina": r"latin[ -]americans?|latinoamerican[oa]s?",
+}
 REGIONAL_TERMS = re.compile(
     r"\b(?:latinoam\w*|sudam\w*|centroam\w*|am[eé]rica latina|latam|"
     + "|".join(map(re.escape, LATAM_COUNTRIES)) + r")\b",
@@ -184,6 +207,8 @@ def enrich_article(article, settings):
     text = article_text(article, settings)
     source = " ".join((article.title, article.snippet, text))
     context = [country for country in LATAM_COUNTRIES if matches_alias(country, source)]
+    context.extend(country for country, demonyms in LATAM_DEMONYMS.items()
+                   if re.search(rf"\b(?:{demonyms})\b", source, re.I))
     for vendor, products in settings.watchlist.items():
         vendor_matches = matches_alias(vendor, source)
         if vendor_matches:
