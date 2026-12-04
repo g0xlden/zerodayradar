@@ -10,6 +10,7 @@ import yaml
 from PIL import Image
 
 import news
+import news_cover
 import news_preview
 import run
 from feeds import Snapshot
@@ -158,6 +159,25 @@ def test_article_fetch_and_context(monkeypatch, article, settings, available):
         assert {"Colombia", "OpenSSH"} <= set(payload["latam_context"])
     else:
         assert not payload["article_text"] and not payload["latam_context"]
+
+
+def test_news_cover_renders_spanish_glyphs(tmp_path, article, settings, day):
+    title = "áéíóúüñÁÉÍÓÚÜÑ¿¡"
+    font = news_cover.cover_font(64)
+    missing = bytes(font.getmask("\U0010ffff"))
+    for char in title:
+        glyph = font.getmask(char)
+        assert glyph.getbbox() and bytes(glyph) != missing, char
+    draft = news.news_draft(article, title, SUMMARY, BODY, settings, day)
+    news_cover.write_cover(draft, tmp_path)
+    with Image.open(tmp_path / draft.image) as cover:
+        assert (cover.format, cover.size) == ("PNG", (1200, 630))
+
+
+def test_news_cover_requires_the_bundled_font(monkeypatch, tmp_path):
+    monkeypatch.setattr(news_cover, "COVER_FONT", tmp_path / news_cover.COVER_FONT.name)
+    with pytest.raises(FileNotFoundError):
+        news_cover.cover_font(64)
 
 
 def test_news_rejects_copy_beyond_prompt_cap(article, settings, day):
