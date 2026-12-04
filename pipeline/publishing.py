@@ -48,9 +48,11 @@ class Store:
         self.data["records"][draft.slug] = dict(format=draft.format, status="pending")
         self.data["outbox"].append(dict(text=preview, draft=draft.slug, draft_day=str(day), kev=draft.kev))
 
-    def approve(self, draft, settings, day, channel):
+    def approve(self, draft, settings, channel):
         post = self.posts / f"{draft.slug}.md"
-        body = draft.markdown(day, settings, published_at=datetime.now(ARGENTINA))
+        published_at = datetime.now(ARGENTINA)
+        publication_day = published_at.date()
+        body = draft.markdown(publication_day, settings, published_at=published_at)
         post.parent.mkdir(parents=True, exist_ok=True)
         if post.exists():
             raise UnsafeContent("Publication path already exists")
@@ -60,7 +62,7 @@ class Store:
             writer = csv.writer(output, lineterminator="\n")
             if output.tell() == 0:
                 writer.writerow(("date", "format", "cves", "vendors", "channel"))
-            writer.writerow((day.isoformat(), draft.format, ";".join(draft.cves),
+            writer.writerow((publication_day.isoformat(), draft.format, ";".join(draft.cves),
                              ";".join(draft.vendors), channel))
         self.data["deploy_pending"] = True
 
@@ -128,7 +130,7 @@ def draft_batch(store, settings, snapshot, day, dry_run=False, *, cve=None,
                                 if key >= str(day - timedelta(days=14))}
 
 
-def callback(store, telegram, query, settings, day):
+def callback(store, telegram, query, settings):
     message = query.get("message", {})
     if message.get("chat", {}).get("id") != telegram.chat_id:
         return
@@ -150,7 +152,7 @@ def callback(store, telegram, query, settings, day):
         text = f"{draft.title}\n\nDescartado. No se volverá a sugerir."
     else:
         intent = draft.intent(settings) if action == "pubx" else None
-        store.approve(draft, settings, day, "blog+x" if intent else "blog")
+        store.approve(draft, settings, "blog+x" if intent else "blog")
         record["status"] = "published"
         ack = "Aprobado."
         text = (f"{draft.title}\n\nAprobado. El despliegue está en curso:\n"
@@ -171,7 +173,7 @@ def inbox(store, telegram, settings, day):
             continue
         if "callback_query" in update:
             try:
-                callback(store, telegram, update["callback_query"], settings, day)
+                callback(store, telegram, update["callback_query"], settings)
             except UnsafeContent:
                 query = update["callback_query"]
                 store.data["outbox"].append(dict(

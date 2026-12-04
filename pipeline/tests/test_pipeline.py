@@ -139,9 +139,10 @@ def test_legacy_delivery_counters_migrate_without_resetting_caps(tmp_path, cve, 
     assert store.data["daily_news_deliveries"] == {str(day): 2}
 
 
-def test_publication_dates_keep_time_offset_without_changing_csv(monkeypatch, tmp_path, settings, day):
+@pytest.mark.parametrize("poll_day_offset", [0, 1])
+def test_publication_dates_use_local_approval_time(monkeypatch, tmp_path, settings, day, poll_day_offset):
     store = Store(tmp_path)
-    timestamps = [datetime.fromisoformat(f"{day}T{hour:02}:17:00-03:00") for hour in (8, 14)]
+    timestamps = [datetime.fromisoformat(f"{day}T{hour:02}:17:00-03:00") for hour in (21, 23)]
     clock = Mock(wraps=datetime)
     clock.now.side_effect = timestamps
     monkeypatch.setattr(publishing, "datetime", clock)
@@ -153,7 +154,7 @@ def test_publication_dates_keep_time_offset_without_changing_csv(monkeypatch, tm
     for draft in drafts:
         store.queue(draft, draft.title, day)
     telegram.updates.return_value = [event(i, "pub", draft.slug) for i, draft in enumerate(drafts, 1)]
-    inbox(store, telegram, settings, day)
+    inbox(store, telegram, settings, day + timedelta(days=poll_day_offset))
     for draft, timestamp in zip(drafts, timestamps):
         text = (store.posts / f"{draft.slug}.md").read_text(encoding="utf-8")
         assert f"date: '{timestamp.isoformat()}'" in text
@@ -205,7 +206,10 @@ def test_manual_cve_cli_rejects_wrong_command_or_invalid_id(monkeypatch, command
 
 
 @pytest.mark.parametrize("action", ["pub", "pubx", "dis"])
-def test_decision_persists_offset_and_is_idempotent(tmp_path, cve, settings, day, action):
+def test_decision_persists_offset_and_is_idempotent(monkeypatch, tmp_path, cve, settings, day, action):
+    clock = Mock(wraps=datetime)
+    clock.now.return_value = datetime.fromisoformat(f"{day}T08:17:00-03:00")
+    monkeypatch.setattr(publishing, "datetime", clock)
     store = Store(tmp_path)
     telegram = Mock(spec=Telegram)
     telegram.chat_id = 7

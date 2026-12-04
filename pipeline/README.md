@@ -71,7 +71,8 @@ needs no paid services; X uses a Web Intent, not an API.
   the candidate permanently discarded. The CSV has date, format, cves, vendors,
   channel (blog or blog+x); multiple CVEs/vendors use semicolons.
   Blog frontmatter retains the approval time and Argentina offset so posts
-  published on the same day can sort by time; the CSV date remains date-only.
+  published on the same day can sort by time. The CSV records the corresponding
+  Argentina calendar date without the time.
 - Each run commits state before confirming Telegram deliveries or dispatching
   Pages. If dispatch fails, the next scheduled run retries the durable deploy
   flag. Telegram sends are at-least-once if a runner stops immediately after
