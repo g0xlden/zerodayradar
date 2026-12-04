@@ -181,6 +181,24 @@ def test_news_trims_overlong_summaries(article, settings, day, complete_sentence
         assert raw.startswith(draft.summary[:-1] + " ")
 
 
+def test_summary_limit_counts_utf16_units(article, settings, day):
+    raw = f"{SUMMARY} El informe incluye {'📰 ' * 95}al final."
+    assert len(raw) < news.SUMMARY_LIMIT < len(raw.encode("utf-16-le")) // 2
+    draft = news.news_draft(article, TITLE, raw, BODY, settings, day)
+    assert draft.summary == SUMMARY
+    with pytest.raises(UnsafeContent, match="Summary exceeds blog limit"):
+        replace(draft, summary=raw).markdown(day, settings)
+
+
+@pytest.mark.parametrize("abbreviation", ["EE. UU.", "Inc.", "A.", "J. R."])
+def test_summary_ignores_abbreviation_when_looking_for_a_sentence_end(abbreviation):
+    raw = f"El informe menciona a {abbreviation} " + "información pertinente " * 24 + "para el lector."
+    fitted = news.fit_summary(raw)
+    assert len(fitted) <= news.SUMMARY_LIMIT and fitted.endswith("…")
+    assert raw.startswith(fitted[:-1] + " ")
+    assert len(fitted) > 320
+
+
 def test_article_text_includes_listed_defensive_steps():
     parser = news.ArticleText()
     parser.feed("<article><h2>Defensive steps</h2><p>Review the settings.</p>"

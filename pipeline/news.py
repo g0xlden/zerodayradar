@@ -14,7 +14,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from generator import SUMMARY_LIMIT, Draft, XCopyTooLong, matches_alias, x_copy, x_template
+from generator import SUMMARY_LIMIT, Draft, XCopyTooLong, matches_alias, utf16_length, x_copy, x_template
 from iocs import UnsafeContent, validate
 
 MODELS_URL = "https://models.github.ai/inference/chat/completions"
@@ -54,6 +54,10 @@ REGIONAL_TERMS = re.compile(
     r"\b(?:latinoam\w*|sudam\w*|centroam\w*|am[eé]rica latina|latam|"
     + "|".join(map(re.escape, LATAM_COUNTRIES)) + r")\b",
     re.I,
+)
+SENTENCE_END = re.compile(r"[.!?]+(?=\s|$)")
+ABBREVIATION_END = re.compile(
+    r"\b(?:[^\W\d_]|EE|UU|Inc|Corp|Ltd|Sr|Sra|Dr|Dra|Ud|Uds|p\.\s*ej|e\.g|i\.e)\.$", re.I,
 )
 PROMPT = (
     "Escribe una noticia en español neutro. Devuelve solo un objeto JSON con tres cadenas: "
@@ -382,21 +386,29 @@ def ngrams(text, size=6):
     return {tuple(words[i:i + size]) for i in range(len(words) - size + 1)}
 
 
+def fit_summary(summary):
+    summary = " ".join(summary.split())
+    ends = [match.end() for match in SENTENCE_END.finditer(summary)
+            if not ABBREVIATION_END.search(summary, 0, match.end())]
+    if utf16_length(summary) <= SUMMARY_LIMIT:
+        if not 2 <= len(ends) <= 3 or ends[-1] != len(summary):
+            raise UnsafeContent("News summary needs two or three complete sentences")
+        return summary
+    end = next((end for end in reversed(ends[:3]) if utf16_length(summary[:end]) <= SUMMARY_LIMIT), None)
+    if end is not None:
+        return summary[:end]
+    head = summary.encode("utf-16-le")[:2 * (SUMMARY_LIMIT - 1)].decode("utf-16-le", errors="ignore")
+    if not summary[len(head)].isspace():
+        head = head.rpartition(" ")[0] or head
+    return head.rstrip() + "…"
+
+
 def news_draft(article, title, summary, body, settings, day):
-    title, summary = (" ".join(value.split()) for value in (title, summary))
+    title = " ".join(title.split())
     paragraphs = re.split(r"\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*", body.strip())
     if not 4 <= len(paragraphs) <= 6 or any(not paragraph.strip() for paragraph in paragraphs):
         raise UnsafeContent("News body needs four to six paragraphs")
-    sentence_ends = [match.end() for match in re.finditer(r"[.!?]+(?=\s|$)", summary)]
-    if len(summary) > SUMMARY_LIMIT:
-        complete = [end for end in sentence_ends[:3] if end <= SUMMARY_LIMIT]
-        if complete:
-            summary = summary[:complete[-1]]
-        else:
-            head = summary[:SUMMARY_LIMIT - 1]
-            summary = (head.rpartition(" ")[0] or head) + "…"
-    elif not 2 <= len(sentence_ends) <= 3 or summary[-1:] not in ".!?":
-        raise UnsafeContent("News summary needs two or three complete sentences")
+    summary = fit_summary(summary)
     copy = "\n".join((title, summary, body))
     source = " ".join((article.title, article.snippet, article.text))
     if not title or not summary or ngrams(copy) & ngrams(source):
