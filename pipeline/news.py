@@ -398,15 +398,15 @@ def summary_sentence_ends(summary):
 
 def fit_summary(summary):
     summary = " ".join(summary.split())
-    ends = list(summary_sentence_ends(summary))
     if utf16_length(summary) <= SUMMARY_LIMIT:
-        if not 2 <= len(ends) <= 3 or ends[-1] != len(summary):
-            raise UnsafeContent("News summary needs two or three complete sentences")
         return summary
-    end = next((end for end in reversed(ends[:3]) if utf16_length(summary[:end]) <= SUMMARY_LIMIT), None)
-    if end is not None:
-        return summary[:end]
     end = 0
+    for sentence_end in summary_sentence_ends(summary):
+        if utf16_length(summary[:sentence_end]) > SUMMARY_LIMIT:
+            break
+        end = sentence_end
+    if end:
+        return summary[:end]
     for word in SUMMARY_WORD.finditer(summary):
         if utf16_length(summary[:word.end()]) >= SUMMARY_LIMIT:
             break

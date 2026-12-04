@@ -207,6 +207,11 @@ def test_summary_accepts_abbreviations_that_end_sentences(article, settings, day
     assert news.news_draft(article, TITLE, summary, BODY, settings, day).summary == summary
 
 
+def test_summary_accepts_titles_within_sentences(article, settings, day):
+    summary = "El Dr. Pérez presentó el informe. La publicación explica el riesgo. El equipo revisa las medidas."
+    assert news.news_draft(article, TITLE, summary, BODY, settings, day).summary == summary
+
+
 def test_summary_trim_does_not_split_ee_uu():
     prefix = "El informe analiza " + "medidas " * 42
     assert len(prefix + "EE.") < news.SUMMARY_LIMIT < len(prefix + "EE. UU.")
@@ -601,11 +606,11 @@ def test_content_rejections_do_not_stop_the_batch(monkeypatch, settings, day, mo
 def test_unsafe_model_output_reports_distinct_rejection_reason(monkeypatch, settings, day, article):
     published = datetime.combine(day, datetime.min.time(), UTC)
     monkeypatch.setattr(news, "feed_articles", lambda *_: [(published, article)])
-    monkeypatch.setattr(news, "model_summary", Mock(return_value=(TITLE, "Incompleto", BODY)))
+    monkeypatch.setattr(news, "model_summary", Mock(return_value=(TITLE, "", BODY)))
     drafts, warnings = news.news_candidates(settings, day, set(), 1)
     assert not drafts
     assert len(warnings) == 1
-    assert "GitHub Models contenido inválido: News summary needs two or three complete sentences" in warnings[0]
+    assert "GitHub Models contenido inválido: News output is empty or reproduces source text" in warnings[0]
 
 
 def test_invalid_gemini_body_falls_back_for_same_article_and_keeps_gemini_enabled(
