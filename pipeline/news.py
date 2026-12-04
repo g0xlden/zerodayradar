@@ -8,6 +8,7 @@ from datetime import UTC, timedelta
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html.parser import HTMLParser
+from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -223,7 +224,7 @@ def news_candidates(settings, day, seen, limit):
             try:
                 title, summary = summarize(article)
                 break
-            except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
+            except (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError) as exc:
                 status = exc.code if isinstance(exc, HTTPError) else None
                 reason = f"HTTP {status}" if status is not None else type(exc).__name__
                 reasons.append(f"{provider} {reason}")

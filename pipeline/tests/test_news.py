@@ -1,6 +1,7 @@
 import json
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from http.client import IncompleteRead
 from unittest.mock import Mock
 from urllib.error import HTTPError
 
@@ -130,6 +131,7 @@ def test_news_blocks_verbatim_and_indicators(summary, article, settings, day):
     (None, None, "ModelTokenUnavailable"),
     (None, HTTPError(news.MODELS_URL, 403, "private response detail", None, None), "HTTP 403"),
     (None, OSError("private response detail"), "OSError"),
+    (None, IncompleteRead(b"private response detail", 100), "IncompleteRead"),
     (b"private response detail", None, "JSONDecodeError"),
     (b"", None, "JSONDecodeError"),
 ])
@@ -189,12 +191,13 @@ def test_gemini_request_and_summary(monkeypatch, settings, day, model_articles):
     assert warnings == []
 
 
-@pytest.mark.parametrize("status", [400, 429])
+@pytest.mark.parametrize("status", [400, 429, pytest.param(None, id="truncated-response")])
 def test_gemini_failure_falls_back_and_only_rate_limit_disables_provider(
         monkeypatch, settings, day, model_articles, status):
     monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
     monkeypatch.setenv("GH_TOKEN", "private-model-token")
-    error = HTTPError(news.GEMINI_MODELS_URL, status, "private detail", None, None)
+    error = (IncompleteRead(b"private detail", 100) if status is None
+             else HTTPError(news.GEMINI_MODELS_URL, status, "private detail", None, None))
     text = json.dumps(dict(title=TITLE, summary=SUMMARY))
     github_response = json.dumps({"choices": [{"message": {"content": text}}]}).encode()
     gemini_response = json.dumps({"candidates": [{"content": {"parts": [{"text": text}]}}]}).encode()
