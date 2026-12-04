@@ -1,6 +1,6 @@
 import csv
 import json
-from datetime import timedelta
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock
 from urllib.parse import parse_qs, urlsplit
@@ -11,6 +11,7 @@ from threatpulse.http import FetchError
 from threatpulse.sources import IOC_SOURCES, KEV
 
 import feeds
+import publishing
 import run
 from analytics import GoatCounter, published_paths
 from feeds import Snapshot
@@ -35,26 +36,31 @@ def test_daily_argentina_cap_persists_and_prioritizes_kev_alerts_then_news(tmp_p
     source = "https://www.bleepingcomputer.com/news/security/"
     items = [news_draft(Article("BleepingComputer", source + str(i), "Account protection", "A source."),
                         f"Protección de cuentas {i}", "El informe repasa medidas. También ofrece contexto.",
-                        settings, day) for i in range(3)]
+                        settings, day) for i in range(4)]
     collect_news = Mock(side_effect=lambda _, __, seen, limit:
                         ([draft for draft in items if draft.slug not in seen][:limit], []))
     local_day = day - timedelta(days=1)
-    draft_batch(store, settings, Snapshot(cves=[cve, kev]), day, local_day=local_day, news=collect_news)
+    third = dict(cve, id="CVE-2025-20002")
+    draft_batch(store, settings, Snapshot(cves=[cve, kev, third, additional]), day,
+                local_day=local_day, news=collect_news)
     assert flush(store, telegram, settings, day, local_day=local_day)
     messages = [call.args[0] for call in telegram.send.call_args_list]
-    assert [kev["id"], cve["id"]] == [message.splitlines()[0].split(": ")[-1] for message in messages[:2]]
-    assert [draft.title for draft in items[:2]] == [message.splitlines()[0] for message in messages[2:]]
+    assert [kev["id"], cve["id"], additional["id"]] == [
+        message.splitlines()[0].split(": ")[-1] for message in messages[:3]
+    ]
+    assert [draft.title for draft in items[:3]] == [message.splitlines()[0] for message in messages[3:]]
     store = Store(tmp_path)
-    assert store.data["daily_deliveries"] == {str(local_day): 4}
+    assert store.data["daily_alert_deliveries"] == {str(local_day): 3}
+    assert store.data["daily_news_deliveries"] == {str(local_day): 3}
     telegram.reset_mock()
-    draft_batch(store, settings, Snapshot(cves=[additional]), day, local_day=local_day, news=collect_news)
+    draft_batch(store, settings, Snapshot(cves=[third]), day, local_day=local_day, news=collect_news)
     assert flush(store, telegram, settings, day, local_day=local_day)
     telegram.send.assert_not_called()
     collect_news.assert_called_once()
-    draft_batch(store, settings, Snapshot(cves=[additional]), day, local_day=day, news=collect_news)
+    draft_batch(store, settings, Snapshot(cves=[third]), day, local_day=day, news=collect_news)
     assert flush(store, telegram, settings, day, local_day=day)
-    assert additional["id"] in telegram.send.call_args_list[0].args[0]
-    assert items[2].title in telegram.send.call_args_list[1].args[0]
+    assert third["id"] in telegram.send.call_args_list[0].args[0]
+    assert items[3].title in telegram.send.call_args_list[1].args[0]
 
 
 def test_sunday_radar_is_not_counted_or_blocked(tmp_path, cve, settings, day):
@@ -64,12 +70,12 @@ def test_sunday_radar_is_not_counted_or_blocked(tmp_path, cve, settings, day):
     draft_batch(store, settings, snapshot, sunday)
     telegram = Mock(spec=Telegram)
     assert flush(store, telegram, settings, sunday)
-    assert telegram.send.call_count == 5
-    assert store.data["daily_deliveries"] == {str(sunday): 4}
+    assert telegram.send.call_count == 4
+    assert store.data["daily_alert_deliveries"] == {str(sunday): 3}
     assert sum(record["format"] == "radar" for record in store.data["records"].values()) == 1
 
 
-def test_morning_news_leave_room_for_late_kev_and_evening_fill(tmp_path, cve, settings, day):
+def test_news_only_run_does_not_use_alert_capacity(tmp_path, cve, settings, day):
     telegram = Mock(spec=Telegram)
     items = [news_draft(Article("BleepingComputer", f"https://www.bleepingcomputer.com/news/security/{i}/",
                                "Account protection", "A source."), f"Protección de cuentas {i}",
@@ -79,27 +85,26 @@ def test_morning_news_leave_room_for_late_kev_and_evening_fill(tmp_path, cve, se
                         ([draft for draft in items if draft.slug not in seen][:limit], []))
     store = Store(tmp_path)
 
-    def slot(hour, snapshot, expected):
+    def slot(snapshot, expected):
         nonlocal store
         telegram.reset_mock()
-        draft_batch(store, settings, snapshot, day, local_hour=hour, news=collect_news)
-        assert flush(store, telegram, settings, day, local_hour=hour)
+        draft_batch(store, settings, snapshot, day, news=collect_news)
+        assert flush(store, telegram, settings, day)
         assert telegram.send.call_count == expected
         store = Store(tmp_path)
         return [call.args[0] for call in telegram.send.call_args_list]
 
-    morning = slot(8, Snapshot(), 2)
-    assert [message.splitlines()[0] for message in morning] == [draft.title for draft in items[:2]]
-    slot(14, Snapshot(), 0)
+    morning = slot(Snapshot(), 3)
+    assert [message.splitlines()[0] for message in morning] == [draft.title for draft in items[:3]]
+    slot(Snapshot(), 0)
     collect_news.assert_called_once()
     kev = dict(cve, kev=True, cvss=2.0, published=str(day - timedelta(days=2)))
-    assert cve["id"] in slot(14, Snapshot(cves=[kev]), 1)[0]
-    assert items[2].title in slot(20, Snapshot(), 1)[0]
-    assert store.data["daily_deliveries"] == {str(day): 4}
+    assert cve["id"] in slot(Snapshot(cves=[kev]), 1)[0]
+    assert store.data["daily_alert_deliveries"] == {str(day): 1}
     assert store.data["daily_news_deliveries"] == {str(day): 3}
 
 
-def test_queued_news_obey_early_cap_and_do_not_preempt_an_alert(tmp_path, cve, settings, day):
+def test_queued_news_obey_their_own_cap_and_do_not_preempt_an_alert(tmp_path, cve, settings, day):
     store = Store(tmp_path)
     prior = day - timedelta(days=1)
     news_items = [news_draft(Article("BleepingComputer", f"https://www.bleepingcomputer.com/news/security/{i}/",
@@ -108,14 +113,53 @@ def test_queued_news_obey_early_cap_and_do_not_preempt_an_alert(tmp_path, cve, s
                   for i in range(4)]
     for draft in news_items:
         store.queue(draft, draft.title, prior)
-    draft_batch(store, settings, Snapshot(cves=[dict(cve, kev=True)]), day, local_hour=8)
+    draft_batch(store, settings, Snapshot(cves=[dict(cve, kev=True)]), day)
     telegram = Mock(spec=Telegram)
-    assert flush(store, telegram, settings, day, local_hour=8)
+    assert flush(store, telegram, settings, day)
     messages = [call.args[0] for call in telegram.send.call_args_list]
     assert cve["id"] in messages[0]
-    assert messages[1:] == [draft.title for draft in news_items[:2]]
+    assert messages[1:] == [draft.title for draft in news_items[:3]]
+    assert store.data["daily_news_deliveries"] == {str(day): 3}
+    assert [item["draft"] for item in store.data["outbox"]] == [news_items[3].slug]
+
+
+def test_legacy_delivery_counters_migrate_without_resetting_caps(tmp_path, cve, settings, day):
+    store = Store(tmp_path)
+    prior = day - timedelta(days=1)
+    store.data["daily_deliveries"] = {str(prior): 4, str(day): 4}
+    store.data["daily_news_deliveries"] = {str(day): 2}
+    rows = [dict(cve, id=f"CVE-2025-{12000 + i}") for i in range(2)]
+    draft_batch(store, settings, Snapshot(cves=rows), day)
+    telegram = Mock(spec=Telegram)
+    assert flush(store, telegram, settings, day)
+    telegram.send.assert_called_once()
+    store = Store(tmp_path)
+    assert "daily_deliveries" not in store.data
+    assert store.data["daily_alert_deliveries"] == {str(prior): 4, str(day): 3}
     assert store.data["daily_news_deliveries"] == {str(day): 2}
-    assert [item["draft"] for item in store.data["outbox"]] == [draft.slug for draft in news_items[2:]]
+
+
+@pytest.mark.parametrize("poll_day_offset", [0, 1])
+def test_publication_dates_use_local_approval_time(monkeypatch, tmp_path, settings, day, poll_day_offset):
+    store = Store(tmp_path)
+    timestamps = [datetime.fromisoformat(f"{day}T{hour:02}:17:00-03:00") for hour in (21, 23)]
+    clock = Mock(wraps=datetime)
+    clock.now.side_effect = timestamps
+    monkeypatch.setattr(publishing, "datetime", clock)
+    telegram = Mock(spec=Telegram)
+    telegram.chat_id = 7
+    drafts = [news_draft(Article("BleepingComputer", f"https://www.bleepingcomputer.com/news/security/{i}/",
+                                "Account protection", "A source."), f"Protección de cuentas {i}",
+                         "El informe repasa medidas. También ofrece contexto.", settings, day) for i in range(2)]
+    for draft in drafts:
+        store.queue(draft, draft.title, day)
+    telegram.updates.return_value = [event(i, "pub", draft.slug) for i, draft in enumerate(drafts, 1)]
+    inbox(store, telegram, settings, day + timedelta(days=poll_day_offset))
+    for draft, timestamp in zip(drafts, timestamps):
+        text = (store.posts / f"{draft.slug}.md").read_text(encoding="utf-8")
+        assert f"date: '{timestamp.isoformat()}'" in text
+    with store.log.open(newline="", encoding="utf-8") as handle:
+        assert [row["date"] for row in csv.DictReader(handle)] == [str(day), str(day)]
 
 
 def test_manual_cve_uses_normal_queue_and_buttons(tmp_path, cve, settings, day):
@@ -162,7 +206,10 @@ def test_manual_cve_cli_rejects_wrong_command_or_invalid_id(monkeypatch, command
 
 
 @pytest.mark.parametrize("action", ["pub", "pubx", "dis"])
-def test_decision_persists_offset_and_is_idempotent(tmp_path, cve, settings, day, action):
+def test_decision_persists_offset_and_is_idempotent(monkeypatch, tmp_path, cve, settings, day, action):
+    clock = Mock(wraps=datetime)
+    clock.now.return_value = datetime.fromisoformat(f"{day}T08:17:00-03:00")
+    monkeypatch.setattr(publishing, "datetime", clock)
     store = Store(tmp_path)
     telegram = Mock(spec=Telegram)
     telegram.chat_id = 7

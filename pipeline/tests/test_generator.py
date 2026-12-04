@@ -14,7 +14,7 @@ def test_alert_contract_and_intent(cve, settings, day):
     metadata, body = draft.markdown(day, settings).split("---", 2)[1:]
     assert yaml.safe_load(metadata) == dict(
         title="Alerta | Cisco Example: CVE-2025-12345",
-        date=str(day), format="alerta", summary=draft.summary, cves=[cve["id"]],
+        date=f"{day}T00:00:00+00:00", format="alerta", summary=draft.summary, cves=[cve["id"]],
         vendors=["Cisco"], severity="critica", kev=False, sources=draft.sources,
     )
     assert f"> {cve['description']}" in body

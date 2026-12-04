@@ -2,10 +2,12 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
+from zoneinfo import ZoneInfo
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+ARGENTINA = ZoneInfo("America/Argentina/Buenos_Aires")
 
 
 @dataclass
@@ -15,8 +17,8 @@ class Settings:
     glossary_path: str
     alert_days: int
     alert_min_cvss: float
-    news_early_max: int
-    news_fill_from_hour: int
+    daily_alert_cap: int
+    daily_news_cap: int
     allowed_hosts: set[str]
     remediations: dict[str, dict[str, str]]
     watchlist: dict[str, list[str]]
