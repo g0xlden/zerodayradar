@@ -23,11 +23,13 @@
     },
     "cve-2026-143156": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-04"
     },
     "cve-2026-142957": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-04"
     },
     "cve-2026-142961": {
       "format": "alerta",
@@ -35,34 +37,14 @@
     },
     "cve-2026-143063": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-04"
     }
   },
   "outbox": [
     {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-143156\n\nLinux Kernel: CVSS 9.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-143156",
-      "draft_day": "2026-12-04",
-      "kev": false
-    },
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-142957\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-142957",
-      "draft_day": "2026-12-04",
-      "kev": false
-    },
-    {
       "text": "Alerta | Linux Kernel: CVE-2026-142961\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
       "draft": "cve-2026-142961",
-      "draft_day": "2026-12-04",
-      "kev": false
-    },
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-143063\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-143063",
       "draft_day": "2026-12-04",
       "kev": false
     }
@@ -110,5 +92,8 @@
       "Tor exit nodes": 1286
     }
   },
-  "last_update": "2026-12-03"
+  "last_update": "2026-12-03",
+  "daily_deliveries": {
+    "2026-12-04": 3
+  }
 }
