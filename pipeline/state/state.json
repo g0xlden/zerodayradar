@@ -1,5 +1,5 @@
 {
-  "offset": 839386221,
+  "offset": 839386227,
   "records": {
     "cve-2026-123890": {
       "format": "alerta",
@@ -23,27 +23,52 @@
     },
     "cve-2026-143156": {
       "format": "alerta",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-04"
     },
     "cve-2026-142957": {
       "format": "alerta",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-04"
     },
     "cve-2026-142961": {
       "format": "alerta",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-04"
     },
     "cve-2026-143063": {
       "format": "alerta",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-04"
     }
   },
-  "outbox": [],
-  "deploy_pending": false,
+  "outbox": [
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-143156\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/cve-2026-143156/?utm_source=telegram&utm_medium=social&utm_campaign=cve-2026-143156\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=ALERTA+%7C+Linux+Kernel%3A+CVE-2026-143156+%28CVSS+9.8%29%0A%0ARevisen+si+usan+una+versi%C3%B3n+afectada.+Sin+explotaci%C3%B3n+conocida.%0A%0AQu%C3%A9+hacer%3A+Si+usan+el+producto%2C+apliquen+la+actualizaci%C3%B3n+de+seguridad+del+fabricante.%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fcve-2026-143156%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcve-2026-143156%0A%23LinuxKernel+%23CVE+%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508626869982282",
+      "message_id": 19
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-142957\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/cve-2026-142957/?utm_source=telegram&utm_medium=social&utm_campaign=cve-2026-142957\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=ALERTA+%7C+Linux+Kernel%3A+CVE-2026-142957+%28CVSS+8.8%29%0A%0ARevisen+si+usan+una+versi%C3%B3n+afectada.+Sin+explotaci%C3%B3n+conocida.%0A%0AQu%C3%A9+hacer%3A+Si+usan+el+producto%2C+apliquen+la+actualizaci%C3%B3n+de+seguridad+del+fabricante.%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fcve-2026-142957%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcve-2026-142957%0A%23LinuxKernel+%23CVE+%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508624344657564",
+      "message_id": 20
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-143063\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/cve-2026-143063/?utm_source=telegram&utm_medium=social&utm_campaign=cve-2026-143063\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=ALERTA+%7C+Linux+Kernel%3A+CVE-2026-143063+%28CVSS+8.8%29%0A%0ARevisen+si+usan+una+versi%C3%B3n+afectada.+Sin+explotaci%C3%B3n+conocida.%0A%0AQu%C3%A9+hacer%3A+Si+usan+el+producto%2C+apliquen+la+actualizaci%C3%B3n+de+seguridad+del+fabricante.%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fcve-2026-143063%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcve-2026-143063%0A%23LinuxKernel+%23CVE+%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508626296376405",
+      "message_id": 21
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-142961\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/cve-2026-142961/?utm_source=telegram&utm_medium=social&utm_campaign=cve-2026-142961\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=ALERTA+%7C+Linux+Kernel%3A+CVE-2026-142961+%28CVSS+8.8%29%0A%0ARevisen+si+usan+una+versi%C3%B3n+afectada.+Sin+explotaci%C3%B3n+conocida.%0A%0AQu%C3%A9+hacer%3A+Si+usan+el+producto%2C+apliquen+la+actualizaci%C3%B3n+de+seguridad+del+fabricante.%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fcve-2026-142961%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcve-2026-142961%0A%23LinuxKernel+%23CVE+%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508627143344061",
+      "message_id": 22
+    }
+  ],
+  "deploy_pending": true,
   "counts": {
     "2026-12-01": {
       "Spamhaus DROP IPv4": 1756,
@@ -86,7 +111,7 @@
       "Tor exit nodes": 1288
     }
   },
-  "last_update": "2026-12-03",
+  "last_update": "2026-12-04",
   "daily_alert_deliveries": {
     "2026-12-04": 4
   }
