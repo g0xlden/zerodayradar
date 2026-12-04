@@ -17,6 +17,10 @@ export const postSchema = z
     vendors: z.array(z.string().trim().min(1)),
     severity: z.enum(['critica', 'alta', 'media', 'baja']),
     kev: z.boolean(),
+    image: z
+      .string()
+      .regex(/^noticias\/noticia-[a-f0-9]{24}\.png$/)
+      .optional(),
     sources: z
       .array(
         z
@@ -25,4 +29,8 @@ export const postSchema = z
       )
       .min(1),
   })
-  .strict();
+  .strict()
+  .refine((post) => !post.image || post.format === 'noticia', {
+    path: ['image'],
+    message: 'Only news posts may have a cover image.',
+  });

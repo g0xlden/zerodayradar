@@ -63,6 +63,22 @@ test('missing, unknown and incorrectly typed frontmatter fails closed', () => {
     );
 });
 
+test('a news cover is optional and only accepts generated local news paths', () => {
+  const news = { ...valid, format: 'noticia' };
+  const image = 'noticias/noticia-1234567890abcdef12345678.png';
+  assert.equal(validatePost(markdown(news), 'news.md').image, undefined);
+  assert.equal(
+    validatePost(markdown({ ...news, image }), 'news.md').image,
+    image,
+  );
+  for (const data of [
+    { ...valid, image },
+    { ...news, image: '../og.png' },
+    { ...news, image: 'https://example.org/cover.png' },
+  ])
+    assert.throws(() => validatePost(markdown(data), 'invalid.md'));
+});
+
 test('raw and common obfuscated network indicators are blocked everywhere outside source URLs', () => {
   for (const value of [
     '192.0.2.1',

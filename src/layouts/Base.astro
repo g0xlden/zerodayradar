@@ -10,6 +10,7 @@ interface Props {
   description?: string;
   article?: boolean;
   date?: Date;
+  cover?: string;
   noindex?: boolean;
 }
 const {
@@ -17,13 +18,14 @@ const {
   description = site.description,
   article = false,
   date,
+  cover,
   noindex = false,
 } = Astro.props;
 const fullTitle = title
   ? `${title} · ${site.name}`
   : `${site.name} · Seguridad con contexto`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL(path('og.png'), Astro.site);
+const image = new URL(path(cover ?? 'og.png'), Astro.site);
 const current = Astro.url.pathname;
 const nav = [
   { label: 'Inicio', url: '' },
@@ -78,7 +80,9 @@ if (code && !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(code))
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="ZeroDayRadar — Ojo facetado. Inteligencia de amenazas para Latinoamérica."
+      content={cover
+        ? fullTitle
+        : 'ZeroDayRadar — Ojo facetado. Inteligencia de amenazas para Latinoamérica.'}
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />

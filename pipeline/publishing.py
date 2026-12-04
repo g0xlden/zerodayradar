@@ -8,6 +8,7 @@ from analytics import footer
 from config import ARGENTINA
 from generator import Draft, candidates, radar_window
 from iocs import UnsafeContent
+from news_cover import write_cover
 from telegram import TelegramError, keyboard
 
 SLUG = re.compile(r"(?:cve-\d{4}-\d{4,}|radar-\d{4}-s\d{2}|noticia-[a-f0-9]{24})")
@@ -56,6 +57,8 @@ class Store:
         post.parent.mkdir(parents=True, exist_ok=True)
         if post.exists():
             raise UnsafeContent("Publication path already exists")
+        if draft.image:
+            write_cover(draft, self.root / "public")
         post.write_text(body, encoding="utf-8")
         self.log.parent.mkdir(parents=True, exist_ok=True)
         with self.log.open("a", encoding="utf-8", newline="") as output:

@@ -70,6 +70,10 @@ jobs:
                       "Account protection", "The report covers ways to secure accounts."),
               "Cómo reforzar la protección de cuentas",
               "El informe repasa medidas para proteger las cuentas. Destaca la autenticación multifactor.",
+              "La investigación analiza cómo proteger el acceso.\n\n"
+              "El informe se dirige a quienes administran cuentas.\n\n"
+              "Los controles adicionales reducen el riesgo de accesos no autorizados.\n\n"
+              "El equipo recomienda revisar la configuración de autenticación.",
               settings, date(2025, 3, 8),
           )
           print(json.dumps({

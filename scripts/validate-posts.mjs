@@ -77,6 +77,7 @@ export function validatePost(text, filename) {
   if (!match) throw new Error(`${filename}: missing YAML frontmatter.`);
   const data = postSchema.parse(parse(match[1]));
   const { sources, ...publicFields } = data;
+  delete publicFields.image;
   scanFields(publicFields, filename);
   sources.forEach((source, index) =>
     assertNoIndicators(source.name, `${filename}:sources[${index}].name`),

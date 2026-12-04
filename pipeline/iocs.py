@@ -24,6 +24,7 @@ HEX_HASH = re.compile(
     re.I,
 )
 ZERO_WIDTH = re.compile(r"[\u200b-\u200d\ufeff]")
+NEWS_COVER_FIELD = re.compile(r"^image: noticias/noticia-[a-f0-9]{24}\.png\n", re.M)
 
 
 class UnsafeContent(ValueError):
@@ -86,6 +87,15 @@ def validate(text, trusted_hosts):
             raise UnsafeContent("bare domain")
 
 
+def validate_post(text, trusted_hosts):
+    if text.startswith("---\n"):
+        frontmatter, delimiter, body = text[4:].partition("\n---\n")
+        if delimiter and re.search(r"^format: noticia$", frontmatter, re.M):
+            frontmatter = NEWS_COVER_FIELD.sub("", frontmatter + "\n", count=1)
+            text = "---\n" + frontmatter + "---\n" + body
+    validate(text, trusted_hosts)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Reject public posts with raw IOC-like content.")
     parser.add_argument("--posts", type=type(ROOT), default=ROOT / "src/content/posts")
@@ -94,7 +104,7 @@ def main():
     failed = False
     for post in sorted(posts):
         try:
-            validate(post.read_text(encoding="utf-8"), Settings.load().trusted_hosts)
+            validate_post(post.read_text(encoding="utf-8"), Settings.load().trusted_hosts)
         except UnsafeContent as exc:
             print(f"{post}: blocked ({exc})")
             failed = True

@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 
 import yaml
 
-from iocs import URL, UnsafeContent, validate
+from iocs import URL, UnsafeContent, validate, validate_post
 
 NVD = "https://nvd.nist.gov/vuln/detail/"
 CISA = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
@@ -16,6 +16,11 @@ RADAR_PERIOD = timedelta(days=7)
 MONTHS_ES = ("enero", "febrero", "marzo", "abril", "mayo", "junio",
              "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
 FORMATS = ("alerta", "radar", "analisis", "noticia")
+SUMMARY_LIMIT = 360
+
+
+def utf16_length(text):
+    return len(text.encode("utf-16-le")) // 2
 
 
 @dataclass
@@ -32,12 +37,18 @@ class Draft:
     body: str
     x_text: str
 
+    @property
+    def image(self):
+        if self.format == "noticia" and re.fullmatch(r"noticia-[a-f0-9]{24}", self.slug):
+            return f"noticias/{self.slug}.png"
+        return None
+
     def markdown(self, day, settings, *, published_at=None):
         if self.format not in FORMATS:
             raise ValueError("Invalid publication format")
         if not self.title.strip() or len(self.title.strip()) > 160:
             raise UnsafeContent("Title exceeds blog limit")
-        if not self.summary.strip() or len(self.summary.strip()) > 360:
+        if not self.summary.strip() or utf16_length(self.summary.strip()) > SUMMARY_LIMIT:
             raise UnsafeContent("Summary exceeds blog limit")
         published_at = published_at if published_at is not None else datetime.combine(day, time(), UTC)
         frontmatter = dict(
@@ -45,9 +56,11 @@ class Draft:
             cves=self.cves, vendors=self.vendors, severity=self.severity, kev=self.kev,
             sources=self.sources,
         )
+        if self.image:
+            frontmatter["image"] = self.image
         post = "---\n" + yaml.safe_dump(frontmatter, allow_unicode=True, sort_keys=False)
         post += "---\n\n" + self.body + "\n"
-        validate(post, settings.trusted_hosts)
+        validate_post(post, settings.trusted_hosts)
         return post
 
     def intent(self, settings):
