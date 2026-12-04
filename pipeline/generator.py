@@ -62,10 +62,14 @@ def severity(score):
     ) if score >= threshold)
 
 
+def matches_alias(alias, text):
+    normalized = re.sub(r"[_:\s]+", " ", text)
+    return re.search(rf"(?<!\w){re.escape(alias)}(?!\w)", normalized, re.I)
+
+
 def match_vendors(text, settings):
     return [vendor for vendor, products in settings.watchlist.items()
-            if any(re.search(rf"(?<!\w){re.escape(product)}(?!\w)", text, re.I)
-                   for product in (vendor, *products))]
+            if any(matches_alias(product, text) for product in products)]
 
 
 def opening(description):
@@ -85,7 +89,7 @@ def describe(row, snapshot, settings):
     if vendors:
         product = details.get("product") or next((
             term for term in sorted(settings.watchlist[vendors[0]], key=len, reverse=True)
-            if re.search(rf"(?<!\w){re.escape(term)}(?!\w)", subject, re.I)
+            if matches_alias(term, subject)
         ), vendors[0])
     return vendors, product
 
@@ -116,6 +120,10 @@ class XCopyTooLong(UnsafeContent):
     pass
 
 
+def vendor_hashtag(vendor):
+    return "#" + "".join(vendor.split())
+
+
 def x_template(head, context, product_names, action, link, hashtags, *, kev="", compact_kev=""):
     def render():
         details = " ".join(part for part in (context, kev) if part)
@@ -130,7 +138,7 @@ def x_template(head, context, product_names, action, link, hashtags, *, kev="", 
             head = head.replace(product + ":", vendor + ":", 1)
             product = vendor
         if len(hashtags) > 1 and re.search(rf"(?<!\w){re.escape(vendor)}(?!\w)", product, re.I):
-            hashtags = [tag for tag in hashtags if tag != f"#{vendor}"]
+            hashtags = [tag for tag in hashtags if tag != vendor_hashtag(vendor)]
     while x_length(render()) > 280 and len(hashtags) > 1:
         hashtags = hashtags[:-1]
     if x_length(render()) > 280 and compact_kev:
@@ -220,7 +228,7 @@ def alert(row, vendors, product, settings, day):
     try:
         x_text = x_template(
             x_head, x_impact(description, impact), [(product, vendors[0])], x_action,
-            x_link, [f"#{vendors[0]}", "#CVE", "#ciberseguridad"], kev=x_kev, compact_kev=compact_kev,
+            x_link, [vendor_hashtag(vendors[0]), "#CVE", "#ciberseguridad"], kev=x_kev, compact_kev=compact_kev,
         )
     except XCopyTooLong:
         fallback = "revisen las medidas en el post." if reviewed else ACTION

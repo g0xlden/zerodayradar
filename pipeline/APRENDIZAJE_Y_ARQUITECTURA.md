@@ -50,9 +50,11 @@ flowchart TD
 
 ## Qué revisar y cómo extenderlo
 
-- **config/watchlist.yaml:** agreguen un proveedor y sus alias para adaptar
-  las alertas a su entorno. Las coincidencias de texto son una señal de
-  prioridad, no una confirmación de que el producto esté instalado.
+- **config/watchlist.yaml:** agreguen un proveedor y sus alias de productos
+  para adaptar las alertas a su entorno. El nombre del proveedor solo cuenta
+  como coincidencia si también figura entre sus alias. Las coincidencias de
+  texto son una señal de prioridad, no una confirmación de que el producto
+  esté instalado.
 - **feeds.py y generator.py:** revisen el JSON de ThreatPulse y distingan
   severidad (CVSS), explotación observada (KEV) y exposición propia. Si
   falta una versión corregida verificada, la alerta remite a la actualización
