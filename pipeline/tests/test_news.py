@@ -199,6 +199,21 @@ def test_summary_ignores_abbreviation_when_looking_for_a_sentence_end(abbreviati
     assert len(fitted) > 320
 
 
+@pytest.mark.parametrize("summary", [
+    "La campaña afecta a usuarios en EE. UU. La fuente recomienda revisar la configuración.",
+    "La fuente recomienda revisar la configuración. La campaña afecta a usuarios en EE. UU.",
+])
+def test_summary_accepts_abbreviations_that_end_sentences(article, settings, day, summary):
+    assert news.news_draft(article, TITLE, summary, BODY, settings, day).summary == summary
+
+
+def test_summary_trim_does_not_split_ee_uu():
+    prefix = "El informe analiza " + "medidas " * 42
+    assert len(prefix + "EE.") < news.SUMMARY_LIMIT < len(prefix + "EE. UU.")
+    raw = prefix + "EE. UU. Además menciona otros casos."
+    assert news.fit_summary(raw) == prefix.rstrip() + "…"
+
+
 def test_article_text_includes_listed_defensive_steps():
     parser = news.ArticleText()
     parser.feed("<article><h2>Defensive steps</h2><p>Review the settings.</p>"

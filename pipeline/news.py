@@ -56,9 +56,10 @@ REGIONAL_TERMS = re.compile(
     re.I,
 )
 SENTENCE_END = re.compile(r"[.!?]+(?=\s|$)")
-ABBREVIATION_END = re.compile(
-    r"\b(?:[^\W\d_]|EE|UU|Inc|Corp|Ltd|Sr|Sra|Dr|Dra|Ud|Uds|p\.\s*ej|e\.g|i\.e)\.$", re.I,
-)
+ABBREVIATION = r"\b(?:[^\W\d_]|EE|UU|Inc|Corp|Ltd|Sr|Sra|Dr|Dra|Ud|Uds|p\.\s*ej|e\.g|i\.e)\."
+ABBREVIATION_END = re.compile(ABBREVIATION + r"$", re.I)
+ABBREVIATION_TOKEN = re.compile(ABBREVIATION + r"(?= |$)", re.I)
+SUMMARY_WORD = re.compile(rf"(?:{ABBREVIATION} )+{ABBREVIATION}(?= |$)|\S+", re.I)
 PROMPT = (
     "Escribe una noticia en español neutro. Devuelve solo un objeto JSON con tres cadenas: "
     "title (máximo 160 caracteres), summary (2 o 3 frases, máximo 300 caracteres) y "
@@ -386,10 +387,18 @@ def ngrams(text, size=6):
     return {tuple(words[i:i + size]) for i in range(len(words) - size + 1)}
 
 
+def summary_sentence_ends(summary):
+    for match in SENTENCE_END.finditer(summary):
+        end = match.end()
+        following = end + 1
+        if (end == len(summary) or not ABBREVIATION_END.search(summary, 0, end)
+                or (summary[following].isupper() and not ABBREVIATION_TOKEN.match(summary, following))):
+            yield end
+
+
 def fit_summary(summary):
     summary = " ".join(summary.split())
-    ends = [match.end() for match in SENTENCE_END.finditer(summary)
-            if not ABBREVIATION_END.search(summary, 0, match.end())]
+    ends = list(summary_sentence_ends(summary))
     if utf16_length(summary) <= SUMMARY_LIMIT:
         if not 2 <= len(ends) <= 3 or ends[-1] != len(summary):
             raise UnsafeContent("News summary needs two or three complete sentences")
@@ -397,10 +406,14 @@ def fit_summary(summary):
     end = next((end for end in reversed(ends[:3]) if utf16_length(summary[:end]) <= SUMMARY_LIMIT), None)
     if end is not None:
         return summary[:end]
-    head = summary.encode("utf-16-le")[:2 * (SUMMARY_LIMIT - 1)].decode("utf-16-le", errors="ignore")
-    if not summary[len(head)].isspace():
-        head = head.rpartition(" ")[0] or head
-    return head.rstrip() + "…"
+    end = 0
+    for word in SUMMARY_WORD.finditer(summary):
+        if utf16_length(summary[:word.end()]) >= SUMMARY_LIMIT:
+            break
+        end = word.end()
+    head = summary[:end] if end else summary.encode("utf-16-le")[:2 * (SUMMARY_LIMIT - 1)].decode(
+        "utf-16-le", errors="ignore")
+    return head + "…"
 
 
 def news_draft(article, title, summary, body, settings, day):
