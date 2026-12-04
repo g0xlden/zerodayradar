@@ -1,10 +1,12 @@
 import argparse
 import sys
 from datetime import UTC, datetime
+from zoneinfo import ZoneInfo
 
 from config import ROOT, Settings
 from feeds import collect
 from generator import CVE_ID, RADAR_PERIOD
+from news import news_candidates
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram, TelegramError
 
@@ -22,7 +24,9 @@ def main():
         parser.error("--cve requires a valid CVE ID and the draft command")
     store = Store(ROOT)
     settings = Settings.load()
-    day = datetime.now(UTC).date()
+    now = datetime.now(UTC)
+    day = now.date()
+    local_day = now.astimezone(ZoneInfo("America/Argentina/Buenos_Aires")).date()
     if args.command == "deploy-status":
         print(str(store.data["deploy_pending"]).lower())
     elif args.command == "deploy-dispatched":
@@ -34,7 +38,8 @@ def main():
             days = 30
         elif day.weekday() == 6:
             days = max(days, RADAR_PERIOD.days + 1)
-        draft_batch(store, settings, collect(days), day, args.dry_run, cve=args.cve)
+        draft_batch(store, settings, collect(days), day, args.dry_run, cve=args.cve,
+                    local_day=local_day, news=news_candidates)
         if not args.dry_run:
             store.save()
     else:
@@ -43,7 +48,7 @@ def main():
             if args.command == "inbox":
                 inbox(store, telegram, settings, day)
                 store.save()
-            elif not flush(store, telegram, settings, day):
+            elif not flush(store, telegram, settings, day, local_day=local_day):
                 print("Some Telegram messages could not be delivered; they remain queued.",
                       file=sys.stderr)
                 return 1

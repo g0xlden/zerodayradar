@@ -18,6 +18,7 @@ class Settings:
     allowed_hosts: set[str]
     remediations: dict[str, dict[str, str]]
     watchlist: dict[str, list[str]]
+    news: dict
 
     @classmethod
     def load(cls, root=ROOT):
@@ -26,6 +27,7 @@ class Settings:
         values["blog_base_url"] = os.environ.get("BLOG_BASE_URL") or values["blog_base_url"]
         values["allowed_hosts"] = set(values["allowed_hosts"])
         values["watchlist"] = yaml.safe_load((config / "watchlist.yaml").read_text(encoding="utf-8"))
+        values["news"] = yaml.safe_load((config / "news.yaml").read_text(encoding="utf-8"))
         return cls(**values)
 
     @property

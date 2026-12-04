@@ -12,6 +12,7 @@ on:
 permissions:
   actions: write
   contents: write
+  models: read
 
 jobs:
   draft:

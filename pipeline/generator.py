@@ -15,7 +15,7 @@ RADAR_ACTION = "Prioricen las actualizaciones de productos afectados."
 RADAR_PERIOD = timedelta(days=7)
 MONTHS_ES = ("enero", "febrero", "marzo", "abril", "mayo", "junio",
              "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
-FORMATS = ("alerta", "radar", "analisis")
+FORMATS = ("alerta", "radar", "analisis", "noticia")
 
 
 @dataclass
@@ -86,7 +86,14 @@ def describe(row, snapshot, settings):
     )[0]
     attribution = f"{details.get('vendorProject', '')} {details.get('product', '')}" if details else subject
     vendors = match_vendors(attribution, settings)
-    product = "producto afectado"
+    if "sudo" in vendors:
+        product_match = (re.fullmatch(r"sudo(?:\s+\d[\w.]*)?", details.get("product") or "", re.I)
+                         if details else re.match(
+                             r"^(?:in\s+)?sudo(?=\s+(?:(?:before|through|prior|contains?|has|allows?)\b|\d)|$)",
+                             description, re.I))
+        if not product_match:
+            vendors.remove("sudo")
+    product = details.get("product") or "producto afectado"
     if vendors:
         product = details.get("product") or next((
             term for term in sorted(settings.watchlist[vendors[0]], key=len, reverse=True)
@@ -228,8 +235,9 @@ def alert(row, vendors, product, settings, day):
     x_link = settings.post_url(slug, "x")
     try:
         x_text = x_template(
-            x_head, x_impact(description, impact), [(product, vendors[0])], x_action,
-            x_link, [vendor_hashtag(vendors[0]), "#CVE", "#ciberseguridad"], kev=x_kev, compact_kev=compact_kev,
+            x_head, x_impact(description, impact), [(product, vendors[0])] if vendors else [], x_action,
+            x_link, [vendor_hashtag(v) for v in vendors[:1]] + ["#CVE", "#ciberseguridad"],
+            kev=x_kev, compact_kev=compact_kev,
         )
     except XCopyTooLong:
         fallback = "revisen las medidas en el post." if reviewed else ACTION
@@ -335,11 +343,11 @@ def candidates(snapshot, settings, day, baseline, *, cve=None):
         return [], [f"No se encontró {cve} en el informe de ThreatPulse-IOC."]
     for row in rows:
         vendors, product = describe(row, snapshot, settings)
-        if cve and not vendors:
+        if cve and not (row["kev"] or vendors):
             return [], [f"{cve} no coincide con la lista de vigilancia."]
         recent = start.isoformat() <= row["published"][:10] <= day.isoformat()
-        critical = row["kev"] or (row["cvss"] or 0) >= settings.alert_min_cvss
-        if vendors and (cve or (recent and critical)):
+        eligible = row["kev"] or (vendors and (row["cvss"] or 0) >= settings.alert_min_cvss)
+        if cve or (recent and eligible):
             ranked.append((priority(row, vendors), row, vendors, product))
     drafts = []
     for _, row, vendors, product in sorted(ranked, key=lambda item: item[0]):

@@ -49,6 +49,7 @@ jobs:
           from config import Settings
           from feeds import Snapshot
           from generator import alert, radar
+          from news import Article, news_draft
           settings = Settings.load()
           cve = {
               "id": "CVE-2025-12345",
@@ -64,9 +65,17 @@ jobs:
           )
           a = alert(cve, ["Microsoft"], "ASP.NET Core", settings, date(2025, 3, 8))
           r = radar(snap, settings, date(2025, 3, 9), {"OpenPhish": 115})
+          n = news_draft(
+              Article("BleepingComputer", "https://www.bleepingcomputer.com/news/security/example/",
+                      "Account protection", "The report covers ways to secure accounts."),
+              "Cómo reforzar la protección de cuentas",
+              "El informe repasa medidas para proteger las cuentas. Destaca la autenticación multifactor.",
+              settings, date(2025, 3, 8),
+          )
           print(json.dumps({
               f"{a.slug}.md": a.markdown(date(2025, 3, 8), settings),
               f"{r.slug}.md": r.markdown(date(2025, 3, 9), settings),
+              f"{n.slug}.md": n.markdown(date(2025, 3, 8), settings),
           }))
           PY
   gitleaks:

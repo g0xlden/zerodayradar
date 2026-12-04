@@ -15,6 +15,7 @@ import run
 from analytics import GoatCounter, published_paths
 from feeds import Snapshot
 from generator import x_length
+from news import Article, news_draft
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram, TelegramError
 
@@ -24,6 +25,48 @@ def event(num, action, slug, chat=7):
         id=f"callback-{num}", data=f"{action}:{slug}",
         message=dict(message_id=11, chat=dict(id=chat)),
     ))
+
+
+def test_daily_argentina_cap_persists_and_prioritizes_kev_alerts_then_news(tmp_path, cve, settings, day):
+    store = Store(tmp_path)
+    telegram = Mock(spec=Telegram)
+    kev = dict(cve, id="CVE-2025-20000", description="Unlisted product contains an issue.", kev=True, cvss=2.0)
+    additional = dict(cve, id="CVE-2025-20001")
+    source = "https://www.bleepingcomputer.com/news/security/"
+    items = [news_draft(Article("BleepingComputer", source + str(i), "Account protection", "A source."),
+                        f"Protección de cuentas {i}", "El informe repasa medidas. También ofrece contexto.",
+                        settings, day) for i in range(3)]
+    collect_news = Mock(side_effect=lambda _, __, seen, limit:
+                        ([draft for draft in items if draft.slug not in seen][:limit], []))
+    local_day = day - timedelta(days=1)
+    draft_batch(store, settings, Snapshot(cves=[cve, kev]), day, local_day=local_day, news=collect_news)
+    assert flush(store, telegram, settings, day, local_day=local_day)
+    messages = [call.args[0] for call in telegram.send.call_args_list]
+    assert [kev["id"], cve["id"]] == [message.splitlines()[0].split(": ")[-1] for message in messages[:2]]
+    assert [draft.title for draft in items[:2]] == [message.splitlines()[0] for message in messages[2:]]
+    store = Store(tmp_path)
+    assert store.data["daily_deliveries"] == {str(local_day): 4}
+    telegram.reset_mock()
+    draft_batch(store, settings, Snapshot(cves=[additional]), day, local_day=local_day, news=collect_news)
+    assert flush(store, telegram, settings, day, local_day=local_day)
+    telegram.send.assert_not_called()
+    collect_news.assert_called_once()
+    draft_batch(store, settings, Snapshot(cves=[additional]), day, local_day=day, news=collect_news)
+    assert flush(store, telegram, settings, day, local_day=day)
+    assert additional["id"] in telegram.send.call_args_list[0].args[0]
+    assert items[2].title in telegram.send.call_args_list[1].args[0]
+
+
+def test_sunday_radar_is_not_counted_or_blocked(tmp_path, cve, settings, day):
+    sunday = day.replace(day=9)
+    snapshot = Snapshot(cves=[dict(cve, id=f"CVE-2025-{12000 + i}", published=str(sunday)) for i in range(5)])
+    store = Store(tmp_path)
+    draft_batch(store, settings, snapshot, sunday)
+    telegram = Mock(spec=Telegram)
+    assert flush(store, telegram, settings, sunday)
+    assert telegram.send.call_count == 5
+    assert store.data["daily_deliveries"] == {str(sunday): 4}
+    assert sum(record["format"] == "radar" for record in store.data["records"].values()) == 1
 
 
 def test_manual_cve_uses_normal_queue_and_buttons(tmp_path, cve, settings, day):

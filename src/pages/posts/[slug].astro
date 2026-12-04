@@ -17,11 +17,14 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
-const Template = {
-  alerta: AlertPost,
-  radar: RadarPost,
-  analisis: AnalysisPost,
-}[post.data.format];
+const Template =
+  post.data.format === 'noticia'
+    ? null
+    : {
+        alerta: AlertPost,
+        radar: RadarPost,
+        analisis: AnalysisPost,
+      }[post.data.format];
 ---
 
 <Base
@@ -33,7 +36,18 @@ const Template = {
   <article class="shell article-section">
     <PostHeader post={post} /><div class="article-grid">
       <div>
-        <Template><Content /></Template><Sources sources={post.data.sources} />
+        {
+          Template ? (
+            <Template>
+              <Content />
+            </Template>
+          ) : (
+            <div class="prose">
+              <Content />
+            </div>
+          )
+        }
+        <Sources sources={post.data.sources} />
       </div><PostReference post={post} />
     </div>
   </article>

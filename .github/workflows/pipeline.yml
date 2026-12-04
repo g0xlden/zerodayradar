@@ -16,10 +16,6 @@ on:
       GOATCOUNTER_TOKEN:
         required: false
 
-permissions:
-  actions: write
-  contents: write
-
 concurrency:
   group: zerodayradar-state-writer
   cancel-in-progress: false

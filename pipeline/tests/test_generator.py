@@ -58,12 +58,12 @@ def test_watchlist_and_priority(cve, settings, day):
         cve,
         dict(cve, id="CVE-2025-23456", cvss=6.0, kev=True),
         dict(cve, id="CVE-2025-34567", description="Unlisted Router contains a flaw.", kev=True),
-        dict(cve, id="CVE-2025-45678", cvss=8.9),
+        dict(cve, id="CVE-2025-45678", cvss=8.7),
         dict(cve, id="CVE-2025-56789", published="2024-01-01"),
         dict(cve, id="CVE-2025-67890", description="Unlisted application on Windows has a flaw."),
     ]
     drafts, warnings = candidates(Snapshot(cves=rows), settings, day, {})
-    assert [draft.slug for draft in drafts] == ["cve-2025-23456", "cve-2025-12345"]
+    assert [draft.slug for draft in drafts] == ["cve-2025-23456", "cve-2025-34567", "cve-2025-12345"]
     assert warnings == []
     assert candidates(Snapshot(), settings, day, {}) == ([], [])
 
@@ -127,6 +127,37 @@ def test_unlisted_products_do_not_match_a_vendor_key(cve, settings, day, maker, 
     kev = {cve["id"]: {"vendorProject": maker, "product": product}}
     assert candidates(Snapshot(cves=[row], kev=kev), settings, day, {}) == ([], [])
     assert candidates(Snapshot(cves=[row]), settings, day, {}) == ([], [])
+
+
+@pytest.mark.parametrize(("description", "product", "expected"), [
+    ("In the Linux kernel, an issue was found.", None, ["Linux Kernel"]),
+    ("Linux contains an issue.", None, []),
+    ("OpenSSH contains an issue.", None, ["OpenSSH"]),
+    ("Sudo before 1.9.17p1 contains an issue.", None, ["sudo"]),
+    ("An error in a sudo command causes an issue.", None, []),
+    ("Sudo command usage causes an issue.", None, []),
+    ("An issue was found.", "sudo", ["sudo"]),
+    ("An issue was found.", "Backup tool with sudo", []),
+])
+def test_linux_watchlist_products(cve, settings, description, product, expected):
+    kev = {cve["id"]: {"vendorProject": "Example", "product": product}} if product else None
+    assert describe(dict(cve, description=description), Snapshot(kev=kev), settings)[0] == expected
+
+
+@pytest.mark.parametrize(("kev", "cvss", "product", "eligible"), [
+    (True, None, "Unlisted", True),
+    (True, 2.0, "Unlisted", True),
+    (False, 8.8, "OpenSSH", True),
+    (False, 8.7, "OpenSSH", False),
+    (False, 9.8, "Unlisted", False),
+])
+def test_alert_eligibility(cve, settings, day, kev, cvss, product, eligible):
+    row = dict(cve, kev=kev, cvss=cvss, description=f"{product} contains an issue.")
+    drafts, warnings = candidates(Snapshot(cves=[row]), settings, day, {})
+    assert len(drafts) == eligible
+    assert not warnings
+    if eligible:
+        assert drafts[0].kev is kev
 
 
 @pytest.mark.parametrize(("description", "warning"), [

@@ -9,7 +9,8 @@ from generator import Draft, candidates, radar_window
 from iocs import UnsafeContent
 from telegram import TelegramError, keyboard
 
-SLUG = re.compile(r"(?:cve-\d{4}-\d{4,}|radar-\d{4}-s\d{2})")
+SLUG = re.compile(r"(?:cve-\d{4}-\d{4,}|radar-\d{4}-s\d{2}|noticia-[a-f0-9]{24})")
+DAILY_LIMIT = 4
 
 
 def write_json(path, data):
@@ -38,7 +39,7 @@ class Store:
     def queue(self, draft, preview, day):
         write_json(self.draft_path(draft.slug), asdict(draft))
         self.data["records"][draft.slug] = dict(format=draft.format, status="pending")
-        self.data["outbox"].append(dict(text=preview, draft=draft.slug, draft_day=str(day)))
+        self.data["outbox"].append(dict(text=preview, draft=draft.slug, draft_day=str(day), kev=draft.kev))
 
     def approve(self, draft, settings, day, channel):
         post = self.posts / f"{draft.slug}.md"
@@ -57,12 +58,23 @@ class Store:
         self.data["deploy_pending"] = True
 
 
-def draft_batch(store, settings, snapshot, day, dry_run=False, *, cve=None):
+def draft_batch(store, settings, snapshot, day, dry_run=False, *, cve=None, local_day=None, news=None):
     history = store.data["counts"]
     last_week = day - timedelta(days=7)
     baseline = next((history[key] for key in sorted(history, reverse=True)
                      if str(last_week - timedelta(days=6)) <= key <= str(last_week)), {})
     drafts, warnings = candidates(snapshot, settings, day, baseline, cve=cve)
+    drafts = [draft for draft in drafts if draft.slug not in store.data["records"]
+              and not (store.posts / f"{draft.slug}.md").exists()]
+    sent = store.data.get("daily_deliveries", {}).get(str(local_day or day), 0)
+    queued = sum("draft" in item and store.data["records"][item["draft"]]["format"] != "radar"
+                 for item in store.data["outbox"])
+    remaining = max(0, DAILY_LIMIT - sent - queued)
+    if not cve and news and (news_slots := remaining - sum(draft.format != "radar" for draft in drafts)) > 0:
+        seen = set(store.data["records"]) | {post.stem for post in store.posts.glob("noticia-*.md")}
+        articles, news_warnings = news(settings, day, seen, news_slots)
+        drafts.extend(articles)
+        warnings.extend(news_warnings)
     combined = snapshot.warnings + warnings
     if combined:
         message = "Avisos de ZeroDayRadar\n\n" + "\n".join(combined)
@@ -71,8 +83,12 @@ def draft_batch(store, settings, snapshot, day, dry_run=False, *, cve=None):
         else:
             store.data["outbox"].append(dict(text=message))
     for draft in drafts:
-        if draft.slug in store.data["records"] or (store.posts / f"{draft.slug}.md").exists():
+        if not dry_run and draft.slug in store.data["records"]:
             continue
+        if draft.format != "radar":
+            if not remaining:
+                continue
+            remaining -= 1
         if not SLUG.fullmatch(draft.slug) or len(f"pubx:{draft.slug}".encode()) > 64:
             raise ValueError("Draft ID exceeds Telegram callback limit")
         preview = f"{draft.title}\n\n{draft.summary}"
@@ -144,11 +160,23 @@ def inbox(store, telegram, settings, day):
         store.data["last_update"] = str(day)
 
 
-def flush(store, telegram, settings, day):
+def flush(store, telegram, settings, day, *, local_day=None):
     if store.data["deploy_pending"]:
         raise ValueError("Dispatch the deployment before flushing the Telegram outbox")
     failed = []
-    for item in store.data["outbox"]:
+    local_day = local_day or day
+    deliveries = store.data.get("daily_deliveries", {})
+    delivered = deliveries.get(str(local_day), 0)
+    deferred = []
+
+    def priority(item):
+        if "draft" not in item:
+            return 0
+        if item.get("kev") and store.data["records"][item["draft"]]["format"] == "alerta":
+            return 1
+        return {"alerta": 2, "radar": 3, "noticia": 4}[store.data["records"][item["draft"]]["format"]]
+
+    for item in sorted(store.data["outbox"], key=priority):
         try:
             if "callback_id" in item:
                 telegram.acknowledge(item["callback_id"], item["ack"])
@@ -156,6 +184,11 @@ def flush(store, telegram, settings, day):
                 telegram.remove_buttons(item["message_id"])
             if "draft" in item:
                 record = store.data["records"][item["draft"]]
+                if record["status"] != "pending":
+                    continue
+                if record["format"] != "radar" and delivered >= DAILY_LIMIT:
+                    deferred.append(item)
+                    continue
                 text = item["text"]
                 if record["format"] == "radar":
                     draft_day = date.fromisoformat(item["draft_day"])
@@ -163,10 +196,16 @@ def flush(store, telegram, settings, day):
                                              store.data["records"], settings, store.posts)
                 telegram.send(text, reply_markup=keyboard(item["draft"]))
                 record["sent_on"] = day.isoformat()
+                if record["format"] != "radar":
+                    delivered += 1
+                    deliveries[str(local_day)] = delivered
             elif "text" in item:
                 telegram.send(item["text"])
         except TelegramError:
             failed.append(item)
-    store.data["outbox"] = failed
+    store.data["outbox"] = failed + deferred
+    if deliveries:
+        store.data["daily_deliveries"] = {key: value for key, value in deliveries.items()
+                                          if key >= str(local_day - timedelta(days=14))}
     store.save()
     return not failed
