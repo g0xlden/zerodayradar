@@ -178,10 +178,14 @@ def article_text(article, settings):
 def enrich_article(article, settings):
     text = article_text(article, settings)
     source = " ".join((article.title, article.snippet, text))
-    names = dict.fromkeys((*LATAM_COUNTRIES,
-                          *(name for vendor, products in settings.watchlist.items() for name in (vendor, *products))))
-    return replace(article, text=text,
-                   latam_context=tuple(name for name in names if matches_alias(name, source)))
+    context = [country for country in LATAM_COUNTRIES if matches_alias(country, source)]
+    for vendor, products in settings.watchlist.items():
+        vendor_matches = matches_alias(vendor, source)
+        if vendor_matches:
+            context.append(vendor)
+        context.extend(product for product in products
+                       if (vendor_matches or matches_alias(vendor, product)) and matches_alias(product, source))
+    return replace(article, text=text, latam_context=tuple(dict.fromkeys(context)))
 
 
 def feed_articles(outlet, feed_url, host, earliest, latest):

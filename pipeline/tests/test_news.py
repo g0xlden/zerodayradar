@@ -196,6 +196,17 @@ def test_news_accepts_regional_context_when_supported(monkeypatch, article, sett
     assert news.news_draft(article, TITLE, SUMMARY, body, settings, day).body == body
 
 
+@pytest.mark.parametrize(("source", "expected"), [
+    ("The company shared data in exchange for access.", ()),
+    ("Microsoft published a notice.", ("Microsoft",)),
+    ("Microsoft published an Exchange notice.", ("Microsoft", "Exchange")),
+    ("Apache HTTP Server received an update.", ("Apache", "Apache HTTP Server")),
+])
+def test_regional_context_requires_vendor_for_product_matches(monkeypatch, article, settings, source, expected):
+    monkeypatch.setattr(news, "article_text", lambda *_: source)
+    assert news.enrich_article(article, settings).latam_context == expected
+
+
 @pytest.mark.parametrize("has_draft", [True, False])
 def test_news_preview_uses_no_state_or_telegram(monkeypatch, tmp_path, article, settings, day, has_draft):
     draft = news.news_draft(article, TITLE, SUMMARY, BODY, settings, day)
