@@ -15,9 +15,19 @@
       "format": "alerta",
       "status": "published",
       "sent_on": "2026-12-02"
+    },
+    "cve-2026-118743": {
+      "format": "alerta",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Alerta | Microsoft: CVE-2026-118743\n\nMicrosoft: CVSS 9.6. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-118743",
+      "draft_day": "2026-12-04"
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -49,6 +59,16 @@
       "Emerging Threats": 622,
       "CINS": 15000,
       "Tor exit nodes": 1282
+    },
+    "2026-12-04": {
+      "Spamhaus DROP IPv4": 1759,
+      "Spamhaus DROP IPv6": 90,
+      "OpenPhish": 300,
+      "PhishTank": 42005,
+      "CERT Polonia": 127094,
+      "Emerging Threats": 622,
+      "CINS": 15000,
+      "Tor exit nodes": 1284
     }
   },
   "last_update": "2026-12-03"
