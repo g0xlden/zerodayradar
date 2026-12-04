@@ -1,11 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
+import NewsCard from '../components/NewsCard.astro';
 import Badges from '../components/Badges.astro';
+import { site } from '../config';
 import { getPosts, path, postPath, displayDate } from '../lib/posts';
-const posts = await getPosts();
+const all = await getPosts();
+const news = all.filter((post) => post.data.format === 'noticia');
+const posts = all.filter((post) => post.data.format !== 'noticia');
 const featured =
   posts.find((post) => post.data.format === 'alerta') ?? posts[0];
+const sloganBreak = site.slogan.trimEnd().lastIndexOf(' ') + 1;
 ---
 
 <Base>
@@ -13,16 +18,17 @@ const featured =
     <div class="hero-copy">
       <p class="eyebrow">
         <span class="signal-dot"></span> INTELIGENCIA ABIERTA / FOCO LATAM
-      </p><h1 id="hero-title">Menos ruido.<br />Más <span>señal.</span></h1><p
-        class="hero-description"
+      </p><h1 id="hero-title">
+        {site.slogan.slice(0, sloganBreak)}<span
+          >{site.slogan.slice(sloganBreak)}</span
+        >
+      </h1><p class="hero-description">{site.intro}</p><div
+        class="hero-actions"
       >
-        Vulnerabilidades y amenazas, con el contexto necesario para actuar.
-        Seguridad en español, con perspectiva latinoamericana.
-      </p><div class="hero-actions">
-        <a class="button" href={path('alerta/')}
+        <a class="button" href={path('noticia/')}
+          >Ver noticias <span aria-hidden="true">↗</span></a
+        ><a class="button button-outline" href={path('alerta/')}
           >Explorar alertas <span aria-hidden="true">↗</span></a
-        ><a class="text-link" href={path('acerca/')}
-          >Conocer el proyecto <span aria-hidden="true">→</span></a
         >
       </div>
     </div>
@@ -45,6 +51,46 @@ const featured =
       >
     </div>
   </div>
+  <section class="shell section" aria-labelledby="news-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow muted">LO ÚLTIMO, CON FUENTE</p><h2 id="news-title">
+          Últimas noticias
+        </h2>
+      </div>{
+        news.length > 0 && (
+          <a class="text-link" href={path('noticia/')}>
+            Ver todas las noticias <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </div>
+    {
+      news.length > 0 ? (
+        <div class="post-grid news-grid">
+          {news.slice(0, 3).map((post) => (
+            <NewsCard post={post} />
+          ))}
+        </div>
+      ) : (
+        <div class="news-empty">
+          <p class="news-empty-title">Todavía no hay noticias publicadas.</p>
+          <p>
+            Mientras tanto, las alertas reúnen las vulnerabilidades para
+            priorizar. El feed RSS avisa cuando salga la primera noticia.
+          </p>
+          <div class="news-empty-links">
+            <a class="text-link" href={path('alerta/')}>
+              Explorar alertas <span aria-hidden="true">↗</span>
+            </a>
+            <a class="text-link" href={path('rss.xml')}>
+              Seguir por RSS <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      )
+    }
+  </section>
   <section class="shell section" aria-labelledby="featured-title">
     <div class="section-heading">
       <h2 id="featured-title">En el radar</h2><span class="eyebrow muted"

@@ -1,5 +1,9 @@
 export const site = {
   name: 'ZeroDayRadar',
+  // Home hero headline; its last word is highlighted.
+  slogan: 'Ciberseguridad hoy, para LATAM.',
+  intro:
+    'Las noticias del día y las vulnerabilidades que importan, con fuente y sin alarmismo.',
   description:
     'Vulnerabilidades, amenazas y contexto para quienes defienden Latinoamérica. Señales claras, fuentes abiertas y acciones concretas.',
   // Public site code, not a secret. Use an empty string to disable analytics.
