@@ -16,10 +16,6 @@ on:
       GOATCOUNTER_TOKEN:
         required: false
 
-permissions:
-  actions: write
-  contents: write
-
 concurrency:
   group: zerodayradar-state-writer
   cancel-in-progress: false
@@ -52,6 +48,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          PIPELINE_STARTED_AT="$(date +%s)"
+          export PIPELINE_STARTED_AT
           export GIT_AUTHOR_NAME='github-actions[bot]'
           export GIT_AUTHOR_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
           export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"

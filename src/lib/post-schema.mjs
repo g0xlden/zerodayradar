@@ -11,7 +11,7 @@ export const postSchema = z
     date: z
       .union([z.date(), z.iso.date(), z.iso.datetime({ offset: true })])
       .pipe(z.coerce.date()),
-    format: z.enum(['alerta', 'radar', 'analisis']),
+    format: z.enum(['alerta', 'radar', 'analisis', 'noticia']),
     summary: z.string().trim().min(1).max(360),
     cves: z.array(z.string().regex(/^CVE-\d{4}-\d{4,}$/)),
     vendors: z.array(z.string().trim().min(1)),

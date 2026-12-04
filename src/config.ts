@@ -28,6 +28,13 @@ export const formats = {
       'El contexto detrás de una amenaza. Ideas para tomar mejores decisiones de seguridad.',
     action: 'Leer análisis',
   },
+  noticia: {
+    label: 'Noticias',
+    plural: 'Noticias',
+    description:
+      'Noticias de ciberseguridad con resúmenes y enlaces a las fuentes originales.',
+    action: 'Leer noticia',
+  },
 } as const;
 
 export const severities = {

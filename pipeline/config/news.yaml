@@ -1,0 +1,7 @@
+model: openai/gpt-4o-mini
+feeds:
+  BleepingComputer: https://www.bleepingcomputer.com/feed/
+  The Hacker News: https://feeds.feedburner.com/TheHackersNews
+  WeLiveSecurity: https://www.welivesecurity.com/en/rss/feed/
+article_hosts:
+  The Hacker News: thehackernews.com

@@ -1,16 +1,18 @@
 # Aprendizaje y arquitectura del pipeline
 
-El objetivo de ZeroDayRadar es ayudar a priorizar parches en LATAM. No requiere
-un servidor propio ni un modelo de lenguaje. La automatización prepara
-borradores; una persona decide qué publicar.
+El objetivo de ZeroDayRadar es ayudar a priorizar parches y seguir noticias
+de ciberseguridad en LATAM. No requiere un servidor propio. La automatización
+prepara borradores; una persona decide qué publicar.
 
 ## Recorrido de un borrador
 
 ~~~mermaid
 flowchart TD
-    A["GitHub Actions: dos veces al día"] --> B["ThreatPulse-IOC: NVD, CISA KEV y feeds"]
+    A["GitHub Actions: tres veces al día"] --> B["ThreatPulse-IOC: NVD, CISA KEV y feeds"]
+    A --> K["RSS de noticias y resumen con GitHub Models"]
     B --> C["Selección LATAM y plantillas en español"]
     C --> D["Filtro de contenido público y borrador en Git"]
+    K --> D
     D --> E["Telegram privado: tres botones"]
     E --> F["GitHub Actions: getUpdates cada 15 minutos"]
     F -->|Descartar| G["Registrar descarte"]
@@ -21,6 +23,21 @@ flowchart TD
 
 ## Decisiones
 
+- **Horarios y prioridad.** Los borradores se preparan a las 08:17, 14:17 y
+  20:17 de Argentina, con cron-job.org como disparador externo. En la ventana
+  configurada se incluyen todos los CVE en CISA KEV, sin importar el puntaje,
+  y los demás solo si coinciden con la lista de vigilancia y tienen CVSS de
+  8.8 o más. El estado guarda hasta cuatro envíos por día de Argentina: KEV
+  primero, luego los demás CVE y, por último, noticias. El Radar dominical
+  no cuenta para ese límite. Antes de las 20:00 de Argentina, solo dos de
+  los cuatro cupos del día pueden usarse para noticias. El turno de las
+  20:17 puede completar los cupos que queden después de las alertas.
+- **Noticias.** Se leen únicamente los RSS de BleepingComputer, The Hacker
+  News y WeLiveSecurity, definidos en config/news.yaml. GitHub Models redacta
+  un título y un resumen original en español neutro. Se rechazan coincidencias
+  textuales largas y contenido inseguro; el enlace al artículo va en las
+  fuentes. Si falla el modelo, se avisa en Telegram y las alertas siguen
+  su curso. Las noticias pasan por los mismos tres botones.
 - **Sondeo en lugar de webhook.** getUpdates y cron no requieren un endpoint
   público ni mantenimiento continuo. El sondeo se programa en los minutos
   07, 22, 37 y 52 de cada hora (UTC). Se persiste el último update_id procesado
