@@ -57,26 +57,7 @@
       "sent_on": "2026-12-04"
     }
   },
-  "outbox": [
-    {
-      "text": "Ciberataques explotan una vulnerabilidad crítica en servidores locales de JetBrains TeamCity para comprometer agentes de compilación\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-759baee8b3a13bdf68322317/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-759baee8b3a13bdf68322317\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Ciberataques+explotan+una+vulnerabilidad+cr%C3%ADtica+en+servidores+locales+de+JetBrains+TeamCity+para+comprometer+agentes+de+compilaci%C3%B3n%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-759baee8b3a13bdf68322317%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-759baee8b3a13bdf68322317%0A%23ciberseguridad",
-      "ack": "Aprobado.",
-      "callback_id": "3514508627471197953",
-      "message_id": 32
-    },
-    {
-      "text": "Google Chrome dejará de confiar en certificados de CA con claves ECDSA P-256 en marzo de 2027\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-d683d40c566b285c7e42a2e3/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-d683d40c566b285c7e42a2e3\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Google+Chrome+dejar%C3%A1+de+confiar+en+certificados+de+CA+con+claves+ECDSA+P-256+en+marzo+de+2027%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-d683d40c566b285c7e42a2e3%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-d683d40c566b285c7e42a2e3%0A%23ciberseguridad",
-      "ack": "Aprobado.",
-      "callback_id": "3514508625806113220",
-      "message_id": 33
-    },
-    {
-      "text": "Investigadores detectan un nuevo complemento espía con decenas de comandos en ciberataques contra Rusia y Bielorrusia\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-aed08a179ce440aa9683a516/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-aed08a179ce440aa9683a516\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Investigadores+detectan+un+nuevo+complemento+esp%C3%ADa+con+decenas+de+comandos+en+ciberataques+contra+Rusia+y+Bielorrusia%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-aed08a179ce440aa9683a516%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-aed08a179ce440aa9683a516%0A%23ciberseguridad",
-      "ack": "Aprobado.",
-      "callback_id": "3514508625898186067",
-      "message_id": 34
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
