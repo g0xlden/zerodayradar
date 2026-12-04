@@ -1,6 +1,6 @@
 import re
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from urllib.parse import urlencode
 
 import yaml
@@ -32,15 +32,16 @@ class Draft:
     body: str
     x_text: str
 
-    def markdown(self, day, settings):
+    def markdown(self, day, settings, *, published_at=None):
         if self.format not in FORMATS:
             raise ValueError("Invalid publication format")
         if not self.title.strip() or len(self.title.strip()) > 160:
             raise UnsafeContent("Title exceeds blog limit")
         if not self.summary.strip() or len(self.summary.strip()) > 360:
             raise UnsafeContent("Summary exceeds blog limit")
+        published_at = published_at if published_at is not None else datetime.combine(day, time(), UTC)
         frontmatter = dict(
-            title=self.title, date=day.isoformat(), format=self.format, summary=self.summary,
+            title=self.title, date=published_at.isoformat(), format=self.format, summary=self.summary,
             cves=self.cves, vendors=self.vendors, severity=self.severity, kev=self.kev,
             sources=self.sources,
         )

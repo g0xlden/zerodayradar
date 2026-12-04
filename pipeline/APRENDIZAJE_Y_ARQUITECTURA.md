@@ -27,11 +27,9 @@ flowchart TD
   20:17 de Argentina, con cron-job.org como disparador externo. En la ventana
   configurada se incluyen todos los CVE en CISA KEV, sin importar el puntaje,
   y los demás solo si coinciden con la lista de vigilancia y tienen CVSS de
-  8.8 o más. El estado guarda hasta cuatro envíos por día de Argentina: KEV
-  primero, luego los demás CVE y, por último, noticias. El Radar dominical
-  no cuenta para ese límite. Antes de las 20:00 de Argentina, solo dos de
-  los cuatro cupos del día pueden usarse para noticias. El turno de las
-  20:17 puede completar los cupos que queden después de las alertas.
+  8.8 o más. El estado guarda dos cupos independientes por día de Argentina:
+  hasta tres alertas y tres noticias. Dentro de las alertas, KEV va primero.
+  El Radar dominical no cuenta para esos límites.
 - **Noticias.** Se leen únicamente los RSS de BleepingComputer, The Hacker
   News y WeLiveSecurity, definidos en config/news.yaml. GitHub Models redacta
   un título y un resumen original en español neutro. Se rechazan coincidencias

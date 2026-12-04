@@ -44,7 +44,7 @@ jobs:
           console.log(`Contract check passed for ${Object.keys(payload).length} generated drafts.`);
           '
           import json, sys
-          from datetime import date
+          from datetime import date, datetime
           sys.path.insert(0, "pipeline")
           from config import Settings
           from feeds import Snapshot
@@ -75,7 +75,10 @@ jobs:
           print(json.dumps({
               f"{a.slug}.md": a.markdown(date(2025, 3, 8), settings),
               f"{r.slug}.md": r.markdown(date(2025, 3, 9), settings),
-              f"{n.slug}.md": n.markdown(date(2025, 3, 8), settings),
+              f"{n.slug}.md": n.markdown(
+                  date(2025, 3, 8), settings,
+                  published_at=datetime.fromisoformat("2025-03-08T08:17:00-03:00"),
+              ),
           }))
           PY
   gitleaks:

@@ -3,8 +3,8 @@ post_path: posts/{slug}/
 glossary_path: glosario/
 alert_days: 3
 alert_min_cvss: 8.8
-news_early_max: 2
-news_fill_from_hour: 20
+daily_alert_cap: 3
+daily_news_cap: 3
 allowed_hosts:
   - msrc.microsoft.com
   - www.first.org
