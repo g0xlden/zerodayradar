@@ -409,7 +409,11 @@ def news_candidates(settings, day, seen, limit, *, on_model=None):
                 continue
             try:
                 title, summary, body = summarize(article)
-                break
+                draft = news_draft(article, title, summary, body, settings, day)
+            except UnsafeContent as exc:
+                reason = f"{provider} contenido inválido: {exc}"
+                reasons.append(reason)
+                print(reason, file=sys.stderr)
             except GeminiFailure as exc:
                 reasons.extend(exc.reasons)
                 if exc.rate_limited:
@@ -418,6 +422,8 @@ def news_candidates(settings, day, seen, limit, *, on_model=None):
                 reasons.append(f"{provider} {model_failure_reason(exc)}")
                 if isinstance(exc, HTTPError) and exc.code == 429:
                     rate_limited.add(provider)
+            else:
+                break
         else:
             failure_reasons.update(reasons)
             failures += 1
@@ -427,16 +433,10 @@ def news_candidates(settings, day, seen, limit, *, on_model=None):
             continue
         consecutive_failures = 0
         seen.add(article.slug)
-        try:
-            draft = news_draft(article, title, summary, body, settings, day)
-            drafts.append(draft)
-        except UnsafeContent:
-            if "Se omitió una noticia por la regla de contenido público seguro." not in warnings:
-                warnings.append("Se omitió una noticia por la regla de contenido público seguro.")
-        else:
-            if on_model is not None:
-                model = summarize.last_model if provider == "Gemini" else settings.news["model"]
-                on_model(draft, provider, model)
+        drafts.append(draft)
+        if on_model is not None:
+            model = summarize.last_model if provider == "Gemini" else settings.news["model"]
+            on_model(draft, provider, model)
         if len(drafts) >= limit:
             break
     if failures:

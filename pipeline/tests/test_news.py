@@ -473,13 +473,32 @@ def test_successful_model_call_resets_failure_streak(monkeypatch, settings, day,
     assert warnings == ["No se generaron los resúmenes de 4 noticias (GitHub Models ValueError)."]
 
 
-def test_unsafe_model_output_is_not_reported_as_model_failure(monkeypatch, settings, day, article):
+def test_unsafe_model_output_reports_distinct_rejection_reason(monkeypatch, settings, day, article):
     published = datetime.combine(day, datetime.min.time(), UTC)
     monkeypatch.setattr(news, "feed_articles", lambda *_: [(published, article)])
     monkeypatch.setattr(news, "model_summary", Mock(return_value=(TITLE, "Incompleto", BODY)))
-    assert news.news_candidates(settings, day, set(), 1) == (
-        [], ["Se omitió una noticia por la regla de contenido público seguro."],
-    )
+    drafts, warnings = news.news_candidates(settings, day, set(), 1)
+    assert not drafts
+    assert len(warnings) == 1
+    assert "GitHub Models contenido inválido: News summary needs two or three complete sentences" in warnings[0]
+
+
+def test_invalid_gemini_body_falls_back_for_same_article_and_keeps_gemini_enabled(
+        monkeypatch, settings, day, model_articles, capsys):
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    model = settings.news["gemini_models"][0]
+    monkeypatch.setattr(news, "gemini_catalog", lambda _: {model})
+    gemini = Mock(side_effect=[(TITLE, SUMMARY, "Un solo párrafo."), (TITLE, SUMMARY, BODY)])
+    github = Mock(return_value=(TITLE, SUMMARY, BODY))
+    monkeypatch.setattr(news, "gemini_summary", gemini)
+    monkeypatch.setattr(news, "model_summary", github)
+    on_model = Mock()
+    drafts, warnings = news.news_candidates(settings, day, set(), 2, on_model=on_model)
+    assert [draft.slug for draft in drafts] == [article.slug for article in model_articles[:2]]
+    assert github.call_args.args[1].slug == gemini.call_args_list[0].args[1].slug == drafts[0].slug
+    assert [call.args[1] for call in on_model.call_args_list] == ["GitHub Models", "Gemini"]
+    assert "Gemini contenido inválido: News body needs four to six paragraphs" in capsys.readouterr().err
+    assert not warnings
 
 
 def test_news_skips_seen_or_empty_feeds(monkeypatch, article, settings, day):
