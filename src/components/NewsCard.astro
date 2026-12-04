@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formats, severities } from '../config';
+import { displayDate, postPath } from '../lib/posts';
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+const origin =
+  post.data.vendors.join(' / ') ||
+  post.data.sources.map((source) => source.name).join(' / ');
+---
+
+<article class="post-card news-card">
+  <div class="news-card-meta">
+    <time datetime={post.data.date.toISOString()}
+      >{displayDate(post.data.date)}</time
+    ><span class:list={['severity', post.data.severity]}
+      ><span aria-hidden="true">●</span> {severities[post.data.severity]}</span
+    >
+  </div>
+  <h3><a href={postPath(post.id)}>{post.data.title}</a></h3>
+  <p>{post.data.summary}</p>
+  <div class="card-bottom">
+    <span class="news-origin">{origin}</span><a
+      href={postPath(post.id)}
+      aria-label={`${formats.noticia.action}: ${post.data.title}`}
+      >{formats.noticia.action} <span aria-hidden="true">↗</span></a
+    >
+  </div>
+</article>
