@@ -20,9 +20,53 @@
       "format": "alerta",
       "status": "pending",
       "sent_on": "2026-12-04"
+    },
+    "cve-2026-143156": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-142957": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-142961": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-143063": {
+      "format": "alerta",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-143156\n\nLinux Kernel: CVSS 9.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-143156",
+      "draft_day": "2026-12-04",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-142957\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-142957",
+      "draft_day": "2026-12-04",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-142961\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-142961",
+      "draft_day": "2026-12-04",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-143063\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-143063",
+      "draft_day": "2026-12-04",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -59,11 +103,11 @@
       "Spamhaus DROP IPv4": 1759,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 42005,
-      "CERT Polonia": 127094,
+      "PhishTank": 41996,
+      "CERT Polonia": 127089,
       "Emerging Threats": 622,
       "CINS": 15000,
-      "Tor exit nodes": 1284
+      "Tor exit nodes": 1286
     }
   },
   "last_update": "2026-12-03"
