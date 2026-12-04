@@ -37,8 +37,14 @@ flowchart TD
   [Google AI Studio](https://aistudio.google.com/apikey) y guárdenla como
   **GEMINI_API_KEY** con **New repository secret** en
   [Secrets de Actions](https://github.com/g0xlden/zerodayradar/settings/secrets/actions).
-  No compartan la clave en chats, logs ni commits. Si falta la clave o falla
-  Gemini, se intenta con GitHub Models. Se dejan de hacer solicitudes a un
+  No compartan la clave en chats, logs ni commits. En cada corrida se consulta
+  el catálogo disponible para esa clave. Se prueban primero las preferencias
+  de config/news.yaml y después otros modelos Flash-Lite o Flash compatibles.
+  Si la consulta falla por un motivo distinto de HTTP 429, se usan las
+  preferencias configuradas. Un HTTP 404
+  pasa al siguiente modelo en la misma corrida. Si falta la clave o Gemini
+  no devuelve un resumen válido, se intenta con GitHub Models.
+  Se dejan de hacer solicitudes a un
   proveedor que devuelva HTTP 429 durante esa corrida. Si no se obtiene un
   resumen, se avisa en Telegram sin descartar los borradores ya generados
   ni interrumpir las alertas. Se rechazan coincidencias textuales largas y

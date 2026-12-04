@@ -169,13 +169,22 @@ def test_gemini_request_and_summary(monkeypatch, settings, day, model_articles):
     monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
     text = json.dumps(dict(title=TITLE, summary=SUMMARY))
     response = {"candidates": [{"content": {"parts": [{"text": text}]}}]}
-    read = Mock(return_value=json.dumps(response).encode())
+    preferred, alternate, *_ = settings.news["gemini_models"]
+    read = Mock(side_effect=[
+        json.dumps({"models": [gemini_model_entry(alternate)], "nextPageToken": "next&token"}).encode(),
+        json.dumps({"models": [gemini_model_entry(preferred)]}).encode(),
+        json.dumps(response).encode(),
+    ])
     monkeypatch.setattr(news, "read", read)
     drafts, warnings = news.news_candidates(settings, day, set(), 1)
-    read.assert_called_once()
+    first, second, _ = [call.args[0] for call in read.call_args_list]
+    assert first.get_method() == second.get_method() == "GET"
+    assert first.full_url == f"{news.GEMINI_MODELS_URL}?pageSize=1000"
+    assert second.full_url == f"{news.GEMINI_MODELS_URL}?pageSize=1000&pageToken=next%26token"
+    assert first.get_header("X-goog-api-key") == second.get_header("X-goog-api-key") == "private-gemini-key"
     request, _ = read.call_args.args
     assert request.get_method() == "POST"
-    assert request.full_url == f"{news.GEMINI_MODELS_URL}/{settings.news['gemini_model']}:generateContent"
+    assert request.full_url == f"{news.GEMINI_MODELS_URL}/{preferred}:generateContent"
     assert request.get_header("X-goog-api-key") == "private-gemini-key"
     assert request.get_header("Authorization") is None
     assert "private-gemini-key" not in request.data.decode()
@@ -191,11 +200,87 @@ def test_gemini_request_and_summary(monkeypatch, settings, day, model_articles):
     assert warnings == []
 
 
+def gemini_model_entry(name, methods=("generateContent",)):
+    return {"name": f"models/{name}", "supportedGenerationMethods": list(methods)}
+
+
+def test_gemini_ranks_newer_stable_flash_lite_models_first():
+    available = {
+        "gemini-3.10-flash-lite", "gemini-3.9-flash-lite", "gemini-4.0-flash",
+        "gemini-4.0-flash-lite-preview", "gemini-4.0-flash-lite-image",
+        "gemini-4.0-flash-tts", "gemini-4.0-flash-live", "gemini-4.0-flash-audio",
+    }
+    assert news.gemini_model_order(["gemini-2.5-flash-lite"], available) == [
+        "gemini-3.10-flash-lite", "gemini-3.9-flash-lite", "gemini-4.0-flash",
+    ]
+
+
+@pytest.mark.parametrize("catalog_fails", [False, True])
+def test_gemini_404_tries_next_model_for_same_article(monkeypatch, settings, day, model_articles, catalog_fails):
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    first, second, *_ = settings.news["gemini_models"]
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    response = json.dumps({"candidates": [{"content": {"parts": [{"text": text}]}}]}).encode()
+    catalog = (OSError("private catalog detail") if catalog_fails else
+               json.dumps({"models": [gemini_model_entry(second), gemini_model_entry(first)]}).encode())
+    read = Mock(side_effect=[catalog, HTTPError(news.GEMINI_MODELS_URL, 404, "Not found", None, None),
+                             response, response])
+    monkeypatch.setattr(news, "read", read)
+    drafts, warnings = news.news_candidates(settings, day, set(), 2)
+    listing, first_attempt, retry, next_article = [call.args[0] for call in read.call_args_list]
+    assert listing.get_method() == "GET"
+    assert first_attempt.full_url == f"{news.GEMINI_MODELS_URL}/{first}:generateContent"
+    assert retry.full_url == next_article.full_url == f"{news.GEMINI_MODELS_URL}/{second}:generateContent"
+    assert first_attempt.data == retry.data
+    assert [draft.slug for draft in drafts] == [article.slug for article in model_articles[:2]]
+    assert warnings == []
+
+
+def test_gemini_catalog_rate_limit_skips_gemini_for_rest_of_run(monkeypatch, settings, day, model_articles):
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    monkeypatch.setenv("GH_TOKEN", "private-model-token")
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    github_response = json.dumps({"choices": [{"message": {"content": text}}]}).encode()
+    catalog_error = HTTPError(news.GEMINI_MODELS_URL, 429, "Rate limit", None, None)
+    read = Mock(side_effect=[catalog_error, github_response, github_response])
+    monkeypatch.setattr(news, "read", read)
+    drafts, warnings = news.news_candidates(settings, day, set(), 2)
+    requests = [call.args[0] for call in read.call_args_list]
+    assert [(request.get_method(), request.full_url) for request in requests] == [
+        ("GET", f"{news.GEMINI_MODELS_URL}?pageSize=1000"),
+        ("POST", news.MODELS_URL),
+        ("POST", news.MODELS_URL),
+    ]
+    assert [draft.slug for draft in drafts] == [article.slug for article in model_articles[:2]]
+    assert warnings == []
+
+
+def test_no_compatible_gemini_model_falls_back_to_github(monkeypatch, settings, day, model_articles):
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    monkeypatch.setenv("GH_TOKEN", "private-model-token")
+    catalog = json.dumps({"models": [
+        gemini_model_entry(settings.news["gemini_models"][0], ("countTokens",)),
+        gemini_model_entry("gemini-4.0-flash-image"),
+    ]}).encode()
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    github_response = json.dumps({"choices": [{"message": {"content": text}}]}).encode()
+    read = Mock(side_effect=[catalog, github_response])
+    monkeypatch.setattr(news, "read", read)
+    drafts, warnings = news.news_candidates(settings, day, set(), 1)
+    listing, fallback = [call.args[0] for call in read.call_args_list]
+    assert listing.get_method() == "GET"
+    assert fallback.full_url == news.MODELS_URL
+    assert fallback.get_header("X-goog-api-key") is None
+    assert [draft.slug for draft in drafts] == [model_articles[0].slug]
+    assert warnings == []
+
+
 @pytest.mark.parametrize("status", [400, 429, pytest.param(None, id="truncated-response")])
 def test_gemini_failure_falls_back_and_only_rate_limit_disables_provider(
         monkeypatch, settings, day, model_articles, status):
     monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
     monkeypatch.setenv("GH_TOKEN", "private-model-token")
+    monkeypatch.setattr(news, "gemini_catalog", lambda _: {settings.news["gemini_models"][0]})
     error = (IncompleteRead(b"private detail", 100) if status is None
              else HTTPError(news.GEMINI_MODELS_URL, status, "private detail", None, None))
     text = json.dumps(dict(title=TITLE, summary=SUMMARY))
@@ -218,7 +303,10 @@ def test_gemini_failure_falls_back_and_only_rate_limit_disables_provider(
 def test_provider_failures_warn_without_leaking_credentials(monkeypatch, settings, day, model_articles, capsys):
     monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
     monkeypatch.setenv("GH_TOKEN", "private-model-token")
+    first, second, *_ = settings.news["gemini_models"]
+    monkeypatch.setattr(news, "gemini_catalog", lambda _: {first, second})
     read = Mock(side_effect=[
+        HTTPError(news.GEMINI_MODELS_URL, 404, "private-gemini-key", None, None),
         HTTPError(news.GEMINI_MODELS_URL, 429, "private-gemini-key", None, None),
         b"private-model-token",
         HTTPError(news.MODELS_URL, 429, "private-model-token", None, None),
@@ -226,12 +314,13 @@ def test_provider_failures_warn_without_leaking_credentials(monkeypatch, setting
     monkeypatch.setattr(news, "read", read)
     seen = set()
     drafts, warnings = news.news_candidates(settings, day, seen, 2)
-    assert read.call_count == 3
+    assert read.call_count == 4
     assert drafts == []
     assert seen == set()
     assert len(warnings) == 1
     for output in (warnings[0], capsys.readouterr().err):
-        assert "Gemini HTTP 429; GitHub Models HTTP 429; GitHub Models JSONDecodeError" in output
+        assert f"Gemini HTTP 404 en {first}; Gemini HTTP 429 en {second}" in output
+        assert "GitHub Models HTTP 429; GitHub Models JSONDecodeError" in output
         assert "private-gemini-key" not in output
         assert "private-model-token" not in output
 
