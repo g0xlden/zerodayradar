@@ -63,8 +63,9 @@ def severity(score):
 
 
 def matches_alias(alias, text):
-    normalized = re.sub(r"[_:\s]+", " ", text)
-    return re.search(rf"(?<!\w){re.escape(alias)}(?!\w)", normalized, re.I)
+    separators = r"[-_:\s]+"
+    words = re.escape(re.sub(separators, " ", alias))
+    return re.search(rf"(?<!\w){words}(?!\w)", re.sub(separators, " ", text), re.I)
 
 
 def match_vendors(text, settings):
