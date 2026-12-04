@@ -9,6 +9,7 @@ from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html.parser import HTMLParser
 from http.client import HTTPException
+from time import sleep
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -356,7 +357,13 @@ class GeminiSummarizer:
         while self.models:
             model = self.models[0]
             try:
-                summary = gemini_summary(model, article, self.api_key)
+                try:
+                    summary = gemini_summary(model, article, self.api_key)
+                except HTTPError as exc:
+                    if exc.code != 503:
+                        raise
+                    sleep(5)
+                    summary = gemini_summary(model, article, self.api_key)
             except MODEL_ERRORS as exc:
                 reason = f"Gemini {model_failure_reason(exc)} en {model}"
                 status = exc.code if isinstance(exc, HTTPError) else None

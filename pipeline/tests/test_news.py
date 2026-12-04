@@ -396,6 +396,33 @@ def test_gemini_404_tries_next_model_for_same_article(monkeypatch, settings, day
     assert warnings == []
 
 
+@pytest.mark.parametrize("retry_succeeds", [True, False])
+def test_gemini_retries_503_once_on_same_model(monkeypatch, settings, day, model_articles, retry_succeeds):
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    first, second, *_ = settings.news["gemini_models"]
+    monkeypatch.setattr(news, "gemini_catalog", lambda _: {first, second})
+    unavailable = HTTPError(news.GEMINI_MODELS_URL, 503, "Unavailable", None, None)
+    output = (TITLE, SUMMARY, BODY)
+    gemini = Mock(side_effect=[unavailable, output if retry_succeeds else unavailable])
+    github = Mock(return_value=output)
+    backoff = Mock()
+    monkeypatch.setattr(news, "gemini_summary", gemini)
+    monkeypatch.setattr(news, "model_summary", github)
+    monkeypatch.setattr(news, "sleep", backoff)
+    on_model = Mock()
+    drafts, warnings = news.news_candidates(settings, day, set(), 1, on_model=on_model)
+    backoff.assert_called_once_with(5)
+    assert gemini.call_count == 2 and gemini.call_args_list[0] == gemini.call_args_list[1]
+    assert gemini.call_args.args[0] == first
+    assert [draft.slug for draft in drafts] == [model_articles[0].slug]
+    assert not warnings
+    assert on_model.call_args.args[1] == ("Gemini" if retry_succeeds else "GitHub Models")
+    if retry_succeeds:
+        github.assert_not_called()
+    else:
+        assert github.call_args.args[1] == gemini.call_args.args[1]
+
+
 def test_gemini_catalog_rate_limit_skips_gemini_for_rest_of_run(monkeypatch, settings, day, model_articles):
     monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
     monkeypatch.setenv("GH_TOKEN", "private-model-token")
