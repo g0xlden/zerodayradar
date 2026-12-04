@@ -40,7 +40,8 @@ flowchart TD
   No compartan la clave en chats, logs ni commits. En cada corrida se consulta
   el catálogo disponible para esa clave. Se prueban primero las preferencias
   de config/news.yaml y después otros modelos Flash-Lite o Flash compatibles.
-  Si falla la consulta, se usan las preferencias configuradas. Un HTTP 404
+  Si la consulta falla por un motivo distinto de HTTP 429, se usan las
+  preferencias configuradas. Un HTTP 404
   pasa al siguiente modelo en la misma corrida. Si falta la clave o Gemini
   no devuelve un resumen válido, se intenta con GitHub Models.
   Se dejan de hacer solicitudes a un

@@ -236,6 +236,25 @@ def test_gemini_404_tries_next_model_for_same_article(monkeypatch, settings, day
     assert warnings == []
 
 
+def test_gemini_catalog_rate_limit_skips_gemini_for_rest_of_run(monkeypatch, settings, day, model_articles):
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    monkeypatch.setenv("GH_TOKEN", "private-model-token")
+    text = json.dumps(dict(title=TITLE, summary=SUMMARY))
+    github_response = json.dumps({"choices": [{"message": {"content": text}}]}).encode()
+    catalog_error = HTTPError(news.GEMINI_MODELS_URL, 429, "Rate limit", None, None)
+    read = Mock(side_effect=[catalog_error, github_response, github_response])
+    monkeypatch.setattr(news, "read", read)
+    drafts, warnings = news.news_candidates(settings, day, set(), 2)
+    requests = [call.args[0] for call in read.call_args_list]
+    assert [(request.get_method(), request.full_url) for request in requests] == [
+        ("GET", f"{news.GEMINI_MODELS_URL}?pageSize=1000"),
+        ("POST", news.MODELS_URL),
+        ("POST", news.MODELS_URL),
+    ]
+    assert [draft.slug for draft in drafts] == [article.slug for article in model_articles[:2]]
+    assert warnings == []
+
+
 def test_no_compatible_gemini_model_falls_back_to_github(monkeypatch, settings, day, model_articles):
     monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
     monkeypatch.setenv("GH_TOKEN", "private-model-token")

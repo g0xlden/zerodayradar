@@ -68,7 +68,7 @@ needs no paid services; X uses a Web Intent, not an API.
   and summary from the public RSS title and excerpt. Each draft run checks
   which Gemini models its key can use and tries the preferences in
   config/news.yaml before other compatible Flash-Lite or Flash models.
-  If the catalog request fails, it tries the configured preferences;
+  If the catalog request fails for a reason other than HTTP 429, it tries the configured preferences;
   if a model returns HTTP 404, it tries the next one without waiting for
   another run. Without a Gemini key or usable Gemini response, GitHub Models
   is the fallback and uses the draft workflow's GITHUB_TOKEN with models: read.

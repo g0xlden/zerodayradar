@@ -226,8 +226,11 @@ class GeminiSummarizer:
             try:
                 self.models = gemini_model_order(self.preferred, gemini_catalog(self.api_key))
             except MODEL_ERRORS as exc:
-                self.models = list(self.preferred)
                 self.unavailable_reasons.append(f"Gemini ListModels {model_failure_reason(exc)}")
+                if isinstance(exc, HTTPError) and exc.code == 429:
+                    self.models = []
+                    raise GeminiFailure(self.unavailable_reasons, rate_limited=True) from None
+                self.models = list(self.preferred)
         while self.models:
             model = self.models[0]
             try:
