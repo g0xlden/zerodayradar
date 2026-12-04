@@ -168,6 +168,19 @@ def test_news_rejects_copy_beyond_prompt_cap(article, settings, day):
         news.news_draft(article, TITLE, SUMMARY, BODY, settings, day)
 
 
+@pytest.mark.parametrize("complete_sentences", [True, False])
+def test_news_trims_overlong_summaries(article, settings, day, complete_sentences):
+    details = "El análisis aporta más detalles " + "pertinentes " * 34 + "al público."
+    raw = f"{SUMMARY} {details}" if complete_sentences else details
+    draft = news.news_draft(article, TITLE, raw, BODY, settings, day)
+    assert len(draft.summary) <= news.SUMMARY_LIMIT
+    if complete_sentences:
+        assert draft.summary == SUMMARY
+    else:
+        assert draft.summary.endswith(" pertinentes…")
+        assert raw.startswith(draft.summary[:-1] + " ")
+
+
 def test_article_text_includes_listed_defensive_steps():
     parser = news.ArticleText()
     parser.feed("<article><h2>Defensive steps</h2><p>Review the settings.</p>"

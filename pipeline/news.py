@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from generator import Draft, XCopyTooLong, matches_alias, x_copy, x_template
+from generator import SUMMARY_LIMIT, Draft, XCopyTooLong, matches_alias, x_copy, x_template
 from iocs import UnsafeContent, validate
 
 MODELS_URL = "https://models.github.ai/inference/chat/completions"
@@ -56,7 +56,7 @@ REGIONAL_TERMS = re.compile(
 )
 PROMPT = (
     "Escribe una noticia en español neutro. Devuelve solo un objeto JSON con tres cadenas: "
-    "title (máximo 160 caracteres), summary (2 o 3 frases, máximo 360 caracteres) y "
+    "title (máximo 160 caracteres), summary (2 o 3 frases, máximo 300 caracteres) y "
     "body (4 a 6 párrafos de prosa separados por dos saltos de línea). Explica qué pasó, "
     "a quién afecta, por qué importa y qué medidas defensivas indica la fuente. Si la fuente "
     "no indica parches o mitigaciones, dilo sin inventarlos. Solo si latam_context contiene "
@@ -380,7 +380,15 @@ def news_draft(article, title, summary, body, settings, day):
     paragraphs = re.split(r"\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*", body.strip())
     if not 4 <= len(paragraphs) <= 6 or any(not paragraph.strip() for paragraph in paragraphs):
         raise UnsafeContent("News body needs four to six paragraphs")
-    if not 2 <= len(re.findall(r"[.!?]+(?=\s|$)", summary)) <= 3 or summary[-1:] not in ".!?":
+    sentence_ends = [match.end() for match in re.finditer(r"[.!?]+(?=\s|$)", summary)]
+    if len(summary) > SUMMARY_LIMIT:
+        complete = [end for end in sentence_ends[:3] if end <= SUMMARY_LIMIT]
+        if complete:
+            summary = summary[:complete[-1]]
+        else:
+            head = summary[:SUMMARY_LIMIT - 1]
+            summary = (head.rpartition(" ")[0] or head) + "…"
+    elif not 2 <= len(sentence_ends) <= 3 or summary[-1:] not in ".!?":
         raise UnsafeContent("News summary needs two or three complete sentences")
     copy = "\n".join((title, summary, body))
     source = " ".join((article.title, article.snippet, article.text))

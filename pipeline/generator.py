@@ -16,6 +16,7 @@ RADAR_PERIOD = timedelta(days=7)
 MONTHS_ES = ("enero", "febrero", "marzo", "abril", "mayo", "junio",
              "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
 FORMATS = ("alerta", "radar", "analisis", "noticia")
+SUMMARY_LIMIT = 360
 
 
 @dataclass
@@ -43,7 +44,7 @@ class Draft:
             raise ValueError("Invalid publication format")
         if not self.title.strip() or len(self.title.strip()) > 160:
             raise UnsafeContent("Title exceeds blog limit")
-        if not self.summary.strip() or len(self.summary.strip()) > 360:
+        if not self.summary.strip() or len(self.summary.strip()) > SUMMARY_LIMIT:
             raise UnsafeContent("Summary exceeds blog limit")
         published_at = published_at if published_at is not None else datetime.combine(day, time(), UTC)
         frontmatter = dict(
