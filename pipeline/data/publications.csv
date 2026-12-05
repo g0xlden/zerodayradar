@@ -9,3 +9,8 @@ date,format,cves,vendors,channel
 2026-12-04,noticia,,,blog+x
 2026-12-04,noticia,,,blog+x
 2026-12-04,noticia,,,blog+x
+2026-12-05,noticia,,,blog+x
+2026-12-05,noticia,,,blog+x
+2026-12-05,noticia,,,blog+x
+2026-12-05,alerta,CVE-2026-47811,OpenSSH,blog+x
+2026-12-05,alerta,CVE-2026-143068,Linux Kernel,blog+x

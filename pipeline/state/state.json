@@ -1,5 +1,5 @@
 {
-  "offset": 839386230,
+  "offset": 839386241,
   "records": {
     "cve-2026-123890": {
       "format": "alerta",
@@ -63,32 +63,63 @@
     },
     "cve-2026-143068": {
       "format": "alerta",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-05"
     },
     "cve-2026-47811": {
       "format": "alerta",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-05"
     },
     "noticia-7f0a00258ceb5ee517446c0d": {
       "format": "noticia",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-05"
     },
     "noticia-161b9f91c0fec8d8ee8529e6": {
       "format": "noticia",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-05"
     },
     "noticia-b34a9440190f077017793188": {
       "format": "noticia",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-05"
     }
   },
-  "outbox": [],
-  "deploy_pending": false,
+  "outbox": [
+    {
+      "text": "La piratería asistida por inteligencia artificial facilita la modificación de dispositivos y plantea nuevos desafíos de seguridad\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-b34a9440190f077017793188/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-b34a9440190f077017793188\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+La+pirater%C3%ADa+asistida+por+inteligencia+artificial+facilita+la+modificaci%C3%B3n+de+dispositivos+y+plantea+nuevos+desaf%C3%ADos+de+seguridad%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-b34a9440190f077017793188%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-b34a9440190f077017793188%0A%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508627286004597",
+      "message_id": 46
+    },
+    {
+      "text": "CISA incorpora tres fallas críticas de plataformas de identidad y gestión de APIs a su catálogo de explotación activa\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-161b9f91c0fec8d8ee8529e6/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-161b9f91c0fec8d8ee8529e6\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+CISA+incorpora+tres+fallas+cr%C3%ADticas+de+plataformas+de+identidad+y+gesti%C3%B3n+de+APIs+a+su+cat%C3%A1logo+de+explotaci%C3%B3n+activa%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-161b9f91c0fec8d8ee8529e6%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-161b9f91c0fec8d8ee8529e6%0A%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508625544710126",
+      "message_id": 45
+    },
+    {
+      "text": "Software espía comercial UltraMob operó sin ser detectado en la App Store de Apple durante seis meses\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-7f0a00258ceb5ee517446c0d/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-7f0a00258ceb5ee517446c0d\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Software+esp%C3%ADa+comercial+UltraMob+oper%C3%B3+sin+ser+detectado+en+la+App+Store+de+Apple+durante+seis+meses%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-7f0a00258ceb5ee517446c0d%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-7f0a00258ceb5ee517446c0d%0A%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508625324752166",
+      "message_id": 44
+    },
+    {
+      "text": "Alerta | OpenSSH: CVE-2026-47811\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/cve-2026-47811/?utm_source=telegram&utm_medium=social&utm_campaign=cve-2026-47811\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=ALERTA+%7C+OpenSSH%3A+CVE-2026-47811+%28CVSS+8.8%29%0A%0ARevisen+si+usan+una+versi%C3%B3n+afectada.+Sin+explotaci%C3%B3n+conocida.%0A%0AQu%C3%A9+hacer%3A+Si+usan+el+producto%2C+apliquen+la+actualizaci%C3%B3n+de+seguridad+del+fabricante.%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fcve-2026-47811%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcve-2026-47811%0A%23OpenSSH+%23CVE+%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508626245045622",
+      "message_id": 43
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-143068\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/cve-2026-143068/?utm_source=telegram&utm_medium=social&utm_campaign=cve-2026-143068\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=ALERTA+%7C+Linux+Kernel%3A+CVE-2026-143068+%28CVSS+8.8%29%0A%0ARevisen+si+usan+una+versi%C3%B3n+afectada.+Sin+explotaci%C3%B3n+conocida.%0A%0AQu%C3%A9+hacer%3A+Si+usan+el+producto%2C+apliquen+la+actualizaci%C3%B3n+de+seguridad+del+fabricante.%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fcve-2026-143068%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcve-2026-143068%0A%23LinuxKernel+%23CVE+%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508624460020029",
+      "message_id": 42
+    }
+  ],
+  "deploy_pending": true,
   "counts": {
     "2026-12-01": {
       "Spamhaus DROP IPv4": 1756,
@@ -141,7 +172,7 @@
       "Tor exit nodes": 1281
     }
   },
-  "last_update": "2026-12-04",
+  "last_update": "2026-12-05",
   "daily_alert_deliveries": {
     "2026-12-04": 4,
     "2026-12-05": 3
