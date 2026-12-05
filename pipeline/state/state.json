@@ -58,70 +58,36 @@
     },
     "cve-2026-139934": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-05"
     },
     "cve-2026-143068": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-05"
     },
     "cve-2026-47811": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-05"
     },
     "noticia-7f0a00258ceb5ee517446c0d": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-05"
     },
     "noticia-161b9f91c0fec8d8ee8529e6": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-05"
     },
     "noticia-b34a9440190f077017793188": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-05"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se generó el resumen de una noticia (Gemini contenido inválido: bare domain; GitHub Models JSONDecodeError)."
-    },
-    {
-      "text": "Alerta | Azure API Management (APIM): CVE-2026-139934\n\nAzure API Management (APIM): CVSS 9.8. En CISA KEV: se explota.",
-      "draft": "cve-2026-139934",
-      "draft_day": "2026-12-05",
-      "kev": true
-    },
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-143068\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-143068",
-      "draft_day": "2026-12-05",
-      "kev": false
-    },
-    {
-      "text": "Alerta | OpenSSH: CVE-2026-47811\n\nOpenSSH: CVSS 8.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-47811",
-      "draft_day": "2026-12-05",
-      "kev": false
-    },
-    {
-      "text": "Software espía comercial UltraMob operó sin ser detectado en la App Store de Apple durante seis meses\n\nUna aplicación maliciosa de origen italiano llamada UltraMob logró infiltrarse en la tienda oficial de Apple bajo una apariencia inofensiva. El programa recopilaba datos sensibles de los usuarios afectados mediante técnicas de ingeniería social y accesos no autorizados.",
-      "draft": "noticia-7f0a00258ceb5ee517446c0d",
-      "draft_day": "2026-12-05",
-      "kev": false
-    },
-    {
-      "text": "CISA incorpora tres fallas críticas de plataformas de identidad y gestión de APIs a su catálogo de explotación activa\n\nLa agencia de ciberseguridad estadounidense sumó tres vulnerabilidades graves de productos de gestión de identidad y APIs a su lista de explotación activa. La medida exige a las agencias federales aplicar soluciones correctivas para proteger sus sistemas. Hasta el momento no se han publicado detalles de las víctimas ni indicios de compromiso.",
-      "draft": "noticia-161b9f91c0fec8d8ee8529e6",
-      "draft_day": "2026-12-05",
-      "kev": false
-    },
-    {
-      "text": "La piratería asistida por inteligencia artificial facilita la modificación de dispositivos y plantea nuevos desafíos de seguridad\n\nEl uso de la inteligencia artificial para modificar dispositivos y realizar investigaciones de seguridad, conocido como piratería asistida por IA, reduce las barreras técnicas tanto para usuarios comunes como para ciberdelincuentes.",
-      "draft": "noticia-b34a9440190f077017793188",
-      "draft_day": "2026-12-05",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -177,9 +143,11 @@
   },
   "last_update": "2026-12-04",
   "daily_alert_deliveries": {
-    "2026-12-04": 4
+    "2026-12-04": 4,
+    "2026-12-05": 3
   },
   "daily_news_deliveries": {
-    "2026-12-04": 3
+    "2026-12-04": 3,
+    "2026-12-05": 3
   }
 }
