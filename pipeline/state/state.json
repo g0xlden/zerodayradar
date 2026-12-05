@@ -119,7 +119,7 @@
       "message_id": 42
     }
   ],
-  "deploy_pending": true,
+  "deploy_pending": false,
   "counts": {
     "2026-12-01": {
       "Spamhaus DROP IPv4": 1756,
