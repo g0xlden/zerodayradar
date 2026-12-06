@@ -85,9 +85,50 @@
       "format": "noticia",
       "status": "published",
       "sent_on": "2026-12-05"
+    },
+    "radar-2026-s49": {
+      "format": "radar",
+      "status": "pending"
+    },
+    "noticia-d82a403de19bd83fdeea214a": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-58f33c5158d0277e41c866ba": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-5c77d82f12d5ea516aadd129": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Radar semanal | 29/11 al 05/12/2026\n\n6 CVEs nuevas en CISA KEV.",
+      "draft": "radar-2026-s49",
+      "draft_day": "2026-12-06",
+      "kev": false
+    },
+    {
+      "text": "Mixpanel sufre un incidente de seguridad tras la explotación de una vulnerabilidad en software de terceros\n\nLa plataforma analítica Mixpanel reportó un acceso no autorizado a sus sistemas derivado de un fallo en una herramienta de código abierto externa. La empresa notificó directamente a los usuarios afectados y mantiene una investigación con especialistas externos.",
+      "draft": "noticia-d82a403de19bd83fdeea214a",
+      "draft_day": "2026-12-06",
+      "kev": false
+    },
+    {
+      "text": "Investigadores de Anthropic y OpenAI detectan fallas matemáticas en los sistemas de cifrado actuales\n\nInvestigadores de Anthropic y OpenAI identificaron fallas matemáticas en los protocolos de cifrado que protegen internet mediante el uso de inteligencia artificial avanzada. Las empresas informaron del hallazgo al gobierno estadounidense y decidieron acelerar su propia transición hacia estándares poscuánticos.",
+      "draft": "noticia-58f33c5158d0277e41c866ba",
+      "draft_day": "2026-12-06",
+      "kev": false
+    },
+    {
+      "text": "Investigadores de OpenAI y Anthropic descubren debilidades matemáticas en la criptografía de internet durante pruebas de inteligencia artificial\n\nDos desarrolladores de inteligencia artificial identificaron fallas matemáticas fundamentales en la criptografía que sostiene la seguridad de la red. Las autoridades gubernamentales emitieron alertas instando a acelerar la transición hacia estándares post-cuánticos, aunque no representan un peligro inmediato.",
+      "draft": "noticia-5c77d82f12d5ea516aadd129",
+      "draft_day": "2026-12-06",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -139,6 +180,16 @@
       "Emerging Threats": 630,
       "CINS": 15000,
       "Tor exit nodes": 1282
+    },
+    "2026-12-06": {
+      "Spamhaus DROP IPv4": 1759,
+      "Spamhaus DROP IPv6": 90,
+      "OpenPhish": 300,
+      "PhishTank": 41961,
+      "CERT Polonia": 127726,
+      "Emerging Threats": 630,
+      "CINS": 15000,
+      "Tor exit nodes": 1283
     }
   },
   "last_update": "2026-12-05",
