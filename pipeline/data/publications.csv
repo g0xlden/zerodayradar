@@ -14,3 +14,7 @@ date,format,cves,vendors,channel
 2026-12-05,noticia,,,blog+x
 2026-12-05,alerta,CVE-2026-47811,OpenSSH,blog+x
 2026-12-05,alerta,CVE-2026-143068,Linux Kernel,blog+x
+2026-12-06,noticia,,,blog+x
+2026-12-06,noticia,,,blog+x
+2026-12-06,noticia,,,blog+x
+2026-12-06,radar,CVE-2026-130609;CVE-2026-13136;CVE-2026-133300;CVE-2026-137285;CVE-2026-137286;CVE-2026-138223;CVE-2026-138286;CVE-2026-138716;CVE-2026-138718;CVE-2026-141353,,blog+x

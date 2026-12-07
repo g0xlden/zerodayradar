@@ -1,5 +1,5 @@
 {
-  "offset": 839386241,
+  "offset": 839386256,
   "records": {
     "cve-2026-123890": {
       "format": "alerta",
@@ -88,27 +88,52 @@
     },
     "radar-2026-s49": {
       "format": "radar",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-06"
     },
     "noticia-d82a403de19bd83fdeea214a": {
       "format": "noticia",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-06"
     },
     "noticia-58f33c5158d0277e41c866ba": {
       "format": "noticia",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-06"
     },
     "noticia-5c77d82f12d5ea516aadd129": {
       "format": "noticia",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-06"
     }
   },
-  "outbox": [],
-  "deploy_pending": false,
+  "outbox": [
+    {
+      "text": "Investigadores de OpenAI y Anthropic descubren debilidades matemáticas en la criptografía de internet durante pruebas de inteligencia artificial\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-5c77d82f12d5ea516aadd129/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-5c77d82f12d5ea516aadd129\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Investigadores+de+OpenAI+y+Anthropic+descubren+debilidades+matem%C3%A1ticas+en+la+criptograf%C3%ADa+de+internet+durante+pruebas+de+inteligencia+artificial%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-5c77d82f12d5ea516aadd129%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-5c77d82f12d5ea516aadd129%0A%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508624048879865",
+      "message_id": 59
+    },
+    {
+      "text": "Investigadores de Anthropic y OpenAI detectan fallas matemáticas en los sistemas de cifrado actuales\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-58f33c5158d0277e41c866ba/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-58f33c5158d0277e41c866ba\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Investigadores+de+Anthropic+y+OpenAI+detectan+fallas+matem%C3%A1ticas+en+los+sistemas+de+cifrado+actuales%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-58f33c5158d0277e41c866ba%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-58f33c5158d0277e41c866ba%0A%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508626787476800",
+      "message_id": 58
+    },
+    {
+      "text": "Mixpanel sufre un incidente de seguridad tras la explotación de una vulnerabilidad en software de terceros\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-d82a403de19bd83fdeea214a/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-d82a403de19bd83fdeea214a\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Mixpanel+sufre+un+incidente+de+seguridad+tras+la+explotaci%C3%B3n+de+una+vulnerabilidad+en+software+de+terceros%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-d82a403de19bd83fdeea214a%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-d82a403de19bd83fdeea214a%0A%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508624502742129",
+      "message_id": 57
+    },
+    {
+      "text": "Radar semanal | 29/11 al 05/12/2026\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/radar-2026-s49/?utm_source=telegram&utm_medium=social&utm_campaign=radar-2026-s49\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=Radar+semanal+%7C+29+de+noviembre+al+5+de+diciembre+de+2026%0A%0A6+CVEs+nuevas+en+CISA+KEV.%0A%0APrioricen+las+actualizaciones+de+productos+afectados.+Top+10+y+qu%C3%A9+hacer%3A%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fradar-2026-s49%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dradar-2026-s49%0A%23ZeroDayRadar+%23LATAM",
+      "ack": "Aprobado.",
+      "callback_id": "3514508627716910375",
+      "message_id": 56
+    }
+  ],
+  "deploy_pending": true,
   "counts": {
     "2026-12-01": {
       "Spamhaus DROP IPv4": 1756,
@@ -171,7 +196,7 @@
       "Tor exit nodes": 1283
     }
   },
-  "last_update": "2026-12-05",
+  "last_update": "2026-12-07",
   "daily_alert_deliveries": {
     "2026-12-04": 4,
     "2026-12-05": 3
