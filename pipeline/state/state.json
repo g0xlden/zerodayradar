@@ -120,9 +120,43 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-07"
+    },
+    "cve-2026-143754": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-143572": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-143786": {
+      "format": "alerta",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-143754\n\nLinux Kernel: CVSS 9.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-143754",
+      "draft_day": "2026-12-07",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-143572\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-143572",
+      "draft_day": "2026-12-07",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-143786\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-143786",
+      "draft_day": "2026-12-07",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -186,14 +220,14 @@
       "Tor exit nodes": 1283
     },
     "2026-12-07": {
-      "Spamhaus DROP IPv4": 1759,
+      "Spamhaus DROP IPv4": 1758,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41889,
-      "CERT Polonia": 127955,
+      "PhishTank": 41919,
+      "CERT Polonia": 128493,
       "Emerging Threats": 630,
       "CINS": 15000,
-      "Tor exit nodes": 1282
+      "Tor exit nodes": 1281
     }
   },
   "last_update": "2026-12-07",
