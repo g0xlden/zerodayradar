@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-70d03caf778b3247f1556315",
+  "title": "HashiCorp frena las actualizaciones automáticas tras un ataque a sus sistemas de integración continua",
+  "summary": "La empresa de software de infraestructura HashiCorp detuvo los nuevos lanzamientos y pidió pausar las actualizaciones automáticas. La medida ocurre tras un ataque que utilizó cuentas de automatización para ejecutar código de robo de credenciales en sus repositorios.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html"
+    }
+  ],
+  "body": "La compañía de software de infraestructura HashiCorp implementó restricciones en sus nuevos lanzamientos de software y solicitó a los usuarios que suspendan temporalmente las actualizaciones automáticas de Terraform, Vault y otras herramientas relacionadas. Esta determinación surge después de que se detectara un incidente de seguridad en el que cuentas de automatización propias fueron utilizadas para ejecutar código malicioso orientado al robo de credenciales dentro de los repositorios de la empresa.\n\nEl episodio afectó diversos repositorios y sistemas de integración continua mediante la ejecución de flujos y pruebas no autorizadas durante varias horas. Si bien las investigaciones preliminares indican que las cuentas utilizadas pertenecían legítimamente a bots de la organización, los atacantes lograron modificar flujos de trabajo para intentar extraer secretos y credenciales de compilación y firma hacia servidores externos.\n\nEste acontecimiento resulta relevante porque involucra la infraestructura central de desarrollo y distribución de la compañía, lo que genera dudas sobre la integridad de las credenciales de publicación y firma de software. Aunque hasta el momento no se han identificado evidencias de que las versiones comunitarias o empresariales publicadas hayan sido alteradas o comprometidas, la incertidumbre persiste debido al acceso potencial a llaves y tokens de servicio.\n\nComo medidas defensivas principales, la fuente indica a los usuarios que eviten las actualizaciones automáticas hasta que concluya la investigación y se roten las credenciales afectadas. Asimismo, se recomienda fijar las versiones de los proveedores mediante archivos de bloqueo de dependencias, adquirir los componentes únicamente a través de canales oficiales y revisar los registros de actividad en busca de anomalías.\n\nLas investigaciones forenses de firmas externas continúan analizando el alcance total de la exposición de datos internos en los entornos de integración continua afectados. La compañía mantiene sus advertencias preventivas mientras evalúa el impacto potencial sobre los artefactos generados durante el periodo en que ocurrió el acceso no autorizado.",
+  "x_text": "NOTICIA | HashiCorp frena las actualizaciones automáticas tras un ataque a sus sistemas de integración continua\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-70d03caf778b3247f1556315/?utm_source=x&utm_medium=social&utm_campaign=noticia-70d03caf778b3247f1556315\n#ciberseguridad"
+}

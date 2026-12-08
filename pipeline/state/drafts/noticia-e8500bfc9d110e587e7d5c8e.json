@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-e8500bfc9d110e587e7d5c8e",
+  "title": "Woolworths suspende su sitio web y compras en línea tras un nuevo incidente de seguridad informática",
+  "summary": "La cadena minorista Woolworths interrumpió sus operaciones digitales tras sufrir dos ataques informáticos consecutivos. Esta situación afecta a los canales de compras en línea, aunque las tiendas físicas continúan operando con normalidad.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/"
+    }
+  ],
+  "body": "La empresa minorista Woolworths, que opera la mayor cadena de supermercados en Australia, decidió suspender temporalmente su sitio web y sus servicios de compras en línea tras detectar un nuevo incidente de seguridad informática. Esta medida se implementó para aislar los sistemas comprometidos, luego de que la compañía informara previamente sobre el acceso no autorizado a una base de datos con información personal de millones de clientes.\n\nA pesar de la interrupción en las plataformas digitales, la compañía indicó que los dos ciberataques no afectaron a los establecimientos físicos. De este modo, las tiendas de Woolworths, BIG W y Woolworths New Zealand se mantienen abiertas al público para que los consumidores realicen sus compras de forma presencial sin inconvenientes.\n\nEl caso cobra relevancia debido al volumen de información personal potencialmente expuesta, la cual incluye nombres, direcciones de correo electrónico, números telefónicos, fechas de nacimiento y domicilios particulares. Un actor malicioso ha intentado comercializar un archivo de gran tamaño que presuntamente contiene registros sustraídos de los sistemas de la empresa.\n\nPara esclarecer el alcance total del incidente, la organización colabora activamente con la Dirección de Señales de Australia, la Oficina Nacional de Ciberseguridad, agencias gubernamentales y especialistas externos en seguridad digital. Hasta el momento, las fuentes oficiales no han proporcionado indicaciones técnicas sobre parches específicos ni medidas defensivas concretas para los usuarios afectados.",
+  "x_text": "NOTICIA | Woolworths suspende su sitio web y compras en línea tras un nuevo incidente de seguridad informática\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-e8500bfc9d110e587e7d5c8e/?utm_source=x&utm_medium=social&utm_campaign=noticia-e8500bfc9d110e587e7d5c8e\n#ciberseguridad"
+}

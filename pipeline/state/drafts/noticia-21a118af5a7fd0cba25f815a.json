@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-21a118af5a7fd0cba25f815a",
+  "title": "Australia Post sufre violación de datos que afecta a millones de clientes y empleados",
+  "summary": "Una filtración de datos en el servicio postal de Australia expuso información personal de millones de usuarios y extrabajadores. La organización afectada ya notificó a las autoridades regulatorias y alertó sobre riesgos de fraude.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/"
+    }
+  ],
+  "body": "El servicio postal de Australia reveló recientemente un incidente de seguridad cibernética en el que actores maliciosos sustrajeron información privada de millones de clientes y de cientos de miles de trabajadores actuales y anteriores. La organización detectó el problema y determinó que el volumen de afectados asciende a unos cinco millones de consumidores y más de trescientos mil empleados.\n\nLos datos expuestos de la clientela se limitan a nombres, domicilios y correos electrónicos. Sin embargo, el personal afectado también sufrió la exposición de números telefónicos, fechas de nacimiento y detalles laborales específicos como salarios y fondos de pensiones. La entidad confirmó que los sistemas operativos no sufrieron daños y que los atacantes no lograron acceder a datos bancarios, tarjetas de crédito ni documentos de identidad oficiales.\n\nLa organización informó sobre el suceso al organismo regulador de privacidad correspondiente y comenzó las indagaciones para esclarecer el alcance total del episodio. Paralelamente, se inició el proceso de comunicación con las personas perjudicadas para advertirles sobre posibles campañas de estafas y suplantación de identidad.\n\nComo medidas defensivas, la fuente recomendó a los usuarios mantenerse alerta ante solicitudes fraudulentas debido a que los estafadores podrían poseer datos reales. Asimismo, aconsejó utilizar claves robustas y únicas en cuentas prioritarias, activar la verificación en dos pasos y modificar las credenciales de acceso ante cualquier sospecha de vulneración.",
+  "x_text": "NOTICIA | Australia Post sufre violación de datos que afecta a millones de clientes y empleados\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-21a118af5a7fd0cba25f815a/?utm_source=x&utm_medium=social&utm_campaign=noticia-21a118af5a7fd0cba25f815a\n#ciberseguridad"
+}
