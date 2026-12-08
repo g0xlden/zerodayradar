@@ -138,70 +138,36 @@
     },
     "cve-2026-145693": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-08"
     },
     "cve-2026-120164": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-08"
     },
     "cve-2026-120171": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-08"
     },
     "noticia-21a118af5a7fd0cba25f815a": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-08"
     },
     "noticia-70d03caf778b3247f1556315": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-08"
     },
     "noticia-e8500bfc9d110e587e7d5c8e": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-08"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Alerta | Exchange Server: CVE-2026-145693\n\nExchange Server: CVSS 9.3. En CISA KEV: se explota.",
-      "draft": "cve-2026-145693",
-      "draft_day": "2026-12-08",
-      "kev": true
-    },
-    {
-      "text": "Alerta | SAP: CVE-2026-120164\n\nSAP: CVSS 10.0. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-120164",
-      "draft_day": "2026-12-08",
-      "kev": false
-    },
-    {
-      "text": "Alerta | SAP: CVE-2026-120171\n\nSAP: CVSS 10.0. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-120171",
-      "draft_day": "2026-12-08",
-      "kev": false
-    },
-    {
-      "text": "Australia Post sufre violación de datos que afecta a millones de clientes y empleados\n\nUna filtración de datos en el servicio postal de Australia expuso información personal de millones de usuarios y extrabajadores. La organización afectada ya notificó a las autoridades regulatorias y alertó sobre riesgos de fraude.",
-      "draft": "noticia-21a118af5a7fd0cba25f815a",
-      "draft_day": "2026-12-08",
-      "kev": false
-    },
-    {
-      "text": "HashiCorp frena las actualizaciones automáticas tras un ataque a sus sistemas de integración continua\n\nLa empresa de software de infraestructura HashiCorp detuvo los nuevos lanzamientos y pidió pausar las actualizaciones automáticas. La medida ocurre tras un ataque que utilizó cuentas de automatización para ejecutar código de robo de credenciales en sus repositorios.",
-      "draft": "noticia-70d03caf778b3247f1556315",
-      "draft_day": "2026-12-08",
-      "kev": false
-    },
-    {
-      "text": "Woolworths suspende su sitio web y compras en línea tras un nuevo incidente de seguridad informática\n\nLa cadena minorista Woolworths interrumpió sus operaciones digitales tras sufrir dos ataques informáticos consecutivos. Esta situación afecta a los canales de compras en línea, aunque las tiendas físicas continúan operando con normalidad.",
-      "draft": "noticia-e8500bfc9d110e587e7d5c8e",
-      "draft_day": "2026-12-08",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -289,12 +255,14 @@
   "daily_alert_deliveries": {
     "2026-12-04": 4,
     "2026-12-05": 3,
-    "2026-12-07": 3
+    "2026-12-07": 3,
+    "2026-12-08": 3
   },
   "daily_news_deliveries": {
     "2026-12-04": 3,
     "2026-12-05": 3,
     "2026-12-06": 3,
-    "2026-12-07": 3
+    "2026-12-07": 3,
+    "2026-12-08": 3
   }
 }
