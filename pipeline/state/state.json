@@ -167,44 +167,7 @@
       "sent_on": "2026-12-08"
     }
   },
-  "outbox": [
-    {
-      "text": "Agencia de ciberseguridad ordena mitigar falla en Microsoft Azure aprovechada para robo de credenciales\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-9c2be9c0187fbe4eb31ca19c/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-9c2be9c0187fbe4eb31ca19c\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Agencia+de+ciberseguridad+ordena+mitigar+falla+en+Microsoft+Azure+aprovechada+para+robo+de+credenciales%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-9c2be9c0187fbe4eb31ca19c%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-9c2be9c0187fbe4eb31ca19c%0A%23ciberseguridad",
-      "ack": "Aprobado.",
-      "callback_id": "3514508627776799945",
-      "message_id": 68
-    },
-    {
-      "text": "Investigadores revelan múltiples campañas de ciberespionaje vinculadas al grupo Patchwork contra decenas de entidades\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-3b2f098769486fa452fcaa5f/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-3b2f098769486fa452fcaa5f\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Investigadores+revelan+m%C3%BAltiples+campa%C3%B1as+de+ciberespionaje+vinculadas+al+grupo+Patchwork+contra+decenas+de+entidades%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-3b2f098769486fa452fcaa5f%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-3b2f098769486fa452fcaa5f%0A%23ciberseguridad",
-      "ack": "Aprobado.",
-      "callback_id": "3514508627607838094",
-      "message_id": 69
-    },
-    {
-      "text": "Vulnerabilidad crítica en Microsoft Exchange Server bajo ataque activo sin parche definitivo disponible\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-7ba5cdccf5e30270126459cf/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-7ba5cdccf5e30270126459cf\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Vulnerabilidad+cr%C3%ADtica+en+Microsoft+Exchange+Server+bajo+ataque+activo+sin+parche+definitivo+disponible%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-7ba5cdccf5e30270126459cf%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-7ba5cdccf5e30270126459cf%0A%23ciberseguridad",
-      "ack": "Aprobado.",
-      "callback_id": "3514508627036140352",
-      "message_id": 70
-    },
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-143754\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/cve-2026-143754/?utm_source=telegram&utm_medium=social&utm_campaign=cve-2026-143754\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=ALERTA+%7C+Linux+Kernel%3A+CVE-2026-143754+%28CVSS+9.8%29%0A%0ARevisen+si+usan+una+versi%C3%B3n+afectada.+Sin+explotaci%C3%B3n+conocida.%0A%0AQu%C3%A9+hacer%3A+Si+usan+el+producto%2C+apliquen+la+actualizaci%C3%B3n+de+seguridad+del+fabricante.%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fcve-2026-143754%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcve-2026-143754%0A%23LinuxKernel+%23CVE+%23ciberseguridad",
-      "ack": "Aprobado.",
-      "callback_id": "3514508626561884246",
-      "message_id": 73
-    },
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-143572\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/cve-2026-143572/?utm_source=telegram&utm_medium=social&utm_campaign=cve-2026-143572\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=ALERTA+%7C+Linux+Kernel%3A+CVE-2026-143572+%28CVSS+8.8%29%0A%0ARevisen+si+usan+una+versi%C3%B3n+afectada.+Sin+explotaci%C3%B3n+conocida.%0A%0AQu%C3%A9+hacer%3A+Si+usan+el+producto%2C+apliquen+la+actualizaci%C3%B3n+de+seguridad+del+fabricante.%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fcve-2026-143572%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcve-2026-143572%0A%23LinuxKernel+%23CVE+%23ciberseguridad",
-      "ack": "Aprobado.",
-      "callback_id": "3514508625446740096",
-      "message_id": 74
-    },
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-143786\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/cve-2026-143786/?utm_source=telegram&utm_medium=social&utm_campaign=cve-2026-143786\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=ALERTA+%7C+Linux+Kernel%3A+CVE-2026-143786+%28CVSS+8.8%29%0A%0ARevisen+si+usan+una+versi%C3%B3n+afectada.+Sin+explotaci%C3%B3n+conocida.%0A%0AQu%C3%A9+hacer%3A+Si+usan+el+producto%2C+apliquen+la+actualizaci%C3%B3n+de+seguridad+del+fabricante.%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fcve-2026-143786%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dcve-2026-143786%0A%23LinuxKernel+%23CVE+%23ciberseguridad",
-      "ack": "Aprobado.",
-      "callback_id": "3514508624133515655",
-      "message_id": 75
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
