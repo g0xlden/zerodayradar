@@ -165,9 +165,73 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-08"
+    },
+    "cve-2026-136558": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-45493": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-96240": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "noticia-ce10220cd058e4ae3e87a31f": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-54eb9a245505e2f2c23a9b99": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-ad9199cb8584362c0af0d833": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se pudo leer el RSS de WeLiveSecurity.\nNo se generó el resumen de una noticia (Gemini contenido inválido: News body needs four to six paragraphs; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Alerta | Microsoft: CVE-2026-136558\n\nMicrosoft: CVSS 9.9. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-136558",
+      "draft_day": "2026-12-09",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Microsoft: CVE-2026-45493\n\nMicrosoft: CVSS 9.9. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-45493",
+      "draft_day": "2026-12-09",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Microsoft: CVE-2026-96240\n\nMicrosoft: CVSS 9.9. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-96240",
+      "draft_day": "2026-12-09",
+      "kev": false
+    },
+    {
+      "text": "Ivanti corrige una vulnerabilidad crítica de ejecución remota de código en sus plataformas de gestión de servicios\n\nLa empresa ha solucionado fallos de máxima gravedad en sus sistemas de gestión que podrían permitir el acceso remoto sin autenticación. Afecta a organizaciones globales que emplean estas herramientas empresariales. Las instancias en la nube ya fueron actualizadas y existen parches disponibles para infraestructuras locales.",
+      "draft": "noticia-ce10220cd058e4ae3e87a31f",
+      "draft_day": "2026-12-09",
+      "kev": false
+    },
+    {
+      "text": "Microsoft soluciona problemas de arranque en Windows 11 vinculados a controladores obsoletos\n\nMicrosoft resolvió una incidencia técnica que provocaba fallos de inicio y bucles de arranque en equipos con Windows 11. El fallo afectaba a sistemas con controladores obsoletos específicos y funciones de seguridad basadas en virtualización habilitadas.",
+      "draft": "noticia-54eb9a245505e2f2c23a9b99",
+      "draft_day": "2026-12-09",
+      "kev": false
+    },
+    {
+      "text": "Vulnerabilidad crítica en servidores web expone aplicaciones corporativas a ataques sin interacción\n\nSe ha descubierto una falla de seguridad crítica que afecta al servidor web de Microsoft y a ASP.NET, permitiendo la ejecución remota de código sin autenticación. La vulnerabilidad impacta a múltiples versiones de Windows Server y plataformas empresariales, por lo que se recomienda priorizar la aplicación de las actualizaciones oficiales.",
+      "draft": "noticia-ad9199cb8584362c0af0d833",
+      "draft_day": "2026-12-09",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -252,13 +316,13 @@
     },
     "2026-12-09": {
       "Spamhaus DROP IPv4": 1757,
-      "Spamhaus DROP IPv6": 91,
+      "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41993,
-      "CERT Polonia": 130282,
+      "PhishTank": 41965,
+      "CERT Polonia": 130360,
       "Emerging Threats": 1598,
       "CINS": 15000,
-      "Tor exit nodes": 1289
+      "Tor exit nodes": 1320
     }
   },
   "last_update": "2026-12-08",
