@@ -1,5 +1,5 @@
 {
-  "offset": 839386274,
+  "offset": 839386300,
   "records": {
     "cve-2026-123890": {
       "format": "alerta",
@@ -183,22 +183,41 @@
     },
     "noticia-ce10220cd058e4ae3e87a31f": {
       "format": "noticia",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-09"
     },
     "noticia-54eb9a245505e2f2c23a9b99": {
       "format": "noticia",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-09"
     },
     "noticia-ad9199cb8584362c0af0d833": {
       "format": "noticia",
-      "status": "pending",
+      "status": "published",
       "sent_on": "2026-12-09"
     }
   },
-  "outbox": [],
-  "deploy_pending": false,
+  "outbox": [
+    {
+      "text": "Vulnerabilidad crítica en servidores web expone aplicaciones corporativas a ataques sin interacción\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-ad9199cb8584362c0af0d833/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-ad9199cb8584362c0af0d833\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Vulnerabilidad+cr%C3%ADtica+en+servidores+web+expone+aplicaciones+corporativas+a+ataques+sin+interacci%C3%B3n%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-ad9199cb8584362c0af0d833%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-ad9199cb8584362c0af0d833%0A%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508625910946089",
+      "message_id": 101
+    },
+    {
+      "text": "Microsoft soluciona problemas de arranque en Windows 11 vinculados a controladores obsoletos\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-54eb9a245505e2f2c23a9b99/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-54eb9a245505e2f2c23a9b99\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Microsoft+soluciona+problemas+de+arranque+en+Windows+11+vinculados+a+controladores+obsoletos%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-54eb9a245505e2f2c23a9b99%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-54eb9a245505e2f2c23a9b99%0A%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508625369238223",
+      "message_id": 100
+    },
+    {
+      "text": "Ivanti corrige una vulnerabilidad crítica de ejecución remota de código en sus plataformas de gestión de servicios\n\nAprobado. El despliegue está en curso:\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-ce10220cd058e4ae3e87a31f/?utm_source=telegram&utm_medium=social&utm_campaign=noticia-ce10220cd058e4ae3e87a31f\n\nAbre este enlace para revisar y publicar en X:\nhttps://x.com/intent/post?text=NOTICIA+%7C+Ivanti+corrige+una+vulnerabilidad+cr%C3%ADtica+de+ejecuci%C3%B3n+remota+de+c%C3%B3digo+en+sus+plataformas+de+gesti%C3%B3n+de+servicios%0A%0Ahttps%3A%2F%2Fg0xlden.github.io%2Fzerodayradar%2Fposts%2Fnoticia-ce10220cd058e4ae3e87a31f%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dnoticia-ce10220cd058e4ae3e87a31f%0A%23ciberseguridad",
+      "ack": "Aprobado.",
+      "callback_id": "3514508626993373867",
+      "message_id": 99
+    }
+  ],
+  "deploy_pending": true,
   "counts": {
     "2026-12-01": {
       "Spamhaus DROP IPv4": 1756,
@@ -301,7 +320,7 @@
       "Tor exit nodes": 1322
     }
   },
-  "last_update": "2026-12-08",
+  "last_update": "2026-12-10",
   "daily_alert_deliveries": {
     "2026-12-04": 4,
     "2026-12-05": 3,
