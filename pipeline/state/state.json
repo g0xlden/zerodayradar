@@ -210,9 +210,43 @@
       "format": "alerta",
       "status": "pending",
       "sent_on": "2026-12-10"
+    },
+    "noticia-37d33bf973e69dec02d1c967": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-7e27685ee0760e88e6eb9ccf": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-e5778afaf4b2940b7e84a9a7": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
+    },
+    {
+      "text": "OpenAI implementa una solución tras registrar fallas e interrupciones en la versión web de ChatGPT y Codex\n\nDiversos usuarios experimentaron errores y problemas para cargar conversaciones y herramientas en la plataforma web de inteligencia artificial. La empresa responsable indicó que identificó el origen del fallo y se encuentra aplicando medidas para restablecer el servicio.",
+      "draft": "noticia-37d33bf973e69dec02d1c967",
+      "draft_day": "2026-12-10",
+      "kev": false
+    },
+    {
+      "text": "Un análisis revela que las herramientas legítimas del sistema se usan en la gran mayoría de las amenazas\n\nUn reciente estudio de seguridad revela que las utilidades legítimas del sistema aparecen en una amplia mayoría de los ciberataques. Esta situación dificulta la labor de los equipos de seguridad, que deben distinguir entre la actividad administrativa normal y la maliciosa.",
+      "draft": "noticia-7e27685ee0760e88e6eb9ccf",
+      "draft_day": "2026-12-10",
+      "kev": false
+    },
+    {
+      "text": "Microsoft soluciona problemas de impresión generados por actualizaciones de seguridad\n\nUna falla provocaba errores al imprimir archivos con imágenes de dimensiones nulas tras aplicar los paquetes de noviembre de 2026. La situación afectaba principalmente a procesadores de texto en equipos cliente y servidores.",
+      "draft": "noticia-e5778afaf4b2940b7e84a9a7",
+      "draft_day": "2026-12-10",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -310,7 +344,7 @@
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
       "PhishTank": 41984,
-      "CERT Polonia": 131665,
+      "CERT Polonia": 131731,
       "Emerging Threats": 1712,
       "CINS": 15000,
       "Tor exit nodes": 1319

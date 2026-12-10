@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-7e27685ee0760e88e6eb9ccf",
+  "title": "Un análisis revela que las herramientas legítimas del sistema se usan en la gran mayoría de las amenazas",
+  "summary": "Un reciente estudio de seguridad revela que las utilidades legítimas del sistema aparecen en una amplia mayoría de los ciberataques. Esta situación dificulta la labor de los equipos de seguridad, que deben distinguir entre la actividad administrativa normal y la maliciosa.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html"
+    }
+  ],
+  "body": "Un informe reciente elaborado por especialistas en ciberseguridad ha puesto de manifiesto un reto significativo para la protección de las redes corporativas. El análisis de cientos de miles de incidentes demostró que las herramientas legítimas que los administradores utilizan a diario participan en la gran mayoría de los ataques observados. Esta táctica complica la detección oportuna debido a que el uso malicioso representa solo una mínima fracción de la actividad cotidiana con estas utilidades.\n\nEl problema central radica en que bloquear estas herramientas puede interrumpir las operaciones comerciales legítimas de una organización, mientras que investigar cada ejecución sospechosa satura a los equipos de defensa. Para abordar esta problemática, una investigación conjunta examinó millones de eventos de seguridad y ejecuciones de herramientas en miles de organizaciones. El objetivo principal es ayudar a los defensores a comprender qué comportamientos específicos merecen una revisión prioritaria.\n\nLos hallazgos detallan que la actividad maliciosa con estas herramientas se detecta de forma recurrente en una proporción considerable de las entidades estudiadas. Además, el estudio señala que no todas las utilidades presentan el mismo riesgo relativo y que el contexto del comportamiento es fundamental para identificar una posible intrusión. Con esta información, los analistas buscan reducir la exposición en los terminales sin afectar los flujos de trabajo habituales de las empresas.\n\nEn cuanto a las medidas defensivas y de mitigación, la fuente original de la noticia no detalla parches de software específicos ni procedimientos técnicos de remediación en el texto proporcionado. La publicación se limita a anunciar un evento informativo y divulgativo para analizar los datos estadísticos del estudio, sin ofrecer instrucciones técnicas para bloquear las amenazas descritas.\n\nLa investigación enfatiza la necesidad de que los equipos con recursos limitados sepan exactamente dónde enfocar su atención para no perder tiempo persiguiendo falsas alertas. Comprender qué señales de advertencia priorizar permite optimizar la toma de decisiones en las operaciones de seguridad y el endurecimiento de los sistemas informáticos frente a intrusiones genuinas.",
+  "x_text": "NOTICIA | Un análisis revela que las herramientas legítimas del sistema se usan en la gran mayoría de las amenazas\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-7e27685ee0760e88e6eb9ccf/?utm_source=x&utm_medium=social&utm_campaign=noticia-7e27685ee0760e88e6eb9ccf\n#ciberseguridad"
+}

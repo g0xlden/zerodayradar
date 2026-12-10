@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-37d33bf973e69dec02d1c967",
+  "title": "OpenAI implementa una solución tras registrar fallas e interrupciones en la versión web de ChatGPT y Codex",
+  "summary": "Diversos usuarios experimentaron errores y problemas para cargar conversaciones y herramientas en la plataforma web de inteligencia artificial. La empresa responsable indicó que identificó el origen del fallo y se encuentra aplicando medidas para restablecer el servicio.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/artificial-intelligence/chatgpt-web-and-codex-are-experiencing-outages-openai-is-rolling-out-a-fix/"
+    }
+  ],
+  "body": "La plataforma de inteligencia artificial ChatGPT y el servicio Codex Web sufrieron interrupciones que elevaron las tasas de error durante su funcionamiento en la web. Los usuarios reportaron dificultades para cargar conversaciones previas y acceder a diversas funciones integradas, proyectos y herramientas administrativas. La incidencia también afectó a componentes adicionales como la descarga de archivos y la configuración de espacios de trabajo.\n\nEl reporte oficial detalla que múltiples componentes clave experimentaron fallas operativas desde las primeras horas de la jornada. La interrupción generó inconvenientes generalizados en el acceso a las herramientas web, lo que llevó a los usuarios a notar limitaciones repentinas en la disponibilidad de los servicios principales de la plataforma.\n\nEsta situación afecta principalmente a quienes utilizan las versiones web de ChatGPT y Codex para sus actividades diarias, ya sea en entornos profesionales o personales. Sin embargo, los reportes aclararon que los inconvenientes se debieron a un problema general de los servidores y no a fallas en los dispositivos o cuentas individuales de los afectados.\n\nAnte estos inconvenientes, la empresa a cargo señaló que ya localizó la causa subyacente y comenzó con el despliegue de una solución para normalizar las operaciones. La fuente no indicó parches, configuraciones defensivas ni medidas de mitigación adicionales que los usuarios deban aplicar por cuenta propia en sus equipos.\n\nLos equipos técnicos continúan supervisando el comportamiento del sistema mientras se aplica la actualización de manera paulatina. Hasta el momento no se ha proporcionado un horario estimado para la recuperación total y el restablecimiento completo de todas las funciones afectadas.",
+  "x_text": "NOTICIA | OpenAI implementa una solución tras registrar fallas e interrupciones en la versión web de ChatGPT y Codex\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-37d33bf973e69dec02d1c967/?utm_source=x&utm_medium=social&utm_campaign=noticia-37d33bf973e69dec02d1c967\n#ciberseguridad"
+}

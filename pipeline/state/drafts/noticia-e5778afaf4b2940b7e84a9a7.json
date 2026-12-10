@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-e5778afaf4b2940b7e84a9a7",
+  "title": "Microsoft soluciona problemas de impresión generados por actualizaciones de seguridad",
+  "summary": "Una falla provocaba errores al imprimir archivos con imágenes de dimensiones nulas tras aplicar los paquetes de noviembre de 2026. La situación afectaba principalmente a procesadores de texto en equipos cliente y servidores.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-printing-issues-caused-by-november-windows-security-updates/"
+    }
+  ],
+  "body": "Microsoft ha implementado una solución definitiva para un error técnico que impedía la correcta impresión de documentos con formatos complejos tras la instalación de las actualizaciones de seguridad de noviembre de 2026. El fallo afectaba a los usuarios que intentaban procesar archivos con imágenes que presentaban una altura o anchura nula. Este problema surgía al utilizar la interfaz gráfica de dispositivos de Windows para imprimir documentos de texto, aunque también se registraron inconvenientes al operar desde otros programas.\n\nLa incidencia impactaba tanto a usuarios de equipos personales como a administradores de servidores en diversas versiones compatibles del sistema operativo. Las imágenes problemáticas formaban parte de elementos de diseño complejos, tales como marcas de agua invisibles, anclajes de diseño o recursos generados automáticamente por herramientas de software que insertaban gráficos aunque estos no estuvieran visibles. Esto provocaba que las tareas de impresión fallaran de manera imprevista al procesar la resolución seleccionada.\n\nPara solucionar este inconveniente, la compañía tecnológica confirmó la liberación de las actualizaciones acumulativas correspondientes al mes de diciembre de 2026. La fuente oficial indicó que la instalación de estos paquetes correctivos restablece por completo la funcionalidad de impresión en los dispositivos afectados, eliminando el fallo originado por los parches anteriores.\n\nLa presencia de entornos con productos de Microsoft y sistemas Windows en América Latina resalta la relevancia de estas actualizaciones acumulativas para la estabilidad operativa de oficinas y empresas en la región. Aunque el reporte original no detalla incidencias específicas en países latinoamericanos, la aplicación oportuna de los parches oficiales es una práctica recomendada para mantener la continuidad de los procesos administrativos y de impresión en cualquier infraestructura tecnológica global.\n\nCon esta medida, el fabricante busca estabilizar el rendimiento del sistema operativo tras una serie de incidentes previos relacionados con funciones de impresión y otros componentes durante el año. La disponibilidad de los paquetes recientes permite a los usuarios mitigar los errores reportados sin necesidad de aplicar configuraciones manuales complejas.",
+  "x_text": "NOTICIA | Microsoft soluciona problemas de impresión generados por actualizaciones de seguridad\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-e5778afaf4b2940b7e84a9a7/?utm_source=x&utm_medium=social&utm_campaign=noticia-e5778afaf4b2940b7e84a9a7\n#ciberseguridad"
+}
