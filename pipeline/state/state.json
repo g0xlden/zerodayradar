@@ -198,40 +198,21 @@
     },
     "cve-2026-142748": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-10"
     },
     "cve-2026-145717": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-10"
     },
     "cve-2026-144435": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-10"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se generaron noticias: no se pudo obtener un resumen válido (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
-    },
-    {
-      "text": "Alerta | .NET Framework: CVE-2026-142748\n\n.NET Framework: CVSS 9.8. En CISA KEV: se explota.",
-      "draft": "cve-2026-142748",
-      "draft_day": "2026-12-10",
-      "kev": true
-    },
-    {
-      "text": "Alerta | BIG-IP APM: CVE-2026-145717\n\nBIG-IP APM: CVSS 9.3. En CISA KEV: se explota.",
-      "draft": "cve-2026-145717",
-      "draft_day": "2026-12-10",
-      "kev": true
-    },
-    {
-      "text": "Alerta | AI Guardrails and Red Team: CVE-2026-144435\n\nAI Guardrails and Red Team: CVSS 8.5. En CISA KEV: se explota.",
-      "draft": "cve-2026-144435",
-      "draft_day": "2026-12-10",
-      "kev": true
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -341,7 +322,8 @@
     "2026-12-05": 3,
     "2026-12-07": 3,
     "2026-12-08": 3,
-    "2026-12-09": 3
+    "2026-12-09": 3,
+    "2026-12-10": 3
   },
   "daily_news_deliveries": {
     "2026-12-04": 3,
