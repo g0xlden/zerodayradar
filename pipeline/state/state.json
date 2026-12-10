@@ -195,9 +195,43 @@
       "format": "noticia",
       "status": "published",
       "sent_on": "2026-12-09"
+    },
+    "cve-2026-142748": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-145717": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-144435": {
+      "format": "alerta",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se generaron noticias: no se pudo obtener un resumen válido (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Alerta | .NET Framework: CVE-2026-142748\n\n.NET Framework: CVSS 9.8. En CISA KEV: se explota.",
+      "draft": "cve-2026-142748",
+      "draft_day": "2026-12-10",
+      "kev": true
+    },
+    {
+      "text": "Alerta | BIG-IP APM: CVE-2026-145717\n\nBIG-IP APM: CVSS 9.3. En CISA KEV: se explota.",
+      "draft": "cve-2026-145717",
+      "draft_day": "2026-12-10",
+      "kev": true
+    },
+    {
+      "text": "Alerta | AI Guardrails and Red Team: CVE-2026-144435\n\nAI Guardrails and Red Team: CVSS 8.5. En CISA KEV: se explota.",
+      "draft": "cve-2026-144435",
+      "draft_day": "2026-12-10",
+      "kev": true
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -291,14 +325,14 @@
       "Tor exit nodes": 1322
     },
     "2026-12-10": {
-      "Spamhaus DROP IPv4": 1756,
+      "Spamhaus DROP IPv4": 1757,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41978,
-      "CERT Polonia": 131644,
+      "PhishTank": 41984,
+      "CERT Polonia": 131665,
       "Emerging Threats": 1712,
       "CINS": 15000,
-      "Tor exit nodes": 1322
+      "Tor exit nodes": 1319
     }
   },
   "last_update": "2026-12-10",
