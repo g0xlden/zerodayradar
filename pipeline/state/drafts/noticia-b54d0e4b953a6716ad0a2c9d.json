@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-b54d0e4b953a6716ad0a2c9d",
+  "title": "F5 advierte sobre fallas de seguridad de día cero en BIG-IP APM y herramientas de inteligencia artificial bajo explotación activa",
+  "summary": "La empresa F5 Networks emitió una alerta urgente para que sus clientes actualicen software afectado por fallas críticas de día cero. Estas vulnerabilidades ya han sido utilizadas en ataques reales, lo que motivó la intervención de agencias de ciberseguridad.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/"
+    }
+  ],
+  "body": "La compañía tecnológica F5 Networks alertó a su base de usuarios sobre la presencia de vulnerabilidades críticas en varios de sus productos corporativos principales, los cuales han sido objeto de explotación en incidentes de día cero. Los fallos de seguridad detectados comprometen tanto a soluciones de gestión de acceso como a plataformas orientadas a la protección de sistemas de inteligencia artificial empresariales.\n\nUna de las fallas afecta directamente a las instancias de control de acceso que disponen de perfiles específicos de infraestructura de escritorios virtuales, permitiendo que atacantes sin privilegios logren la ejecución remota de código. La segunda problemática involucra a las herramientas de seguridad para inteligencia artificial de la marca, donde usuarios con privilegios elevados de administración pueden realizar ataques de falsificación de peticiones en redes locales.\n\nLa importancia de este incidente radica en la criticidad de los sistemas afectados y en la confirmación de su uso malicioso previo al lanzamiento de las correcciones oficiales. Organismos internacionales de ciberseguridad incorporaron estas incidencias en sus registros de vulnerabilidades activamente explotadas y ordenaron la mitigación prioritaria en entornos gubernamentales y corporativos esenciales.\n\nComo medida defensiva principal, el fabricante indicó que los administradores de sistemas deben instalar de inmediato las versiones de software más recientes publicadas oficialmente que solucionan ambos problemas de seguridad. No se mencionaron otras alternativas de mitigación que no pasen por la actualización formal del software.\n\nA pesar de que la fuente no detalla incidentes específicos en la región latinoamericana, las tecnologías de control de acceso y seguridad corporativa de este proveedor suelen implementarse de manera amplia en organizaciones gubernamentales y grandes empresas de distintos países, lo que amplía la superficie potencial de exposición ante este tipo de amenazas globales.",
+  "x_text": "NOTICIA | F5 advierte sobre fallas de seguridad de día cero en BIG-IP APM y herramientas de inteligencia artificial bajo explotación activa\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-b54d0e4b953a6716ad0a2c9d/?utm_source=x&utm_medium=social&utm_campaign=noticia-b54d0e4b953a6716ad0a2c9d\n#ciberseguridad"
+}

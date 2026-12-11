@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-3eb49802400ec65bef1c8cd4",
+  "title": "GitHub confirma que piratas informáticos accedieron a más de 4,000 repositorios internos durante un incidente en mayo",
+  "summary": "Una nueva investigación de GitHub reveló que los atacantes sustrajeron alrededor de 4,300 repositorios internos. El incidente ocurrió tras comprometer la computadora portátil de un empleado mediante una extensión de desarrollo maliciosa.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/"
+    }
+  ],
+  "body": "Una auditoría reciente realizada por la plataforma de desarrollo GitHub reveló que los piratas informáticos lograron copiar aproximadamente 4,300 repositorios internos durante una brecha de seguridad ocurrida en el mes de mayo. La intrusión comenzó cuando los atacantes utilizaron un token de autenticación que fue robado de la computadora portátil de un empleado a través de una versión maliciosa de una extensión para un conocido entorno de programación, la cual resultó afectada en un ataque a la cadena de suministro.\n\nEl suceso adquiere gran relevancia debido a la magnitud de la plataforma afectada, la cual es utilizada por millones de desarrolladores y organizaciones a nivel global, incluyendo una gran parte de las empresas líderes del mercado. Durante el incidente, los responsables también ejecutaron flujos de trabajo no autorizados para extraer secretos corporativos y consultaron de manera indebida la interfaz de programación y el espacio de trabajo interno de la compañía.\n\nA pesar del alcance de la intrusión en los sistemas internos, la empresa de alojamiento de código fuente aseguró que la información y los datos alojados por los clientes, así como sus organizaciones y repositorios, no sufrieron ningún tipo de impacto ni fueron expuestos durante el acceso no autorizado.\n\nRespecto a las medidas defensivas y de mitigación adoptadas, la fuente oficial no indicó parches de software específicos adicionales para los usuarios, aunque las autoridades competentes ya han llevado a cabo arrestos de sospechosos vinculados con la red de ciberdelincuencia responsable de este tipo de campañas en la cadena de suministro.",
+  "x_text": "NOTICIA | GitHub confirma que piratas informáticos accedieron a más de 4,000 repositorios internos durante un incidente en mayo\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-3eb49802400ec65bef1c8cd4/?utm_source=x&utm_medium=social&utm_campaign=noticia-3eb49802400ec65bef1c8cd4\n#ciberseguridad"
+}

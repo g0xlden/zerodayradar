@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-78a5104c9a35517d3edd1bac",
+  "title": "Un grupo de ciberespionaje explota una vulnerabilidad en SharePoint y compromete puertas de enlace con un bootkit persistente",
+  "summary": "Un grupo de ciberespionaje aprovechó una vulnerabilidad de día cero en Microsoft SharePoint meses antes de su parcheo oficial. El ataque afectó a organizaciones en Norteamérica y Europa, combinando herramientas avanzadas para la recolección sigilosa de inteligencia.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
+    }
+  ],
+  "body": "Un grupo de ciberespionaje con vínculos sospechosos en China, denominado Plume Castle, explotó una falla de seguridad en Microsoft SharePoint Server como un ataque de día cero dos meses antes de que fuera solucionada por el fabricante. Esta campaña afectó a múltiples organizaciones de los sectores de telecomunicaciones y aeroespacial, manteniendo accesos prolongados orientados a la recolección de inteligencia y propiedad intelectual en lugar de la delincuencia financiera.\n\nLos atacantes emplearon una combinación de vulnerabilidades en el perímetro para desplegar un bootkit resistente a actualizaciones de firmware conocido como FLASHHILL en dispositivos Citrix NetScaler. Este componente intercepta el arranque del núcleo para cargar webshells y respaldarse automáticamente durante los procesos de actualización. En los servidores Windows, las operaciones se ejecutaron principalmente en la memoria volátil para evadir las soluciones de seguridad tradicionales y evitar dejar rastros forenses en los discos.\n\nEl acceso inicial convergió en el robo de claves criptográficas y el movimiento lateral sin archivos mediante técnicas de deserialización y el uso de marcos de postexplotación en la memoria de los procesos. Mediante el uso de cuentas de servicio comprometidas, los actores ejecutaron reconocimientos avanzados en Active Directory y realizaron saltos hacia controladores de dominio y servidores internos, ocultando su tráfico y manipulando registros para dificultar la detección.\n\nEsta amenaza adquiere relevancia global al involucrar plataformas corporativas de uso masivo como Microsoft SharePoint, Windows, Exchange y los dispositivos perimetrales de Citrix NetScaler, los cuales forman parte de la infraestructura tecnológica de numerosas organizaciones en diversas regiones, incluida América Latina, donde la visibilidad y el monitoreo de los puntos de acceso perimetral resultan críticos frente a tácticas sigilosas de espionaje.\n\nPara mitigar estos riesgos, las fuentes de seguridad indican la necesidad de aplicar los parches correspondientes para Microsoft SharePoint, desactivar el acceso anónimo en las aplicaciones web expuestas al exterior y restringir la deserialización insegua. Asimismo, se aconseja revisar los directorios de IIS y SharePoint en busca de elementos sospechosos, habilitar registros mejorados, monitorear peticiones anómalas y auditar la configuración de los equipos perimetrales en busca de políticas no autorizadas, además de ejecutar los escáneres de indicadores de compromiso actualizados.",
+  "x_text": "NOTICIA | Un grupo de ciberespionaje explota una vulnerabilidad en SharePoint y compromete puertas de enlace con un bootkit persistente\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-78a5104c9a35517d3edd1bac/?utm_source=x&utm_medium=social&utm_campaign=noticia-78a5104c9a35517d3edd1bac\n#ciberseguridad"
+}

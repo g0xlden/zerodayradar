@@ -225,9 +225,73 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-10"
+    },
+    "cve-2026-105519": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-128839": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-86048": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "noticia-3eb49802400ec65bef1c8cd4": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-b54d0e4b953a6716ad0a2c9d": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-78a5104c9a35517d3edd1bac": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
+    },
+    {
+      "text": "Alerta | Windows: CVE-2026-105519\n\nWindows: CVSS 8.1. En CISA KEV: se explota.",
+      "draft": "cve-2026-105519",
+      "draft_day": "2026-12-11",
+      "kev": true
+    },
+    {
+      "text": "Alerta | WordPress: CVE-2026-128839\n\nWordPress: CVSS 9.9. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-128839",
+      "draft_day": "2026-12-11",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Exchange: CVE-2026-86048\n\nExchange: CVSS 9.5. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-86048",
+      "draft_day": "2026-12-11",
+      "kev": false
+    },
+    {
+      "text": "GitHub confirma que piratas informáticos accedieron a más de 4,000 repositorios internos durante un incidente en mayo\n\nUna nueva investigación de GitHub reveló que los atacantes sustrajeron alrededor de 4,300 repositorios internos. El incidente ocurrió tras comprometer la computadora portátil de un empleado mediante una extensión de desarrollo maliciosa.",
+      "draft": "noticia-3eb49802400ec65bef1c8cd4",
+      "draft_day": "2026-12-11",
+      "kev": false
+    },
+    {
+      "text": "F5 advierte sobre fallas de seguridad de día cero en BIG-IP APM y herramientas de inteligencia artificial bajo explotación activa\n\nLa empresa F5 Networks emitió una alerta urgente para que sus clientes actualicen software afectado por fallas críticas de día cero. Estas vulnerabilidades ya han sido utilizadas en ataques reales, lo que motivó la intervención de agencias de ciberseguridad.",
+      "draft": "noticia-b54d0e4b953a6716ad0a2c9d",
+      "draft_day": "2026-12-11",
+      "kev": false
+    },
+    {
+      "text": "Un grupo de ciberespionaje explota una vulnerabilidad en SharePoint y compromete puertas de enlace con un bootkit persistente\n\nUn grupo de ciberespionaje aprovechó una vulnerabilidad de día cero en Microsoft SharePoint meses antes de su parcheo oficial. El ataque afectó a organizaciones en Norteamérica y Europa, combinando herramientas avanzadas para la recolección sigilosa de inteligencia.",
+      "draft": "noticia-78a5104c9a35517d3edd1bac",
+      "draft_day": "2026-12-11",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -334,11 +398,11 @@
       "Spamhaus DROP IPv4": 1757,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 42071,
-      "CERT Polonia": 131973,
+      "PhishTank": 42043,
+      "CERT Polonia": 131859,
       "Emerging Threats": 1751,
       "CINS": 15000,
-      "Tor exit nodes": 1315
+      "Tor exit nodes": 1313
     }
   },
   "last_update": "2026-12-10",
