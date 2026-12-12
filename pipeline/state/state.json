@@ -258,70 +258,36 @@
     },
     "cve-2026-141110": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-12"
     },
     "cve-2026-141122": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-12"
     },
     "cve-2026-141123": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-12"
     },
     "noticia-483f937385b5f7fd4d1c8c23": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-12"
     },
     "noticia-1522aea5f2ad1804d47fb366": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-12"
     },
     "noticia-1b26112c146fc375fa5d1501": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-12"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Alerta | NetScaler: CVE-2026-141110\n\nNetScaler: CVSS 9.4. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-141110",
-      "draft_day": "2026-12-12",
-      "kev": false
-    },
-    {
-      "text": "Alerta | NetScaler: CVE-2026-141122\n\nNetScaler: CVSS 9.4. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-141122",
-      "draft_day": "2026-12-12",
-      "kev": false
-    },
-    {
-      "text": "Alerta | NetScaler: CVE-2026-141123\n\nNetScaler: CVSS 9.4. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-141123",
-      "draft_day": "2026-12-12",
-      "kev": false
-    },
-    {
-      "text": "Ciberdelincuentes utilizan el marco de inteligencia artificial ARTEX para buscar claves y credenciales tras explotar la vulnerabilidad NemesIIS\n\nCibercriminales han aprovechado una vulnerabilidad crítica en servidores con aplicaciones clásicas de ASP.NET para ejecutar código de manera remota e implementar el marco de IA ARTEX en la búsqueda de secretos.",
-      "draft": "noticia-483f937385b5f7fd4d1c8c23",
-      "draft_day": "2026-12-12",
-      "kev": false
-    },
-    {
-      "text": "Investigadores revelan detalles sobre ShadowWraith, una puerta trasera para Windows que ejecuta código en memoria\n\nUna nueva puerta trasera para Windows permite a los atacantes compilar y ejecutar código C# directamente en la memoria de los equipos infectados. El análisis técnico detalla complejos mecanismos de cifrado y ofuscación, sin que se hayan especificado vulnerabilidades concretas ni parches aplicables.",
-      "draft": "noticia-1522aea5f2ad1804d47fb366",
-      "draft_day": "2026-12-12",
-      "kev": false
-    },
-    {
-      "text": "Una filtración de datos en un proveedor de pagos de Ryanair expone información de medio millón de pasajeros\n\nUna intrusión informática en un proveedor externo de pagos de la aerolínea Ryanair comprometió los datos personales de medio millón de pasajeros. La empresa afectada señala que no se filtró información financiera y sugiere estar alerta ante posibles intentos de estafa.",
-      "draft": "noticia-1b26112c146fc375fa5d1501",
-      "draft_day": "2026-12-12",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -453,7 +419,8 @@
     "2026-12-08": 3,
     "2026-12-09": 3,
     "2026-12-10": 3,
-    "2026-12-11": 3
+    "2026-12-11": 3,
+    "2026-12-12": 3
   },
   "daily_news_deliveries": {
     "2026-12-04": 3,
@@ -463,6 +430,7 @@
     "2026-12-08": 3,
     "2026-12-09": 3,
     "2026-12-10": 3,
-    "2026-12-11": 3
+    "2026-12-11": 3,
+    "2026-12-12": 3
   }
 }
