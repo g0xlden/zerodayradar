@@ -80,7 +80,15 @@ jobs:
           if [[ -n "$DRAFT_CVE" ]]; then
             args+=(--cve "$DRAFT_CVE")
           fi
-          python pipeline/run.py "${args[@]}"
+          processing=0
+          python pipeline/run.py "${args[@]}" || processing=$?
+          if [[ "$MODE" == inbox ]] && grep -Fxq 'inbox_deferred=true' "$GITHUB_OUTPUT"; then
+            persist "Record ZeroDayRadar inbox poll failure"
+            exit "$processing"
+          fi
+          if (( processing != 0 )); then
+            exit "$processing"
+          fi
           persist "Apply ZeroDayRadar $MODE updates"
           if [[ "$(python pipeline/run.py deploy-status)" == true ]]; then
             gh workflow run "$DEPLOY_WORKFLOW" --ref "$BRANCH"

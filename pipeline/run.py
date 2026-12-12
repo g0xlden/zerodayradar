@@ -1,4 +1,5 @@
 import argparse
+import os
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -10,6 +11,30 @@ from news import news_candidates
 from news_preview import preview
 from publishing import Store, draft_batch, flush, inbox
 from telegram import Telegram, TelegramError
+
+POLL_FAILURES = "telegram_transient_failures"
+POLL_FAILURE_LIMIT = 4
+
+
+def poll_inbox(store, telegram, settings, day):
+    try:
+        inbox(store, telegram, settings, day)
+    except TelegramError as exc:
+        if exc.method != "getUpdates" or not exc.retryable:
+            raise
+        failures = store.data.get(POLL_FAILURES, 0) + 1
+        store.data[POLL_FAILURES] = failures
+        store.save()
+        if output := os.environ.get("GITHUB_OUTPUT"):
+            with open(output, "a", encoding="utf-8") as stream:
+                stream.write("inbox_deferred=true\n")
+        severity = "warning" if failures < POLL_FAILURE_LIMIT else "error"
+        print(f"::{severity}::{exc}; consecutive inbox poll failures: {failures}", file=sys.stderr)
+        return int(failures >= POLL_FAILURE_LIMIT)
+    if store.data.get(POLL_FAILURES):
+        store.data[POLL_FAILURES] = 0
+    store.save()
+    return 0
 
 
 def main():
@@ -52,8 +77,7 @@ def main():
         try:
             telegram = Telegram.from_environment()
             if args.command == "inbox":
-                inbox(store, telegram, settings, day)
-                store.save()
+                return poll_inbox(store, telegram, settings, day)
             elif not flush(store, telegram, settings, day, local_day=local_day):
                 print("Some Telegram messages could not be delivered; they remain queued.",
                       file=sys.stderr)
