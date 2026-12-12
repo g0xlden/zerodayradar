@@ -88,6 +88,11 @@ needs no paid services; X uses a Web Intent, not an API.
   or the CSV. To run the same preview locally:
   `python pipeline/run.py news-preview --output news-preview`.
 - Inbox is scheduled every 15 minutes, at minutes 07, 22, 37, and 52 (UTC).
+  Telegram polling retries temporary network and HTTP failures and logs HTTP
+  409 separately as a conflict. After three attempts, it defers to the next
+  run without advancing the Telegram offset or publishing anything. The
+  fourth consecutive deferred poll fails the job; a successful poll resets
+  the count. Permanent errors fail immediately.
   **Publicar** records a blog publication;
   **Publicar + X** also returns an X Web Intent with UTMs; **Descartar** marks
   the candidate permanently discarded. The CSV has date, format, cves, vendors,

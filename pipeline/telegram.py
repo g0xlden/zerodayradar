@@ -1,10 +1,66 @@
 import json
 import os
+import sys
+import time
+from http.client import HTTPException
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+SAFE_DESCRIPTIONS = {
+    "Bad Request",
+    "Unauthorized",
+    "Forbidden",
+    "Not Found",
+    "Internal Server Error",
+    "Bad Gateway",
+    "Service Unavailable",
+    "Gateway Timeout",
+    "Conflict: terminated by other getUpdates request; make sure that only one bot instance is running",
+    "Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook first",
+}
 
 
 class TelegramError(RuntimeError):
-    pass
+    def __init__(self, message, *, method=None, status=None, description=None, retry_after=None,
+                 network_error=None):
+        self.method = method
+        self.status = status
+        self.description = description
+        self.retry_after = retry_after
+        self.category = ("conflict" if status == 409 else
+                         "transient" if network_error or status == 429 or
+                         (status is not None and 500 <= status < 600) else "permanent")
+        if method:
+            message = f"{method} HTTP {status}" if status is not None else f"{method} {network_error or message}"
+            if description:
+                message += f": {description}"
+            message += f" [{self.category}]"
+        super().__init__(message)
+
+    @property
+    def retryable(self):
+        return self.category in {"transient", "conflict"}
+
+
+def response_error(method, result, status=None):
+    if not isinstance(result, dict):
+        result = {}
+    code = result.get("error_code")
+    if status is None and type(code) is int and 400 <= code < 600:
+        status = code
+    parameters = result.get("parameters")
+    retry_after = parameters.get("retry_after") if isinstance(parameters, dict) else None
+    if type(retry_after) is not int or retry_after < 0:
+        retry_after = None
+    description = result.get("description")
+    if not isinstance(description, str):
+        description = None
+    elif status == 429 and description == f"Too Many Requests: retry after {retry_after}":
+        pass
+    elif description not in SAFE_DESCRIPTIONS:
+        description = "Telegram response details omitted"
+    return TelegramError("invalid Telegram response", method=method, status=status,
+                         description=description, retry_after=retry_after)
 
 
 class Telegram:
@@ -27,14 +83,34 @@ class Telegram:
         try:
             with urlopen(request, timeout=15) as response:
                 result = json.load(response)
-            if result["ok"]:
+            if isinstance(result, dict) and result.get("ok") is True and "result" in result:
                 return result["result"]
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
-        raise TelegramError(f"Telegram request failed: {method}")
+        except HTTPError as exc:
+            with exc:
+                try:
+                    result = json.load(exc)
+                except (OSError, HTTPException, ValueError, TypeError, AttributeError):
+                    result = None
+            raise response_error(method, result, exc.code) from None
+        except (OSError, HTTPException) as exc:
+            reason = exc.reason if isinstance(exc, URLError) and isinstance(exc.reason, OSError) else exc
+            raise TelegramError("Telegram request failed", method=method,
+                                network_error=type(reason).__name__) from None
+        except (ValueError, TypeError):
+            raise response_error(method, None) from None
+        raise response_error(method, result)
 
     def updates(self, offset):
-        return self.call("getUpdates", offset=offset, allowed_updates=["callback_query"])
+        for delay in (2, 5, None):
+            try:
+                return self.call("getUpdates", offset=offset, allowed_updates=["callback_query"])
+            except TelegramError as exc:
+                if delay is None or not exc.retryable:
+                    raise
+                if exc.status == 429 and exc.retry_after is not None:
+                    delay = min(exc.retry_after, 30)
+                print(f"{exc}; retrying in {delay}s", file=sys.stderr)
+                time.sleep(delay)
 
     def send(self, text, **params):
         return self.call("sendMessage", chat_id=self.chat_id, text=text,

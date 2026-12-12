@@ -168,10 +168,13 @@ def callback(store, telegram, query, settings):
 
 def inbox(store, telegram, settings, day):
     last_update = store.data.get("last_update")
+    offset = store.data["offset"]
     if last_update and day - date.fromisoformat(last_update) >= timedelta(days=6):
         # Telegram can choose a new update ID after a week without updates.
-        store.data["offset"] = 0
-    for update in sorted(telegram.updates(store.data["offset"]), key=lambda item: item["update_id"]):
+        offset = 0
+    updates = sorted(telegram.updates(offset), key=lambda item: item["update_id"])
+    store.data["offset"] = offset
+    for update in updates:
         if update["update_id"] < store.data["offset"]:
             continue
         if "callback_query" in update:
