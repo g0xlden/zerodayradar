@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-483f937385b5f7fd4d1c8c23",
+  "title": "Ciberdelincuentes utilizan el marco de inteligencia artificial ARTEX para buscar claves y credenciales tras explotar la vulnerabilidad NemesIIS",
+  "summary": "Cibercriminales han aprovechado una vulnerabilidad crítica en servidores con aplicaciones clásicas de ASP.NET para ejecutar código de manera remota e implementar el marco de IA ARTEX en la búsqueda de secretos.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+    }
+  ],
+  "body": "Una serie de incidentes recientes ha demostrado la explotación masiva de una vulnerabilidad de ejecución de código en servidores que operan con aplicaciones clásicas de ASP.NET bajo el marco de .NET Framework. Los atacantes han empleado el marco automatizado de inteligencia artificial conocido como ARTEX para realizar reconocimientos avanzados en los sistemas comprometidos, buscando de forma sistemática claves de máquina, credenciales de bases de datos y otros secretos corporativos críticos en cuestión de minutos tras el acceso inicial.\n\nEsta amenaza afecta de manera directa a los servidores expuestos que ejecutan versiones vulnerables del software web de Microsoft, incluyendo plataformas de colaboración y mensajería empresarial ampliamente utilizadas a nivel mundial. La gravedad de la situación radica en que los operadores maliciosos buscan obtener acceso persistente a los entornos afectados, lo que les permite mantener el control incluso después de que los administradores apliquen las actualizaciones de seguridad iniciales en los sistemas operativos y marcos de trabajo correspondientes.\n\nLa relevancia de este incidente para la región de Latinoamérica es considerable debido a la alta adopción de los productos y plataformas corporativas de Microsoft, Exchange y SharePoint en infraestructuras gubernamentales y del sector privado. Aunque los reportes técnicos no detallan cifras específicas de impacto local confirmado, la presencia generalizada de estas tecnologías en la región exige máxima atención para evitar brechas de seguridad prolongadas y compromisos en cascada dentro de las redes locales.\n\nPara contrarrestar estas acciones, las fuentes de seguridad y los fabricantes recomiendan instalar de forma inmediata las actualizaciones del marco de trabajo y los parches de emergencia para el servidor web publicados recientemente, seguidos de un reinicio completo del servidor. Asimismo, se aconseja reemplazar de manera obligatoria las claves de máquina y rotar todas las credenciales o secretos expuestos en los archivos de configuración, dado que aplicar las actualizaciones por sí solo no elimina el acceso obtenido previamente mediante credenciales robadas.",
+  "x_text": "NOTICIA | Ciberdelincuentes utilizan el marco de inteligencia artificial ARTEX para buscar claves y credenciales tras explotar la vulnerabilidad NemesIIS\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-483f937385b5f7fd4d1c8c23/?utm_source=x&utm_medium=social&utm_campaign=noticia-483f937385b5f7fd4d1c8c23\n#ciberseguridad"
+}

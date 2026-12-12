@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-1522aea5f2ad1804d47fb366",
+  "title": "Investigadores revelan detalles sobre ShadowWraith, una puerta trasera para Windows que ejecuta código en memoria",
+  "summary": "Una nueva puerta trasera para Windows permite a los atacantes compilar y ejecutar código C# directamente en la memoria de los equipos infectados. El análisis técnico detalla complejos mecanismos de cifrado y ofuscación, sin que se hayan especificado vulnerabilidades concretas ni parches aplicables.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html"
+    }
+  ],
+  "body": "Un reporte reciente detalla una amenaza dirigida a sistemas Windows conocida como ShadowWraith, un programa malicioso que permite a los operadores enviar código fuente para compilarlo y ejecutarlo directamente en la memoria RAM del equipo afectado. Esta característica hace que el comportamiento del programa no esté predefinido en el archivo original, sino que dependa de las instrucciones enviadas tras la infección inicial. Las investigaciones asocian este desarrollo con grupos de ciberespionaje vinculados a operaciones internacionales que tradicionalmente han tenido como blanco a agencias gubernamentales, ministerios de relaciones exteriores y entidades del sector de defensa.\n\nEl análisis técnico destaca que la herramienta emplea sofisticadas capas de protección para sus comunicaciones, utilizando combinaciones de cifrado avanzado y esquemas de ofuscación para ocultar el intercambio de datos con los servidores de comando. Los atacantes pueden optar por ejecutar instrucciones de forma puntual o mantener módulos persistentes en la memoria para su reutilización. A pesar de la profundidad del reporte, la fuente no especifica los vectores de acceso inicial utilizados para comprometer las redes ni ofrece estimaciones sobre la cantidad de organizaciones que podrían haber resultado afectadas en las regiones monitorizadas.\n\nDado que el informe no identifica ninguna vulnerabilidad de software subyacente que pueda corregirse mediante una actualización, las medidas defensivas indicadas se centran en la detección y el monitoreo. Las herramientas de seguridad de la compañía emisora identifican las muestras analizadas bajo nombres específicos de detección y generan alertas basadas en el comportamiento detectado de los actores de amenazas. Como parte del endurecimiento de los sistemas, se recomienda ajustar las configuraciones de seguridad existentes y restringir las conexiones de escritorio remoto salientes hacia redes públicas.\n\nLa mención de tecnologías y sistemas operativos de uso masivo, como Windows y las plataformas de seguridad corporativa, subraya la relevancia de estas investigaciones para la región latinoamericana, donde gran parte de la infraestructura gubernamental y empresarial depende de estos entornos. Aunque el informe no confirma impactos específicos ni incidentes directos derivados de esta variante en América Latina, la presencia global de los grupos de espionaje descritos y el uso extendido de productos tecnológicos similares mantienen en alerta a los equipos de respuesta a incidentes en diversas geografías.",
+  "x_text": "NOTICIA | Investigadores revelan detalles sobre ShadowWraith, una puerta trasera para Windows que ejecuta código en memoria\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-1522aea5f2ad1804d47fb366/?utm_source=x&utm_medium=social&utm_campaign=noticia-1522aea5f2ad1804d47fb366\n#ciberseguridad"
+}

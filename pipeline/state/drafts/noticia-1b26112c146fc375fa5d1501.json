@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-1b26112c146fc375fa5d1501",
+  "title": "Una filtración de datos en un proveedor de pagos de Ryanair expone información de medio millón de pasajeros",
+  "summary": "Una intrusión informática en un proveedor externo de pagos de la aerolínea Ryanair comprometió los datos personales de medio millón de pasajeros. La empresa afectada señala que no se filtró información financiera y sugiere estar alerta ante posibles intentos de estafa.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+    }
+  ],
+  "body": "Una importante aerolínea irlandesa ha informado sobre un incidente de seguridad que afectó directamente a su proveedor externo de servicios de pago, exponiendo los datos personales de aproximadamente medio millón de pasajeros. La brecha permitió que un tercero no autorizado accediera a una base de datos externa, aunque las plataformas informáticas de la línea aérea permanecieron intactas y los registros bancarios o de tarjetas de crédito no sufrieron ninguna vulneración.\n\nEl suceso afecta de manera directa a los clientes cuyos datos de contacto, nombres y referencias de reservas se encontraban almacenados en los sistemas del proveedor de pagos comprometido. Este evento resulta relevante porque la información sustraída podría ser empleada por actores maliciosos para llevar a cabo campañas de suplantación de identidad o mensajes fraudulentos altamente personalizados que aparenten ser comunicaciones legítimas de la compañía.\n\nComo medidas defensivas inmediatas, la aerolínea suspendió temporalmente el procesamiento de transacciones a través de este proveedor y restringió algunas funciones de modificación en línea para los itinerarios afectados con el fin de evitar alteraciones no autorizadas. Asimismo, las autoridades de la fuente indican que se debe mantener cautela ante mensajes inesperados que soliciten datos personales o incluyan enlaces, recordando que la empresa jamás solicita números completos de tarjetas o códigos de seguridad por vías digitales o telefónicas.\n\nPor su parte, el proveedor de pagos involucrado aseguró que aplicó procedimientos de contención con la ayuda de especialistas independientes en ciberseguridad para asegurar su infraestructura. La aerolínea indicó que notificó formalmente a la comisión de protección de datos correspondiente y mantendrá suspendidas las operaciones con dicho intermediario hasta tener garantías totales sobre la resolución del problema.",
+  "x_text": "NOTICIA | Una filtración de datos en un proveedor de pagos de Ryanair expone información de medio millón de pasajeros\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-1b26112c146fc375fa5d1501/?utm_source=x&utm_medium=social&utm_campaign=noticia-1b26112c146fc375fa5d1501\n#ciberseguridad"
+}
