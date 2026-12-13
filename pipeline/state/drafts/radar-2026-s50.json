@@ -1,0 +1,72 @@
+{
+  "slug": "radar-2026-s50",
+  "title": "Radar semanal | 06/12 al 12/12/2026",
+  "summary": "12 CVEs nuevas en CISA KEV.",
+  "format": "radar",
+  "cves": [
+    "CVE-2026-103934",
+    "CVE-2026-118044",
+    "CVE-2026-120164",
+    "CVE-2026-120171",
+    "CVE-2026-125690",
+    "CVE-2026-126124",
+    "CVE-2026-129311",
+    "CVE-2026-129558",
+    "CVE-2026-129559",
+    "CVE-2026-129560"
+  ],
+  "vendors": [
+    "WordPress",
+    "SAP"
+  ],
+  "severity": "critica",
+  "kev": false,
+  "sources": [
+    {
+      "name": "NVD: CVE-2026-103934",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103934"
+    },
+    {
+      "name": "NVD: CVE-2026-118044",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118044"
+    },
+    {
+      "name": "NVD: CVE-2026-120164",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120164"
+    },
+    {
+      "name": "NVD: CVE-2026-120171",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120171"
+    },
+    {
+      "name": "NVD: CVE-2026-125690",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125690"
+    },
+    {
+      "name": "NVD: CVE-2026-126124",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126124"
+    },
+    {
+      "name": "NVD: CVE-2026-129311",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129311"
+    },
+    {
+      "name": "NVD: CVE-2026-129558",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129558"
+    },
+    {
+      "name": "NVD: CVE-2026-129559",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129559"
+    },
+    {
+      "name": "NVD: CVE-2026-129560",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129560"
+    },
+    {
+      "name": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "body": "12 CVEs nuevas en CISA KEV.\n\n## CVEs de la semana por CVSS\n\n- CVE-2026-103934, producto afectado (CVSS 10.0)\n- CVE-2026-118044, WordPress (CVSS 10.0)\n- CVE-2026-120164, SAP (CVSS 10.0)\n- CVE-2026-120171, SAP (CVSS 10.0)\n- CVE-2026-125690, producto afectado (CVSS 10.0)\n- CVE-2026-126124, producto afectado (CVSS 10.0)\n- CVE-2026-129311, producto afectado (CVSS 10.0)\n- CVE-2026-129558, producto afectado (CVSS 10.0)\n- CVE-2026-129559, producto afectado (CVSS 10.0)\n- CVE-2026-129560, producto afectado (CVSS 10.0)\n\n## Indicadores agregados por fuente\n\n- CERT Polonia: 130852 registros (variación: +3007)\n- CINS: 15000 registros (variación: +0)\n- Emerging Threats: 1801 registros (variación: +1171)\n- OpenPhish: 300 registros (variación: +1)\n- PhishTank: 41924 registros (variación: +38)\n- Spamhaus DROP IPv4: 1757 registros (variación: -2)\n- Spamhaus DROP IPv6: 90 registros (variación: +0)\n- Tor exit nodes: 1342 registros (variación: +59)\n\nConsulten las definiciones de CVE, CVSS, KEV e IOC en el glosario.\n\n## Qué hacer\n\nPrioricen las actualizaciones de productos afectados.",
+  "x_text": "Radar semanal | 6 al 12 de diciembre de 2026\n\n12 CVEs nuevas en CISA KEV. Prioridad LATAM:\n- CVE-2026-118044, WordPress (10.0)\n- CVE-2026-120164, SAP (10.0)\n\nPrioricen las actualizaciones de productos afectados. Top 10 y qué hacer:\n\nhttps://g0xlden.github.io/zerodayradar/posts/radar-2026-s50/?utm_source=x&utm_medium=social&utm_campaign=radar-2026-s50\n#ZeroDayRadar #LATAM"
+}
