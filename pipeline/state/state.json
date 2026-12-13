@@ -288,17 +288,11 @@
     },
     "radar-2026-s50": {
       "format": "radar",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-13"
     }
   },
-  "outbox": [
-    {
-      "text": "Radar semanal | 06/12 al 12/12/2026\n\n12 CVEs nuevas en CISA KEV.",
-      "draft": "radar-2026-s50",
-      "draft_day": "2026-12-13",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
