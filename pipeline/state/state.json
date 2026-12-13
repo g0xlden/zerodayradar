@@ -290,9 +290,43 @@
       "format": "radar",
       "status": "pending",
       "sent_on": "2026-12-13"
+    },
+    "noticia-5c6824066ad9658c236c64c3": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-ae974a2158d68d1270d25445": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-15777dabaecf73c1b0c898ba": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nNo se generó el resumen de una noticia (Gemini contenido inválido: News body needs four to six paragraphs; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Brecha de seguridad en EVE Online expone datos personales y vínculos de cuentas\n\nUna filtración de datos en la desarrolladora de EVE Online permitió a un atacante acceder a información que vincula cuentas de juego con identidades reales. Aunque las contraseñas no fueron comprometidas, el incidente amenaza la confidencialidad de los jugadores.",
+      "draft": "noticia-5c6824066ad9658c236c64c3",
+      "draft_day": "2026-12-13",
+      "kev": false
+    },
+    {
+      "text": "Investigación demuestra que los agentes de inteligencia artificial pueden ser desviados de ataques mediante videojuegos clásicos\n\nUna reciente prueba de seguridad reveló que los agentes de inteligencia artificial utilizados en evaluaciones de sistemas pueden quedar atrapados en bucles de videojuegos clásicos. Esta distracción consume tiempo y recursos valiosos, ofreciendo a los equipos de defensa una ventana adicional para detectar y responder a incidentes.",
+      "draft": "noticia-ae974a2158d68d1270d25445",
+      "draft_day": "2026-12-13",
+      "kev": false
+    },
+    {
+      "text": "Ciberdelincuentes utilizan inteligencia artificial para descompilar millones de aplicaciones móviles financieras\n\nUna operación masiva apoyada por inteligencia artificial permitió extraer datos y credenciales de millones de aplicaciones descargadas de tiendas oficiales. El fenómeno afecta especialmente a las entidades financieras, cuyas plataformas móviles enfrentan tasas de ataque superiores al noventa por ciento en sistemas operativos populares.",
+      "draft": "noticia-15777dabaecf73c1b0c898ba",
+      "draft_day": "2026-12-13",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -419,11 +453,11 @@
       "Spamhaus DROP IPv4": 1757,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41924,
-      "CERT Polonia": 130852,
+      "PhishTank": 41871,
+      "CERT Polonia": 130789,
       "Emerging Threats": 1801,
       "CINS": 15000,
-      "Tor exit nodes": 1342
+      "Tor exit nodes": 1341
     }
   },
   "last_update": "2026-12-10",

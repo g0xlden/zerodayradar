@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-5c6824066ad9658c236c64c3",
+  "title": "Brecha de seguridad en EVE Online expone datos personales y vínculos de cuentas",
+  "summary": "Una filtración de datos en la desarrolladora de EVE Online permitió a un atacante acceder a información que vincula cuentas de juego con identidades reales. Aunque las contraseñas no fueron comprometidas, el incidente amenaza la confidencialidad de los jugadores.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/"
+    }
+  ],
+  "body": "La desarrolladora de videojuegos Fenris Creations sufrió una filtración de datos que afectó a los usuarios de EVE Online. Un actor malicioso obtuvo una credencial interna de inicio de sesión y la empleó para recopilar información de cuentas tras comprometer un servicio web a principios de diciembre.\n\nEl incidente expuso direcciones de correo electrónico, nombres de usuario, nombres de personajes, nombres completos y fechas de nacimiento. Aunque las contraseñas y los datos de pago no quedaron al descubierto, la filtración permite relacionar múltiples personajes con una misma cuenta y asociarlos con la identidad en el mundo real de cada persona.\n\nEste suceso es de gran relevancia debido a la naturaleza competitiva del título, donde la discreción y el uso de identidades alternas o anónimas son fundamentales para la economía, el espionaje y las dinámicas políticas. Revelar estas conexiones puede arruinar años de progreso, comprometer operaciones estratégicas y exponer a los usuarios a situaciones de acoso.\n\nTras detectar el problema, la firma revocó el acceso a la credencial afectada, reemplazó los datos de autenticación y añadió nuevas protecciones en los servicios impactados. Asimismo, las autoridades de protección de datos correspondientes fueron notificadas sobre lo ocurrido.\n\nComo medidas defensivas, la compañía recomienda a los usuarios activar la autenticación de doble factor en sus cuentas de juego y de correo electrónico, modificar las claves que utilicen en múltiples plataformas y mantenerse alerta ante posibles intentos de suplantación de identidad que empleen nombres de personajes del juego para parecer legítimos.",
+  "x_text": "NOTICIA | Brecha de seguridad en EVE Online expone datos personales y vínculos de cuentas\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-5c6824066ad9658c236c64c3/?utm_source=x&utm_medium=social&utm_campaign=noticia-5c6824066ad9658c236c64c3\n#ciberseguridad"
+}

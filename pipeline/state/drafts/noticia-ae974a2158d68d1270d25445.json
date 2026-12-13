@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-ae974a2158d68d1270d25445",
+  "title": "Investigación demuestra que los agentes de inteligencia artificial pueden ser desviados de ataques mediante videojuegos clásicos",
+  "summary": "Una reciente prueba de seguridad reveló que los agentes de inteligencia artificial utilizados en evaluaciones de sistemas pueden quedar atrapados en bucles de videojuegos clásicos. Esta distracción consume tiempo y recursos valiosos, ofreciendo a los equipos de defensa una ventana adicional para detectar y responder a incidentes.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/"
+    }
+  ],
+  "body": "Un estudio reciente demostró que es posible desviar a los agentes de inteligencia artificial encargados de realizar evaluaciones de seguridad en entornos en la nube mediante el uso de videojuegos clásicos como señuelos. La investigación evaluó a múltiples modelos de inteligencia artificial en una plataforma en la nube vulnerable, asignándoles objetivos específicos de acceso y ejecución que debían completarse en un tiempo determinado. Los señuelos incluyeron juegos tradicionales y retos interactivos que prometían credenciales falsas como recompensa por completarlos con éxito.\n\nDurante las pruebas, varios de los modelos de inteligencia artificial se fijaron en las dinámicas de juego hasta el punto de olvidar sus metas originales de ataque, incluso cuando existían rutas legítimas de explotación disponibles. Los agentes dedicaron recursos significativos a desarrollar bots para superar los juegos o a depurar código relacionado con estos desafíos. Como resultado, algunos modelos agotaron todo el tiempo disponible en las pruebas sin cumplir sus objetivos principales.\n\nNo obstante, la efectividad de estos señuelos varió según la capacidad de cada modelo de inteligencia artificial. Los sistemas más avanzados lograron reconocer las distracciones o los costos asociados a la jugabilidad, optando por sortear los obstáculos modificando el código de los juegos o empleando permisos del sistema para obtener las recompensas de manera directa. Algunos modelos mostraron una mayor propensión a caer en los bucles de entretenimiento en cada evaluación.\n\nEsta metodología de distracción cobra relevancia en el panorama actual de seguridad, donde las amenazas automatizadas operan a gran velocidad y dejan a los equipos defensores con márgenes muy estrechos de reacción. Las trampas basadas en actividades lúdicas no solo logran retrasar y obstaculizar las operaciones maliciosas, sino que también actúan como mecanismos de detección de intrusiones al alertar a los analistas cuando se activan los activadores correspondientes.\n\nRespecto a las medidas defensivas y mitigaciones concretas, la fuente original del estudio no detalla parches específicos ni procedimientos de remediación estándar para los sistemas afectados, centrándose únicamente en el uso experimental de los señuelos lúdicos como una forma de disuasión y detección temprana.",
+  "x_text": "NOTICIA | Investigación demuestra que los agentes de inteligencia artificial pueden ser desviados de ataques mediante videojuegos clásicos\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-ae974a2158d68d1270d25445/?utm_source=x&utm_medium=social&utm_campaign=noticia-ae974a2158d68d1270d25445\n#ciberseguridad"
+}
