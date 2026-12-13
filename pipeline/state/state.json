@@ -434,11 +434,11 @@
       "Spamhaus DROP IPv4": 1757,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41871,
-      "CERT Polonia": 130789,
+      "PhishTank": 41859,
+      "CERT Polonia": 130814,
       "Emerging Threats": 1801,
       "CINS": 15000,
-      "Tor exit nodes": 1341
+      "Tor exit nodes": 1343
     }
   },
   "last_update": "2026-12-10",
