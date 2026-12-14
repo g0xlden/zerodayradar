@@ -456,14 +456,14 @@
       "Tor exit nodes": 1342
     },
     "2026-12-14": {
-      "Spamhaus DROP IPv4": 1755,
+      "Spamhaus DROP IPv4": 1756,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41794,
-      "CERT Polonia": 131102,
+      "PhishTank": 41803,
+      "CERT Polonia": 131151,
       "Emerging Threats": 1801,
       "CINS": 15000,
-      "Tor exit nodes": 1323
+      "Tor exit nodes": 1350
     }
   },
   "last_update": "2026-12-10",
