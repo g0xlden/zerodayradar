@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-7adcdbc751aa44943b14e992",
+  "title": "Gobierno de la India exige vinculación obligatoria de tarjeta SIM en aplicaciones de mensajería para 2027",
+  "summary": "Las principales plataformas de mensajería instantánea deberán implementar la vinculación obligatoria de tarjetas SIM para nuevos y actuales usuarios a partir de enero de 2027. La medida busca prevenir estafas y fraudes cibernéticos cometidos mediante el uso indebido de números móviles.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html"
+    }
+  ],
+  "body": "El Ministerio de Comunicaciones de la India ha emitido una directiva para que aplicaciones populares de mensajería instantánea permitan la creación de cuentas nuevas exclusivamente mediante la vinculación con una tarjeta SIM activa. Esta obligación también se aplicará de forma automatizada a las cuentas que ya se encuentren registradas para finales de diciembre de 2026, verificando la presencia del número telefónico correspondiente dentro del dispositivo.\n\nLa normativa afecta directamente a los proveedores de servicios de mensajería y a los usuarios de plataformas como WhatsApp, Telegram y Signal. Su propósito fundamental es impedir que los infractores de la ley utilicen cuentas creadas previamente con tarjetas SIM que luego son retiradas, una modalidad empleada frecuentemente para perpetrar delitos telemáticos, suplantación de identidad y diversos esquemas fraudulentos.\n\nEsta iniciativa resulta relevante porque busca cerrar brechas de seguridad que facilitan el cibercrimen y la estafa digital a gran escala. Al asegurar que exista un control estricto sobre la correspondencia entre la cuenta digital y el soporte físico de comunicación, las autoridades pretenden disminuir la impunidad en los ilícitos cometidos a través de internet.\n\nPara cumplir con esta disposición, las autoridades indicaron que los proveedores tecnológicos deben adoptar un enfoque gradual y no intrusivo. Esto contempla verificaciones automatizadas, guías dentro de las plataformas, asistencia en línea y restricciones escalonadas para aquellos perfiles que no cumplan con la normativa vigente.\n\nEn cuanto a las medidas defensivas y operativas señaladas por la fuente oficial, las aplicaciones deberán mostrar notificaciones en pantalla cuando se detecten dispositivos de doble SIM, ausencia de la tarjeta correspondiente o incongruencias con el número registrado. Si la vinculación automática no se concreta, se aplicarán restricciones progresivas hasta cerrar la sesión de la cuenta, permitiendo el reingreso una vez que el usuario regularice su situación. Las versiones web en computadoras seguirán funcionando siempre que se mantenga el enlace con el dispositivo móvil principal.",
+  "x_text": "NOTICIA | Gobierno de la India exige vinculación obligatoria de tarjeta SIM en aplicaciones de mensajería para 2027\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-7adcdbc751aa44943b14e992/?utm_source=x&utm_medium=social&utm_campaign=noticia-7adcdbc751aa44943b14e992\n#ciberseguridad"
+}

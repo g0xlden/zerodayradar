@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-1c675b23fd6db7a776a024e6",
+  "title": "Deloitte sufre filtración de datos que expone registros de nómina y detalles personales de sus empleados",
+  "summary": "La firma de servicios profesionales Deloitte confirmó que un tercero no autorizado accedió a información interna de nómina y datos personales en septiembre. La compañía notificó a los afectados e informó a las autoridades, asegurando que ninguna red o sistema de clientes resultó comprometido.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/"
+    }
+  ],
+  "body": "La firma de contabilidad y consultoría Deloitte notificó a sus trabajadores sobre un incidente de ciberseguridad ocurrido en septiembre, durante el cual un tercero no autorizado logró ingresar a sus sistemas internos. La organización detectó el acceso irregular el día 21 de ese mes y procedió a enviar cartas de notificación formal a los empleados afectados, detallando la naturaleza del acceso no autorizado a los registros internos.\n\nEl ataque afectó exclusivamente a la filial estadounidense de la empresa y expuso información confidencial que incluye nombres, números de seguridad social, fechas de nacimiento, datos bancarios de cuentas, números de tarjetas corporativas y detalles sobre compensaciones económicas. Sin embargo, los representantes de la firma aclararon que los sistemas y los datos de los clientes se mantuvieron seguros y ajenos al incidente, sin que hasta el momento se haya registrado la exposición pública de la información.\n\nEste suceso es de gran relevancia debido al tamaño y la magnitud de las operaciones globales de Deloitte, una corporación que presta servicios de auditoría, impuestos y asesoría a miles de empresas de gran envergadura. La filtración de datos sensibles de los trabajadores pone de relieve los riesgos persistentes que enfrentan las grandes corporaciones en la protección de sus bases de datos internas frente a actores maliciosos.\n\nAnte el descubrimiento del acceso no autorizado, la organización implementó medidas correctivas destinadas a bloquear la actividad irregular, contener el problema y reforzar las defensas de seguridad digital de la infraestructura corporativa para prevenir futuros incidentes. Asimismo, la empresa colabora con expertos externos en ciberseguridad y ha reportado el suceso ante las autoridades policiales y los organismos reguladores correspondientes.\n\nLa fuente oficial no ha proporcionado detalles específicos sobre parches técnicos particulares ni mitigaciones adicionales más allá de la contención inicial y el reforzamiento general de los mecanismos de salvaguarda digital implementados tras la detección del acceso no autorizado.",
+  "x_text": "NOTICIA | Deloitte sufre filtración de datos que expone registros de nómina y detalles personales de sus empleados\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-1c675b23fd6db7a776a024e6/?utm_source=x&utm_medium=social&utm_campaign=noticia-1c675b23fd6db7a776a024e6\n#ciberseguridad"
+}

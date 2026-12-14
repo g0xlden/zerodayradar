@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-891a414a100159e549045f17",
+  "title": "Etherscan sufre una filtración en sus servidores tras el uso de vulnerabilidades en ASP.NET e IIS",
+  "summary": "La plataforma Etherscan confirmó que algunos de sus servidores fueron vulnerados mediante el uso de dos fallas de seguridad recientes en tecnologías de Microsoft. La empresa aplicó medidas de corrección mientras la investigación sigue en curso para determinar el alcance total del incidente.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+    }
+  ],
+  "body": "El explorador de la cadena de bloques Ethereum, Etherscan, reveló que una revisión de su infraestructura demostró que algunos de sus servidores sufrieron accesos no autorizados. Esta situación ocurrió debido a la explotación de dos fallas de seguridad notificadas recientemente, identificadas como NemesIIS y IIS2Bleed, que afectan a componentes de Microsoft ASP.NET y al servicio de información de internet. La magnitud del problema y el acceso potencial a datos internos todavía continúan bajo análisis por parte de la organización.\n\nEste acontecimiento resulta relevante debido a que las vulnerabilidades utilizadas son de alta gravedad, destacando una falla de ejecución remota de código que ha registrado múltiples intentos de ataque a nivel global desde su divulgación pública. Organizaciones de ciberseguridad han señalado que estas fallas han sido empleadas para facilitar el despliegue de diversas amenazas, tales como programas de extorsión, robo de credenciales en la nube y puertas traseras. A su vez, expertos en análisis de cadenas de bloques han cuestionado los posibles motivos detrás de estas acciones, planteando dudas sobre si el objetivo final era realizar estafas a los usuarios o intentar identificar la actividad en la red.\n\nComo respuesta al incidente, la compañía afectada indicó que puso en marcha diversas acciones defensivas que incluyen la instalación de las correcciones de seguridad necesarias, la rotación de claves y credenciales, y el endurecimiento general de los sistemas. Adicionalmente, se solicitó a los usuarios mantener la precaución ante posibles campañas de suplantación de identidad y proteger estrictamente sus frases de recuperación o claves privadas. Por su parte, la fuente original señala que la empresa desarrolladora de los sistemas afectados ya emitió los paquetes de actualización necesarios para solucionar ambas fallas de manera definitiva.\n\nEn relación con el contexto de productos y tecnologías involucrados, las herramientas de Microsoft como Windows y sus entornos web son ampliamente utilizadas por organizaciones en toda Latinoamérica para gestionar infraestructura digital y servidores corporativos. Aunque la fuente no detalla un impacto específico o localizado en la región, la presencia generalizada de estos sistemas implica que cualquier vulnerabilidad crítica en dichos componentes requiere la atención de los administradores locales para evitar riesgos operativos y proteger los datos almacenados en los servicios afectados.",
+  "x_text": "NOTICIA | Etherscan sufre una filtración en sus servidores tras el uso de vulnerabilidades en ASP.NET e IIS\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-891a414a100159e549045f17/?utm_source=x&utm_medium=social&utm_campaign=noticia-891a414a100159e549045f17\n#ciberseguridad"
+}

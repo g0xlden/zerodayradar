@@ -305,9 +305,40 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-13"
+    },
+    "noticia-1c675b23fd6db7a776a024e6": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-891a414a100159e549045f17": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-7adcdbc751aa44943b14e992": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Deloitte sufre filtración de datos que expone registros de nómina y detalles personales de sus empleados\n\nLa firma de servicios profesionales Deloitte confirmó que un tercero no autorizado accedió a información interna de nómina y datos personales en septiembre. La compañía notificó a los afectados e informó a las autoridades, asegurando que ninguna red o sistema de clientes resultó comprometido.",
+      "draft": "noticia-1c675b23fd6db7a776a024e6",
+      "draft_day": "2026-12-14",
+      "kev": false
+    },
+    {
+      "text": "Etherscan sufre una filtración en sus servidores tras el uso de vulnerabilidades en ASP.NET e IIS\n\nLa plataforma Etherscan confirmó que algunos de sus servidores fueron vulnerados mediante el uso de dos fallas de seguridad recientes en tecnologías de Microsoft. La empresa aplicó medidas de corrección mientras la investigación sigue en curso para determinar el alcance total del incidente.",
+      "draft": "noticia-891a414a100159e549045f17",
+      "draft_day": "2026-12-14",
+      "kev": false
+    },
+    {
+      "text": "Gobierno de la India exige vinculación obligatoria de tarjeta SIM en aplicaciones de mensajería para 2027\n\nLas principales plataformas de mensajería instantánea deberán implementar la vinculación obligatoria de tarjetas SIM para nuevos y actuales usuarios a partir de enero de 2027. La medida busca prevenir estafas y fraudes cibernéticos cometidos mediante el uso indebido de números móviles.",
+      "draft": "noticia-7adcdbc751aa44943b14e992",
+      "draft_day": "2026-12-14",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -441,14 +472,14 @@
       "Tor exit nodes": 1342
     },
     "2026-12-14": {
-      "Spamhaus DROP IPv4": 1757,
+      "Spamhaus DROP IPv4": 1755,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41798,
-      "CERT Polonia": 130955,
+      "PhishTank": 41794,
+      "CERT Polonia": 131102,
       "Emerging Threats": 1801,
       "CINS": 15000,
-      "Tor exit nodes": 1342
+      "Tor exit nodes": 1323
     }
   },
   "last_update": "2026-12-10",
