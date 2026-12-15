@@ -338,20 +338,11 @@
     },
     "cve-2026-145711": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-15"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Alerta | Windows: CVE-2026-145711\n\nWindows: CVSS 8.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-145711",
-      "draft_day": "2026-12-15",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -514,7 +505,8 @@
     "2026-12-09": 3,
     "2026-12-10": 3,
     "2026-12-11": 3,
-    "2026-12-12": 3
+    "2026-12-12": 3,
+    "2026-12-15": 1
   },
   "daily_news_deliveries": {
     "2026-12-04": 3,
