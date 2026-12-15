@@ -335,9 +335,23 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-15"
+    },
+    "cve-2026-145711": {
+      "format": "alerta",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
+    },
+    {
+      "text": "Alerta | Windows: CVE-2026-145711\n\nWindows: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-145711",
+      "draft_day": "2026-12-15",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -481,14 +495,14 @@
       "Tor exit nodes": 1354
     },
     "2026-12-15": {
-      "Spamhaus DROP IPv4": 1754,
+      "Spamhaus DROP IPv4": 1752,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41727,
-      "CERT Polonia": 131618,
-      "Emerging Threats": 1777,
+      "PhishTank": 41709,
+      "CERT Polonia": 131717,
+      "Emerging Threats": 1787,
       "CINS": 15000,
-      "Tor exit nodes": 1360
+      "Tor exit nodes": 1362
     }
   },
   "last_update": "2026-12-10",
