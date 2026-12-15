@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-c157087e4efda944e37ec2c0",
+  "title": "Woolworths sufre pérdidas millonarias y filtración de datos tras sufrir dos ciberataques",
+  "summary": "La cadena de supermercados Woolworths informó pérdidas por 180 millones de dólares en ventas tras un ciberataque que paralizó su plataforma digital. Además, se confirmó una filtración previa que expuso la información personal de millones de usuarios en Australia.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/"
+    }
+  ],
+  "body": "La compañía australiana Woolworths enfrentó graves afectaciones financieras y operativas tras registrar una pérdida de 180 millones de dólares en ventas. El incidente obligó a la empresa a suspender temporalmente sus servicios en línea con el propósito de aislar los componentes comprometidos y frenar el avance de la intrusión digital.\n\nLa investigación reveló un acceso no autorizado a una base de datos que contenía información personal de hasta catorce millones de clientes locales. Sin embargo, la organización aclaró que los datos financieros y las credenciales de acceso se mantuvieron seguros y fuera del alcance de los atacantes.\n\nA pesar de la magnitud de las interrupciones en los centros de distribución y las operaciones comerciales digitales, las tiendas físicas y los supermercados operaron con normalidad para la atención al público. La empresa no especificó una fecha estimada para la restauración total de sus plataformas virtuales afectadas.\n\nPara esclarecer el alcance total de los incidentes, la corporación colabora estrechamente con agencias gubernamentales, expertos externos en ciberseguridad y autoridades de defensa cibernética. La fuente no indicó la implementación de parches de seguridad específicos ni medidas defensivas concretas para los usuarios.\n\nUn grupo criminal autodenominado KrimCo se atribuyó la responsabilidad del ataque y exige un pago económico a cambio de una gran cantidad de datos presuntamente sustraídos. Las pérdidas totales dependerán de la duración de las interrupciones hasta que se restablezcan por completo los sistemas informáticos.",
+  "x_text": "NOTICIA | Woolworths sufre pérdidas millonarias y filtración de datos tras sufrir dos ciberataques\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-c157087e4efda944e37ec2c0/?utm_source=x&utm_medium=social&utm_campaign=noticia-c157087e4efda944e37ec2c0\n#ciberseguridad"
+}

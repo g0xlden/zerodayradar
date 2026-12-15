@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-277fcc96c34930befff191c0",
+  "title": "Microsoft advirtió sobre fallos de rendimiento y bloqueos en equipos carentes de un módulo de seguridad compatible tras actualizaciones recientes.",
+  "summary": "Los sistemas operativos que operan sin el hardware de seguridad requerido experimentan un alto consumo de CPU y bloqueos tras recibir los paquetes de actualizaciones. La empresa fabricante ha comunicado medidas provisionales y recomendaciones para mitigar estas incidencias técnicas.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates/"
+    }
+  ],
+  "body": "La compañía tecnológica Microsoft emitió una alerta tras detectar problemas de rendimiento, retrasos en el inicio e interrupciones en las aplicaciones en equipos que no cuentan con un Módulo de Plataforma Segura versión 2.0. Esta situación afecta principalmente a entornos de infraestructura de escritorio virtual y a dispositivos configurados con alternativas de terceros que carecen del componente de hardware obligatorio establecido para el funcionamiento del sistema operativo.\n\nEl problema se manifiesta con un uso elevado del procesador por parte de procesos del sistema y fallos recurrentes en registros específicos tras aplicar las actualizaciones de seguridad más recientes. La relevancia de este inconveniente radica en que dificulta la operatividad diaria de los usuarios afectados y compromete la estabilidad general de los equipos que no cumplen con los estándares de seguridad exigidos por el fabricante.\n\nPara contrarrestar estos efectos, la fuente oficial indicó medidas defensivas temporales que incluyen habilitar el componente de seguridad requerido en los equipos que lo soporten. Asimismo, los administradores de sistemas pueden recurrir a la característica de reversión de problemas conocidos mediante la configuración de políticas de grupo específicas y el posterior reinicio de los dispositivos.\n\nEn la región latinoamericana, el uso extendido de productos de la marca Microsoft y las plataformas de la familia Windows convierte este tipo de incidencias operativas en un asunto de interés para los administradores de sistemas locales y las empresas que gestionan infraestructuras tecnológicas corporativas, aunque la fuente no especifica volúmenes de afectación geográfica concreta.",
+  "x_text": "NOTICIA | Microsoft advirtió sobre fallos de rendimiento y bloqueos en equipos carentes de un módulo de seguridad compatible tras actualizaciones recientes.\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-277fcc96c34930befff191c0/?utm_source=x&utm_medium=social&utm_campaign=noticia-277fcc96c34930befff191c0\n#ciberseguridad"
+}

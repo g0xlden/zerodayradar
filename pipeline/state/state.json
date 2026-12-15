@@ -320,9 +320,43 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-14"
+    },
+    "noticia-c157087e4efda944e37ec2c0": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-277fcc96c34930befff191c0": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-f2f5b571ce12891dfe0a520f": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se generaron los resúmenes de 2 noticias (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Woolworths sufre pérdidas millonarias y filtración de datos tras sufrir dos ciberataques\n\nLa cadena de supermercados Woolworths informó pérdidas por 180 millones de dólares en ventas tras un ciberataque que paralizó su plataforma digital. Además, se confirmó una filtración previa que expuso la información personal de millones de usuarios en Australia.",
+      "draft": "noticia-c157087e4efda944e37ec2c0",
+      "draft_day": "2026-12-15",
+      "kev": false
+    },
+    {
+      "text": "Microsoft advirtió sobre fallos de rendimiento y bloqueos en equipos carentes de un módulo de seguridad compatible tras actualizaciones recientes.\n\nLos sistemas operativos que operan sin el hardware de seguridad requerido experimentan un alto consumo de CPU y bloqueos tras recibir los paquetes de actualizaciones. La empresa fabricante ha comunicado medidas provisionales y recomendaciones para mitigar estas incidencias técnicas.",
+      "draft": "noticia-277fcc96c34930befff191c0",
+      "draft_day": "2026-12-15",
+      "kev": false
+    },
+    {
+      "text": "Microsoft lanza parches de emergencia para solucionar fallos de inicio en sistemas Windows\n\nMicrosoft implementa actualizaciones automáticas de emergencia para corregir errores de inicio en entornos empresariales. El problema afecta exclusivamente a dispositivos con versiones específicas de Windows 11 y Windows Server que utilizan tecnología de parches en caliente.",
+      "draft": "noticia-f2f5b571ce12891dfe0a520f",
+      "draft_day": "2026-12-15",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-01": {
@@ -469,11 +503,11 @@
       "Spamhaus DROP IPv4": 1756,
       "Spamhaus DROP IPv6": 90,
       "OpenPhish": 300,
-      "PhishTank": 41809,
-      "CERT Polonia": 131448,
+      "PhishTank": 41721,
+      "CERT Polonia": 131380,
       "Emerging Threats": 1777,
       "CINS": 15000,
-      "Tor exit nodes": 1354
+      "Tor exit nodes": 1362
     }
   },
   "last_update": "2026-12-10",
