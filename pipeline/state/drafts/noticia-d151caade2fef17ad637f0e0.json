@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-d151caade2fef17ad637f0e0",
+  "title": "Allstate sufre interrupciones de servicio atribuidas a ciberataques impulsados por inteligencia artificial",
+  "summary": "La aseguradora estadounidense Allstate experimentó interrupciones operativas tras detectar actividad sospechosa y desconectar aplicaciones de forma preventiva. La empresa activó protocolos de respuesta y aseguró que cubrirá pérdidas de los clientes afectados sin aplicar cargos por demora.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/"
+    }
+  ],
+  "body": "La corporación aseguradora Allstate informó que las interrupciones en sus servicios, iniciadas a mediados de noviembre, fueron provocadas por ciberataques impulsados por inteligencia artificial. Tras detectar anomalías en su infraestructura tecnológica el dieciocho de noviembre, la compañía decidió aislar diversas aplicaciones y suspender el acceso a ciertos sistemas como medida de contención preventiva.\n\nEstas acciones de seguridad generaron interrupciones temporales en la atención al cliente, el soporte a agentes y las funciones de ventas, afectando las operaciones habituales. Para mitigar los inconvenientes, la institución implementó planes de contingencia orientados a la gestión de siniestros, la asistencia vial y la continuidad de los servicios de protección.\n\nLa organización notificó el suceso a las autoridades policiales y reguladoras correspondientes, mientras mantiene una investigación en curso con el apoyo de especialistas externos en informática forense. Asimismo, la firma prometió proteger a los usuarios frente a pérdidas derivadas de estas fallas operativas, garantizando que no perderán su cobertura ni se les cobrarán recargos por retraso.\n\nHasta el momento, la entidad no ha especificado si los atacantes lograron sustraer información confidencial ni ha atribuido la responsabilidad a ningún grupo en particular. Aunque la mayor parte del soporte al cliente fue restablecida, algunas plataformas digitales permanecen fuera de servicio mientras continúan las labores de verificación.\n\nEste episodio se suma a una serie de incidentes similares reportados recientemente en el sector asegurador de Estados Unidos, donde otras grandes compañías también se han visto obligadas a desconectar portales digitales y sistemas operativos tras detectar brechas de seguridad en sus redes.",
+  "x_text": "NOTICIA | Allstate sufre interrupciones de servicio atribuidas a ciberataques impulsados por inteligencia artificial\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-d151caade2fef17ad637f0e0/?utm_source=x&utm_medium=social&utm_campaign=noticia-d151caade2fef17ad637f0e0\n#ciberseguridad"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-acb43ccfffaa77ffee401609",
+  "title": "Grupos de ransomware explotan vulnerabilidad de autenticación en VMware Tools",
+  "summary": "La agencia de ciberseguridad de Estados Unidos advirtió que grupos de ransomware están aprovechando activamente una falla de autenticación en VMware Tools. Este problema afecta la confidencialidad y la integridad de las máquinas virtuales bajo ciertas condiciones de acceso.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/"
+    }
+  ],
+  "body": "La Agencia de Ciberseguridad e Infraestructura de Estados Unidos ha emitido una alerta sobre la explotación activa de una vulnerabilidad de omisión de autenticación en VMware Tools. Esta falla, identificada técnicamente y ubicada en el módulo vgauth, requiere que los atacantes posean acceso previo con privilegios de root en el host ESXi para poder ser utilizada. Cuando se materializa este fallo, se comprometen tanto la confidencialidad como la integridad de las máquinas virtuales alojadas.\n\nEl problema afecta a las organizaciones que utilizan infraestructuras de virtualización empresarial de VMware, poniendo en riesgo sistemas corporativos que almacenan información sensible. Grupos de ciberespionaje previamente han vinculado esta falla con ataques dirigidos para escalar privilegios y extraer documentos confidenciales mediante el encadenamiento con otras vulnerabilidades. La inclusión de este fallo en el catálogo de vulnerabilidades explotadas refleja la gravedad del riesgo para las redes empresariales y gubernamentales.\n\nPara hacer frente a esta amenaza, la fuente oficial indica que se deben aplicar las mitigaciones proporcionadas por el proveedor siguiendo las instrucciones específicas. Asimismo, se aconseja cumplir con las directrices aplicables para servicios en la nube o descontinuar el uso del producto en caso de que no existan mitigaciones disponibles para los sistemas afectados.\n\nLas soluciones de virtualización de VMware y sus componentes de administración centralizada, como vCenter y ESXi, son ampliamente utilizados por corporaciones y entidades gubernamentales en toda Latinoamérica para gestionar centros de datos críticos. La relevancia de estas tecnologías en la región radica en que una brecha en estos componentes puede facilitar el acceso no autorizado a múltiples servidores corporativos y bases de datos sensibles, lo que incrementa la exposición regional a campañas de ransomware y espionaje cibernético.",
+  "x_text": "NOTICIA | Grupos de ransomware explotan vulnerabilidad de autenticación en VMware Tools\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-acb43ccfffaa77ffee401609/?utm_source=x&utm_medium=social&utm_campaign=noticia-acb43ccfffaa77ffee401609\n#ciberseguridad"
+}

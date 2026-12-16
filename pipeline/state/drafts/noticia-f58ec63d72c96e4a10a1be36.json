@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-f58ec63d72c96e4a10a1be36",
+  "title": "Microsoft soluciona problemas de inicio de sesión en Windows Hello provocados por actualizaciones de diciembre",
+  "summary": "Microsoft resolvió una falla que impedía el acceso mediante Windows Hello tras aplicar las actualizaciones de seguridad de diciembre de 2026. El inconveniente afectó a equipos con Windows 11 administrados mediante Intune y políticas específicas de seguridad mejorada. La compañía implementó una solución a través de la función Known Issue Rollback.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/"
+    }
+  ],
+  "body": "Microsoft solucionó un problema conocido que generaba fallas en el inicio de sesión a través de Windows Hello tras la instalación de las actualizaciones de seguridad de diciembre de 2026. El fallo provocaba que los usuarios no pudieran autenticarse mediante reconocimiento facial, huella dactilar o código PIN en ciertos dispositivos con soporte biométrico.\n\nEsta situación afectó específicamente a los usuarios de dispositivos con Windows 11 administrados a través de Microsoft Intune que tenían habilitada la política EnableESSwithSupportedPeripherals. La causa raíz fue identificada en una modificación reciente aplicada a los requerimientos de la función de seguridad mejorada de inicio de sesión de Windows.\n\nEl problema tiene importancia debido a que interrumpió el acceso cotidiano de los usuarios en entornos empresariales y administrativos que dependen de la autenticación biométrica y de los mecanismos centralizados de control. La falla generó interrupciones operativas en los sistemas configurados bajo las directrices afectadas de administración de flotas informáticas.\n\nComo medida defensiva y de mitigación, la fuente oficial indica que los afectados pueden utilizar la función Known Issue Rollback para revertir el impacto del paquete defectuoso. La compañía habilitó guías e información detallada en su sitio de soporte y en el panel de estado de versiones para la correcta implementación de las políticas de grupo necesarias.\n\nLa presencia global de los productos de Microsoft y de su sistema operativo Windows en América Latina implica que las organizaciones y administradores de tecnología en la región que utilizan herramientas de gestión centralizada como Intune debieron prestar atención a estas directrices de mitigación. Los entornos corporativos latinoamericanos que operan con configuraciones similares de seguridad mejorada dependen de estos mecanismos de reversión para mantener la continuidad operativa ante fallas en los paquetes mensuales.\n\nLa empresa comunicó que se encuentra revisando sus procedimientos internos de actualización para determinar por qué esta falla en la funcionalidad de autenticación no fue detectada durante las fases previas de prueba. Adicionalmente, durante las últimas semanas se han desplegado otras correcciones de emergencia para atender problemas relacionados con Bluetooth y fallas de arranque en sistemas empresariales.",
+  "x_text": "NOTICIA | Microsoft soluciona problemas de inicio de sesión en Windows Hello provocados por actualizaciones de diciembre\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-f58ec63d72c96e4a10a1be36/?utm_source=x&utm_medium=social&utm_campaign=noticia-f58ec63d72c96e4a10a1be36\n#ciberseguridad"
+}
