@@ -343,40 +343,21 @@
     },
     "noticia-f58ec63d72c96e4a10a1be36": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-16"
     },
     "noticia-d151caade2fef17ad637f0e0": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-16"
     },
     "noticia-acb43ccfffaa77ffee401609": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-16"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Microsoft soluciona problemas de inicio de sesión en Windows Hello provocados por actualizaciones de diciembre\n\nMicrosoft resolvió una falla que impedía el acceso mediante Windows Hello tras aplicar las actualizaciones de seguridad de diciembre de 2026. El inconveniente afectó a equipos con Windows 11 administrados mediante Intune y políticas específicas de seguridad mejorada. La compañía implementó una solución a través de la función Known Issue Rollback.",
-      "draft": "noticia-f58ec63d72c96e4a10a1be36",
-      "draft_day": "2026-12-16",
-      "kev": false
-    },
-    {
-      "text": "Allstate sufre interrupciones de servicio atribuidas a ciberataques impulsados por inteligencia artificial\n\nLa aseguradora estadounidense Allstate experimentó interrupciones operativas tras detectar actividad sospechosa y desconectar aplicaciones de forma preventiva. La empresa activó protocolos de respuesta y aseguró que cubrirá pérdidas de los clientes afectados sin aplicar cargos por demora.",
-      "draft": "noticia-d151caade2fef17ad637f0e0",
-      "draft_day": "2026-12-16",
-      "kev": false
-    },
-    {
-      "text": "Grupos de ransomware explotan vulnerabilidad de autenticación en VMware Tools\n\nLa agencia de ciberseguridad de Estados Unidos advirtió que grupos de ransomware están aprovechando activamente una falla de autenticación en VMware Tools. Este problema afecta la confidencialidad y la integridad de las máquinas virtuales bajo ciertas condiciones de acceso.",
-      "draft": "noticia-acb43ccfffaa77ffee401609",
-      "draft_day": "2026-12-16",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-02": {
@@ -554,6 +535,7 @@
     "2026-12-12": 3,
     "2026-12-13": 3,
     "2026-12-14": 3,
-    "2026-12-15": 3
+    "2026-12-15": 3,
+    "2026-12-16": 3
   }
 }
