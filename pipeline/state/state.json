@@ -358,40 +358,21 @@
     },
     "cve-2026-131524": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-16"
     },
     "cve-2026-135902": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-16"
     },
     "cve-2026-136767": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-16"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Alerta | Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software: CVE-2026-131524\n\nSecure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software: CVSS 10.0. En CISA KEV: se explota.",
-      "draft": "cve-2026-131524",
-      "draft_day": "2026-12-16",
-      "kev": true
-    },
-    {
-      "text": "Alerta | Tomcat: CVE-2026-135902\n\nTomcat: CVSS 9.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-135902",
-      "draft_day": "2026-12-16",
-      "kev": false
-    },
-    {
-      "text": "Alerta | Tomcat: CVE-2026-136767\n\nTomcat: CVSS 9.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-136767",
-      "draft_day": "2026-12-16",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-02": {
@@ -555,7 +536,8 @@
     "2026-12-10": 3,
     "2026-12-11": 3,
     "2026-12-12": 3,
-    "2026-12-15": 1
+    "2026-12-15": 1,
+    "2026-12-16": 3
   },
   "daily_news_deliveries": {
     "2026-12-04": 3,
