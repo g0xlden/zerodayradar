@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-a6e45c30f29014203a9ae9c6",
+  "title": "Grupo de ciberespionaje apunta a sectores estratégicos del Golfo mediante campañas de suplantación de identidad",
+  "summary": "Investigadores de ciberseguridad revelaron las operaciones de un grupo de ciberespionaje conocido como TA393. La red ejecuta ataques de suplantación de identidad y robo de credenciales dirigidos a entidades gubernamentales y energéticas.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html"
+    }
+  ],
+  "body": "Especialistas en seguridad informática han dado a conocer las operaciones de un colectivo de amenazas enfocado en el ciberespionaje, denominado TA393. Este grupo concentra sus acciones en organizaciones de los sectores gubernamental, energético y de inversión, además de firmas de consultoría y bufetes jurídicos que colaboran con ellas.\n\nLas indagaciones indican que los atacantes emplean campañas de bajo volumen y alta precisión para robar credenciales de acceso. La fuente no especifica la existencia de mitigaciones o parches técnicos para contrarrestar estas operaciones específicas.\n\nEste tipo de campañas resulta relevante porque busca comprometer cuentas de correo electrónico para sustraer comunicaciones, contactos y archivos adjuntos sin necesidad de instalar programas maliciosos en los dispositivos de las víctimas. Los operadores utilizan señuelos temáticos relacionados con geopolítica, conferencias y servicios digitales, simulando ser marcas y entidades reconocidas para ganar la confianza de los objetivos.\n\nPara lograr sus cometidos, los atacantes se valen de técnicas sofisticadas que incluyen la suplantación de servicios de autenticación y páginas fraudulentas para la captura de credenciales en tiempo real. Asimismo, las fuentes señalan que el grupo mantiene operaciones coordinadas para vulnerar cuentas en diversas plataformas tecnológicas.\n\nEn cuanto a su relevancia en América Latina, las herramientas y metodologías empleadas por estos atacantes suelen involucrar servicios y plataformas globales de uso común en la región, como soluciones corporativas y de autenticación de Microsoft, aunque la fuente original no confirma que se hayan registrado incidentes locales específicos derivados de esta campaña en particular.",
+  "x_text": "NOTICIA | Grupo de ciberespionaje apunta a sectores estratégicos del Golfo mediante campañas de suplantación de identidad\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-a6e45c30f29014203a9ae9c6/?utm_source=x&utm_medium=social&utm_campaign=noticia-a6e45c30f29014203a9ae9c6\n#ciberseguridad"
+}

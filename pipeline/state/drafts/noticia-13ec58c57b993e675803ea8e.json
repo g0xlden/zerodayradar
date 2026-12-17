@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-13ec58c57b993e675803ea8e",
+  "title": "La Fundación PHP anuncia una actualización de seguridad crítica para diciembre de 2026",
+  "summary": "Los responsables del lenguaje PHP emitieron una advertencia sobre un parche crítico programado para el 17 de diciembre de 2026. La medida busca solucionar fallas que impactan a todas las versiones activas, aunque requieren configuraciones específicas.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html"
+    }
+  ],
+  "body": "Los encargados del mantenimiento del lenguaje de programación PHP publicaron un aviso oficial para informar sobre la llegada de una actualización de seguridad calificada como crítica. Dicho despliegue se encuentra programado para llevarse a cabo el 17 de diciembre de 2026, en un horario comprendido entre las 14:00 y las 14:30 en horario universal coordinado.\n\nEsta intervención forma parte del ciclo habitual de actualizaciones del lenguaje cada cuatro semanas y está diseñada para corregir vulnerabilidades que impactan a todas las versiones con soporte vigente. No obstante, la organización aclaró que los problemas catalogados con la máxima gravedad necesitan configuraciones fuera de lo común o configuraciones que no vienen activadas de forma predeterminada en los entornos.\n\nEl anuncio se produce semanas después de que se divulgaran correcciones para diversas vulnerabilidades que permitían la ejecución remota de código en implementaciones afectadas. Entre los problemas previos figuraban fallos relacionados con el procesamiento de la progresión de cargas en sesiones y vulnerabilidades de contrabando de peticiones que aprovechaban la reutilización de conexiones de backend para procesar solicitudes no autorizadas.\n\nAnte este panorama, la fuente oficial aconseja a los administradores de sistemas y desarrolladores que preparen sus entornos para realizar las actualizaciones de manera oportuna en cuanto las nuevas versiones estén disponibles para su descarga.",
+  "x_text": "NOTICIA | La Fundación PHP anuncia una actualización de seguridad crítica para diciembre de 2026\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-13ec58c57b993e675803ea8e/?utm_source=x&utm_medium=social&utm_campaign=noticia-13ec58c57b993e675803ea8e\n#ciberseguridad"
+}

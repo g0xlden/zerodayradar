@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-e49371dcb3dae8baca5b52ca",
+  "title": "Nuevo programa malicioso para Android utiliza más de un centenar de exploits para obtener acceso total al sistema",
+  "summary": "Una falsa plataforma de inversión distribuye amenazas informáticas capaces de comprometer dispositivos móviles mediante técnicas de ingeniería social. Los atacantes buscan el control de los equipos para sustraer fondos y datos sensibles.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+    }
+  ],
+  "body": "Un grupo malicioso ha comenzado a propagar una amenaza para dispositivos Android denominada GhostBroker, la cual viene empaquetada con más de un centenar de perfiles de exploits orientados a vulnerar diversos modelos de teléfonos y versiones de firmware. Esta amenaza forma parte de un esquema de estafas sentimentales ligado a una falsa plataforma de inversión conocida como AuroraEx, donde los operadores se ganan la confianza de las víctimas para impulsarlas a depositar activos digitales que posteriormente no pueden retirar.\n\nEl programa malicioso logra su cometido aprovechando vulnerabilidades de escalada de privilegios locales para obtener acceso de superusuario, el cual mantiene activo hasta que se reinicia el equipo. Una vez que consigue este control administrativo, la amenaza habilita de forma automática servicios de accesibilidad, privilegios de administración y funciones de captura de pantalla sin requerir la autorización del usuario, permitiendo la transmisión en vivo y el control remoto del dispositivo.\n\nEste problema afecta principalmente a usuarios que son engañados mediante tácticas de manipulación social para instalar aplicaciones fuera de las tiendas oficiales, ya que el componente malicioso no se distribuye a través de los canales legítimos. La campaña inició afectando a usuarios de habla china antes de extenderse hacia mercados occidentales, operando bajo un modelo de acceso exclusivo por invitación.\n\nEn cuanto a la relevancia regional, la presencia de sistemas operativos Android en Latinoamérica convierte a los usuarios de la región en un sector que frecuentemente enfrenta riesgos asociados a la instalación de aplicaciones no verificadas y a estafas financieras digitales similares.\n\nPara minimizar los riesgos asociados a estas amenazas, la fuente recomienda evitar la instalación de aplicaciones provenientes de fuentes no oficiales y verificar cuidadosamente la confiabilidad de los desarrolladores antes de proceder con cualquier descarga externa.",
+  "x_text": "NOTICIA | Nuevo programa malicioso para Android utiliza más de un centenar de exploits para obtener acceso total al sistema\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-e49371dcb3dae8baca5b52ca/?utm_source=x&utm_medium=social&utm_campaign=noticia-e49371dcb3dae8baca5b52ca\n#ciberseguridad"
+}

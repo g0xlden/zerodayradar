@@ -370,21 +370,75 @@
       "format": "alerta",
       "status": "pending",
       "sent_on": "2026-12-16"
+    },
+    "cve-2026-136989": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-94232": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-118580": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "noticia-e49371dcb3dae8baca5b52ca": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-13ec58c57b993e675803ea8e": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-a6e45c30f29014203a9ae9c6": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se generó el resumen de una noticia (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Alerta | Tomcat: CVE-2026-136989\n\nTomcat: CVSS 9.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-136989",
+      "draft_day": "2026-12-17",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Tomcat: CVE-2026-94232\n\nTomcat: CVSS 9.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-94232",
+      "draft_day": "2026-12-17",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Tomcat: CVE-2026-118580\n\nTomcat: CVSS 9.1. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-118580",
+      "draft_day": "2026-12-17",
+      "kev": false
+    },
+    {
+      "text": "Nuevo programa malicioso para Android utiliza más de un centenar de exploits para obtener acceso total al sistema\n\nUna falsa plataforma de inversión distribuye amenazas informáticas capaces de comprometer dispositivos móviles mediante técnicas de ingeniería social. Los atacantes buscan el control de los equipos para sustraer fondos y datos sensibles.",
+      "draft": "noticia-e49371dcb3dae8baca5b52ca",
+      "draft_day": "2026-12-17",
+      "kev": false
+    },
+    {
+      "text": "La Fundación PHP anuncia una actualización de seguridad crítica para diciembre de 2026\n\nLos responsables del lenguaje PHP emitieron una advertencia sobre un parche crítico programado para el 17 de diciembre de 2026. La medida busca solucionar fallas que impactan a todas las versiones activas, aunque requieren configuraciones específicas.",
+      "draft": "noticia-13ec58c57b993e675803ea8e",
+      "draft_day": "2026-12-17",
+      "kev": false
+    },
+    {
+      "text": "Grupo de ciberespionaje apunta a sectores estratégicos del Golfo mediante campañas de suplantación de identidad\n\nInvestigadores de ciberseguridad revelaron las operaciones de un grupo de ciberespionaje conocido como TA393. La red ejecuta ataques de suplantación de identidad y robo de credenciales dirigidos a entidades gubernamentales y energéticas.",
+      "draft": "noticia-a6e45c30f29014203a9ae9c6",
+      "draft_day": "2026-12-17",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-02": {
-      "Spamhaus DROP IPv4": 1758,
-      "Spamhaus DROP IPv6": 90,
-      "OpenPhish": 300,
-      "PhishTank": 42001,
-      "CERT Polonia": 128084,
-      "Emerging Threats": 618,
-      "CINS": 15000,
-      "Tor exit nodes": 1277
-    },
     "2026-12-03": {
       "Spamhaus DROP IPv4": 1759,
       "Spamhaus DROP IPv6": 90,
@@ -524,6 +578,16 @@
       "Emerging Threats": 1785,
       "CINS": 15000,
       "Tor exit nodes": 1372
+    },
+    "2026-12-17": {
+      "Spamhaus DROP IPv4": 1753,
+      "Spamhaus DROP IPv6": 90,
+      "OpenPhish": 299,
+      "PhishTank": 41594,
+      "CERT Polonia": 132719,
+      "Emerging Threats": 1785,
+      "CINS": 15000,
+      "Tor exit nodes": 1378
     }
   },
   "last_update": "2026-12-10",
