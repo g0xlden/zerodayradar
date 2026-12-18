@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-45fe1c412d6498bc100c938c",
+  "title": "La Fundación Apache corrige 39 vulnerabilidades en Traffic Server, incluyendo fallos críticos",
+  "summary": "La Fundación Apache ha solucionado 39 fallos de seguridad en su servidor de caché de código abierto, Traffic Server. Entre las fallas corregidas se encuentran problemas de contrabando de solicitudes y omisión de reglas de acceso que alcanzaron la máxima puntuación de gravedad.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"
+    }
+  ],
+  "body": "La Fundación Software Apache ha publicado actualizaciones de seguridad para corregir un total de 39 vulnerabilidades en Apache Traffic Server, una herramienta de proxy de caché utilizada habitualmente en la gestión de contenidos web y redes de distribución. Los fallos más graves involucran mecanismos que permiten a atacantes introducir solicitudes ocultas sin verificar a través del proxy y la omisión de reglas de control de acceso basadas en direcciones IP en determinadas configuraciones.\n\nEstas vulnerabilidades afectan directamente a administradores de sitios web, proveedores de servicios y organizaciones que implementan este proxy inverso en su infraestructura digital. La importancia de la incidencia radica en que varios de los fallos alcanzaron la puntuación máxima de riesgo debido al potencial impacto sobre la integridad y seguridad del tráfico procesado, aunque hasta el momento no se han registrado informes sobre explotación activa de las fallas en entornos reales.\n\nPara mitigar estos riesgos, la fuente oficial indica que los usuarios de las ramas 9.x deben actualizar a la versión correspondiente más reciente, al igual que los administradores que operan en las versiones 10.1.x y 10.2.x, las cuales ya incorporan las correcciones necesarias. En aquellos despliegues donde la actualización inmediata no sea posible, se sugiere como medida defensiva temporal eliminar los complementos opcionales innecesarios y configurar los firewalls o pasarelas frontales para rechazar solicitudes con múltiples cabeceras de transferencia duplicadas.\n\nLa relevancia de Apache en el ecosistema tecnológico de América Latina es significativa, ya que diversas empresas y entidades gubernamentales de la región emplean tecnologías de código abierto de esta fundación para optimizar la entrega de contenidos digitales y asegurar sus arquitecturas web. Aunque el reporte técnico no detalla incidentes específicos ni confirma impactos locales en países latinoamericanos, la adopción generalizada de estas soluciones de infraestructura hace indispensable la revisión de los sistemas expuestos en la región.\n\nLa identificación de estas fallas y su posterior corrección forman parte del mantenimiento continuo del proyecto para blindar el manejo de protocolos HTTP ante técnicas avanzadas de manipulación de tráfico. Las autoridades de ciberseguridad han recomendado aplicar los parches oficiales con prontitud para prevenir posibles ataques futuros aprovechando las vulnerabilidades ahora resueltas.",
+  "x_text": "NOTICIA | La Fundación Apache corrige 39 vulnerabilidades en Traffic Server, incluyendo fallos críticos\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-45fe1c412d6498bc100c938c/?utm_source=x&utm_medium=social&utm_campaign=noticia-45fe1c412d6498bc100c938c\n#ciberseguridad"
+}

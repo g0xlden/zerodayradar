@@ -400,21 +400,75 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-17"
+    },
+    "cve-2026-133146": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-154269": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-146174": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "noticia-45fe1c412d6498bc100c938c": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-397dab330672dc330fbfe402": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-a7f4d78e53b2dc5d3ed3424d": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se generó el resumen de una noticia (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Alerta | PingAM: CVE-2026-133146\n\nPingAM: CVSS 9.5. En CISA KEV: se explota.",
+      "draft": "cve-2026-133146",
+      "draft_day": "2026-12-18",
+      "kev": true
+    },
+    {
+      "text": "Alerta | Core: CVE-2026-154269\n\nCore: CVSS 5.3. En CISA KEV: se explota.",
+      "draft": "cve-2026-154269",
+      "draft_day": "2026-12-18",
+      "kev": true
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-146174\n\nLinux Kernel: CVSS 9.4. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-146174",
+      "draft_day": "2026-12-18",
+      "kev": false
+    },
+    {
+      "text": "La Fundación Apache corrige 39 vulnerabilidades en Traffic Server, incluyendo fallos críticos\n\nLa Fundación Apache ha solucionado 39 fallos de seguridad en su servidor de caché de código abierto, Traffic Server. Entre las fallas corregidas se encuentran problemas de contrabando de solicitudes y omisión de reglas de acceso que alcanzaron la máxima puntuación de gravedad.",
+      "draft": "noticia-45fe1c412d6498bc100c938c",
+      "draft_day": "2026-12-18",
+      "kev": false
+    },
+    {
+      "text": "SonicWall emite alerta urgente sobre falla crítica de omisión de autenticación en equipos SMA1000\n\nSonicWall advierte que atacantes están explotando una vulnerabilidad crítica de omisión de autenticación en la interfaz de gestión de ciertos dispositivos SMA1000. El fallo afecta a la consola de administración y permite tomar el control del sistema operativo si los servicios de red están accesibles.",
+      "draft": "noticia-397dab330672dc330fbfe402",
+      "draft_day": "2026-12-18",
+      "kev": false
+    },
+    {
+      "text": "CISA añade múltiples fallas de seguridad a su catálogo de explotaciones activas tras campañas asistidas por inteligencia artificial\n\nLas autoridades de ciberseguridad han incorporado numerosas vulnerabilidades críticas a su catálogo de explotaciones activas, abarcando plataformas de gestión de identidades, pasarelas de correo y componentes de software ampliamente utilizados.",
+      "draft": "noticia-a7f4d78e53b2dc5d3ed3424d",
+      "draft_day": "2026-12-18",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-03": {
-      "Spamhaus DROP IPv4": 1759,
-      "Spamhaus DROP IPv6": 90,
-      "OpenPhish": 300,
-      "PhishTank": 42015,
-      "CERT Polonia": 127146,
-      "Emerging Threats": 622,
-      "CINS": 15000,
-      "Tor exit nodes": 1282
-    },
     "2026-12-04": {
       "Spamhaus DROP IPv4": 1758,
       "Spamhaus DROP IPv6": 90,
@@ -554,6 +608,16 @@
       "Emerging Threats": 1790,
       "CINS": 15000,
       "Tor exit nodes": 1351
+    },
+    "2026-12-18": {
+      "Spamhaus DROP IPv4": 1763,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 300,
+      "PhishTank": 41516,
+      "CERT Polonia": 132347,
+      "Emerging Threats": 1790,
+      "CINS": 15000,
+      "Tor exit nodes": 1349
     }
   },
   "last_update": "2026-12-10",
