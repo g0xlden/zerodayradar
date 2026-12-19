@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-237f9ceaedca1265a4ba4012",
+  "title": "Investigadores demuestran una falla crítica en el núcleo de Linux accesible mediante una sola conexión TCP ordinaria",
+  "summary": "Una investigación reciente demuestra que una vulnerabilidad crítica en el código TCP del núcleo de Linux puede activarse a través de una conexión ordinaria, sin requerir configuraciones especiales. La falla afecta a sistemas sin parches que aceptan conexiones IPv4 entrantes y cuenta con una calificación de gravedad muy alta.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+    }
+  ],
+  "body": "Un investigador de seguridad demostró mediante una prueba de laboratorio que una vulnerabilidad crítica en el núcleo de Linux puede ser alcanzada a través de una conexión TCP estándar, descartando la creencia de que desactivar características avanzadas como Multipath TCP ofrecía protección total. El problema radica en un error de gestión de memoria durante el establecimiento de conexiones IPv4, donde las opciones de IP se manejan de manera inadecuada, permitiendo que un núcleo lea memoria ya liberada cuando se producen retransmisiones específicas. Esta condición de carrera ha estado presente desde versiones antiguas del núcleo, lo que expone a una gran cantidad de sistemas que aceptan tráfico de red entrante.\n\nLa relevancia de este problema radica en su gravedad técnica, valorada con la puntuación máxima en las escalas estándar de vulnerabilidades, y en el hecho de que sistemas previamente considerados seguros por no utilizar ciertas extensiones de red siguen expuestos. Aunque la demostración utilizó un entorno modificado y no representa necesariamente un ataque práctico en condiciones reales, la magnitud del riesgo subraya la urgencia de atender las advertencias emitidas por los desarrolladores y las principales distribuciones de la industria.\n\nPara América Latina y el resto de la región, la infraestructura tecnológica basada en distribuciones de Linux que ejecutan servidores y servicios web enfrenta el mismo riesgo potencial si los administradores no aplican las actualizaciones correspondientes. Dado que muchos sistemas empresariales y de nube en la región dependen de este ecosistema operativo, la falta de mitigación en los servidores expuestos podría facilitar escenarios de compromiso si los atacantes logran replicar las condiciones del fallo en entornos de producción.\n\nComo medidas defensivas, la fuente principal indica que la única solución definitiva consiste en actualizar el núcleo del sistema a las versiones corregidas liberadas por los desarrolladores y reiniciar los equipos afectados. En los casos donde el reinicio no sea posible de inmediato, algunos proveedores sugieren reglas de filtrado de red para bloquear paquetes IPv4 específicos con opciones de cabecera, aunque esta medida alternativa no ofrece una protección completa y puede interrumpir el tráfico legítimo.",
+  "x_text": "NOTICIA | Investigadores demuestran una falla crítica en el núcleo de Linux accesible mediante una sola conexión TCP ordinaria\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-237f9ceaedca1265a4ba4012/?utm_source=x&utm_medium=social&utm_campaign=noticia-237f9ceaedca1265a4ba4012\n#ciberseguridad"
+}

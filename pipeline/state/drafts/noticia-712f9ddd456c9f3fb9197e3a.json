@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-712f9ddd456c9f3fb9197e3a",
+  "title": "Agencia de ciberseguridad incluye fallas críticas de respaldo en su catálogo de explotación activa",
+  "summary": "La autoridad estadounidense incorporó dos fallas graves de seguridad que afectan a un complemento de respaldo para servidores Linux. Las vulnerabilidades están siendo aprovechadas en ataques reales y permiten la escalada local de privilegios.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html"
+    }
+  ],
+  "body": "La Agencia de Ciberseguridad e Infraestructura de Estados Unidos incorporó dos vulnerabilidades de alta gravedad a su catálogo de explotaciones conocidas, luego de recibir reportes sobre su uso activo en incidentes reales. Los fallos inciden directamente en un popular complemento de respaldo diseñado para paneles de control de alojamiento web en sistemas operativos Linux anteriores a la versión de compilación correspondiente.\n\nEl primer problema de seguridad se relaciona con un fallo de autorización incorrecta en el componente de recolección de registros del sistema, lo que podría facilitar una elevación de privilegios a nivel local. La segunda deficiencia consiste en una vulnerabilidad de inyección de comandos en el sistema operativo, permitiendo un vector similar para obtener permisos elevados de forma no autorizada dentro del servidor afectado.\n\nLa importancia de este escenario radica en que estas fallas ya están siendo utilizadas por actores maliciosos en entornos reales, según confirmaron previamente organismos internacionales de ciberseguridad. Aunque por el momento no se han divulgado pormenores técnicos sobre la autoría de las ofensivas ni sobre los métodos exactos de intrusión, la acumulación de múltiples fallos en el mismo producto durante los últimos meses incrementa el riesgo para los administradores de sistemas.\n\nComo medidas defensivas, la fuente indica que los usuarios que ejecutan una versión posterior deben regresar a la versión anterior para aplicar el parche correctivo liberado recientemente. Asimismo, las agencias gubernamentales correspondientes han recibido la recomendación de implementar las actualizaciones necesarias dentro de los plazos establecidos según las normativas de gestión de riesgos vigentes.\n\nAdicionalmente, el fabricante del software ha emitido nuevas correcciones para abordar otros problemas de seguridad adicionales detectados en el mismo componente, los cuales también abarcan riesgos de escalada de privilegios y divulgación de información. Las autoridades recomiendan actualizar tanto el agente de protección como la plataforma central antes de instalar los nuevos parches disponibles para garantizar la integridad de los servidores.",
+  "x_text": "NOTICIA | Agencia de ciberseguridad incluye fallas críticas de respaldo en su catálogo de explotación activa\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-712f9ddd456c9f3fb9197e3a/?utm_source=x&utm_medium=social&utm_campaign=noticia-712f9ddd456c9f3fb9197e3a\n#ciberseguridad"
+}
