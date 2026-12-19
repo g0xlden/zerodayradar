@@ -433,70 +433,36 @@
     },
     "cve-2026-152070": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-19"
     },
     "cve-2026-149557": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-19"
     },
     "cve-2026-149558": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-19"
     },
     "noticia-237f9ceaedca1265a4ba4012": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-19"
     },
     "noticia-492f9b46b46e28d3ce7da650": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-19"
     },
     "noticia-712f9ddd456c9f3fb9197e3a": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-19"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Alerta | Acronis Backup: CVE-2026-152070\n\nAcronis Backup: CVSS 8.8. En CISA KEV: se explota.",
-      "draft": "cve-2026-152070",
-      "draft_day": "2026-12-19",
-      "kev": true
-    },
-    {
-      "text": "Alerta | VMware: CVE-2026-149557\n\nVMware: CVSS 9.3. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-149557",
-      "draft_day": "2026-12-19",
-      "kev": false
-    },
-    {
-      "text": "Alerta | VMware: CVE-2026-149558\n\nVMware: CVSS 9.3. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-149558",
-      "draft_day": "2026-12-19",
-      "kev": false
-    },
-    {
-      "text": "Investigadores demuestran una falla crítica en el núcleo de Linux accesible mediante una sola conexión TCP ordinaria\n\nUna investigación reciente demuestra que una vulnerabilidad crítica en el código TCP del núcleo de Linux puede activarse a través de una conexión ordinaria, sin requerir configuraciones especiales. La falla afecta a sistemas sin parches que aceptan conexiones IPv4 entrantes y cuenta con una calificación de gravedad muy alta.",
-      "draft": "noticia-237f9ceaedca1265a4ba4012",
-      "draft_day": "2026-12-19",
-      "kev": false
-    },
-    {
-      "text": "Aplicaciones fraudulentas en la tienda de Apple suplantan a una herramienta de inteligencia artificial para robar cuentas de Facebook\n\nCinco aplicaciones falsas publicadas en la tienda oficial de Apple lograron evadir los controles de revisión para secuestrar sesiones de Facebook. Este ataque afecta a los usuarios que descargaron el software malicioso, permitiendo a los atacantes eludir la autenticación de dos factores.",
-      "draft": "noticia-492f9b46b46e28d3ce7da650",
-      "draft_day": "2026-12-19",
-      "kev": false
-    },
-    {
-      "text": "Agencia de ciberseguridad incluye fallas críticas de respaldo en su catálogo de explotación activa\n\nLa autoridad estadounidense incorporó dos fallas graves de seguridad que afectan a un complemento de respaldo para servidores Linux. Las vulnerabilidades están siendo aprovechadas en ataques reales y permiten la escalada local de privilegios.",
-      "draft": "noticia-712f9ddd456c9f3fb9197e3a",
-      "draft_day": "2026-12-19",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-05": {
@@ -662,7 +628,8 @@
     "2026-12-15": 1,
     "2026-12-16": 3,
     "2026-12-17": 3,
-    "2026-12-18": 3
+    "2026-12-18": 3,
+    "2026-12-19": 3
   },
   "daily_news_deliveries": {
     "2026-12-05": 3,
@@ -678,6 +645,7 @@
     "2026-12-15": 3,
     "2026-12-16": 3,
     "2026-12-17": 3,
-    "2026-12-18": 3
+    "2026-12-18": 3,
+    "2026-12-19": 3
   }
 }
