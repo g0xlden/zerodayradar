@@ -463,50 +463,26 @@
     },
     "radar-2026-s51": {
       "format": "radar",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-20"
     },
     "noticia-69409391dcca332bda7678e8": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-20"
     },
     "noticia-6ef2aa8a40362a04aa78e2d5": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-20"
     },
     "noticia-d457d4f47937b0f77f3135b8": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-20"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Radar semanal | 13/12 al 19/12/2026\n\n37 CVEs nuevas en CISA KEV.",
-      "draft": "radar-2026-s51",
-      "draft_day": "2026-12-20",
-      "kev": true
-    },
-    {
-      "text": "Ciberdelincuentes utilizan falsas soluciones en reportes de errores de GitHub para propagar software malicioso\n\nAtacantes aprovechan reportes de errores en repositorios de GitHub para engañar a los desarrolladores con supuestas soluciones técnicas. Estas respuestas fraudulentas inducen a ejecutar un comando en PowerShell que descarga un programa malicioso.",
-      "draft": "noticia-69409391dcca332bda7678e8",
-      "draft_day": "2026-12-20",
-      "kev": false
-    },
-    {
-      "text": "Konami sufre filtración de datos en su tienda oficial que afecta a más de dos millones de cuentas\n\nLa empresa de videojuegos Konami informó sobre un acceso no autorizado a su tienda digital en línea. El incidente comprometió información de registro de clientes recopilada desde 2003, aunque no se expusieron contraseñas ni datos bancarios.",
-      "draft": "noticia-6ef2aa8a40362a04aa78e2d5",
-      "draft_day": "2026-12-20",
-      "kev": false
-    },
-    {
-      "text": "Una filtración de datos en Quest Diagnostics compromete la información personal y médica de millones de pacientes\n\nUna reconocida empresa de laboratorios clínicos confirmó que un acceso no autorizado a su plataforma en línea expuso registros de millones de personas. El incidente afectó a pacientes cuyos datos personales, médicos y de seguros quedaron al descubierto. Las autoridades pertinentes ya fueron notificadas sobre el suceso.",
-      "draft": "noticia-d457d4f47937b0f77f3135b8",
-      "draft_day": "2026-12-20",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-06": {
@@ -688,6 +664,7 @@
     "2026-12-16": 3,
     "2026-12-17": 3,
     "2026-12-18": 3,
-    "2026-12-19": 3
+    "2026-12-19": 3,
+    "2026-12-20": 3
   }
 }
