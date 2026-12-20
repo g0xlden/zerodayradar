@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-6ef2aa8a40362a04aa78e2d5",
+  "title": "Konami sufre filtración de datos en su tienda oficial que afecta a más de dos millones de cuentas",
+  "summary": "La empresa de videojuegos Konami informó sobre un acceso no autorizado a su tienda digital en línea. El incidente comprometió información de registro de clientes recopilada desde 2003, aunque no se expusieron contraseñas ni datos bancarios.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/"
+    }
+  ],
+  "body": "La compañía japonesa de entretenimiento digital Konami reveló que piratas informáticos lograron ingresar a los sistemas que almacenan información de su tienda en línea, Konami Style. Este problema de seguridad afectó potencialmente registros de clientes que datan desde el año 2003 en adelante. El incidente abarca millones de registros de registro de clientes y de transacciones de envíos, además de la posible obtención de códigos de juegos digitales que ya habían sido comercializados.\n\nEl suceso afecta principalmente a los usuarios registrados en la tienda oficial de la marca en Japón. Entre los datos expuestos figuran nombres, fechas de nacimiento, números telefónicos, domicilios, correos electrónicos, historiales de compra e identificadores de inicio de sesión. No obstante, la organización confirmó que las contraseñas de los usuarios no formaban parte de la información filtrada y descartó que se hayan expuesto datos de tarjetas de crédito.\n\nEste acontecimiento es relevante debido a la magnitud de la empresa y al volumen de información personal comprometida, lo que se suma a incidentes similares reportados recientemente por otras grandes compañías de videojuegos en Japón. La filtración expone detalles de contacto y hábitos de compra de una base considerable de usuarios acumulada a lo largo de dos décadas, elevando la preocupación sobre la seguridad en plataformas de comercio electrónico del sector.\n\nComo medida defensiva inicial ante este acceso no autorizado, la firma bloqueó el ingreso de los atacantes a su red, suspendió el servicio afectado y puso en marcha tareas de mantenimiento de emergencia. Asimismo, la corporación inició una investigación interna y notificó lo sucedido a la comisión de protección de información personal en Japón, además de planificar la notificación individual a los afectados por correo electrónico.\n\nLa fuente oficial no indicó parches técnicos específicos ni mitigaciones avanzadas para los usuarios, pero aconsejó mantener la cautela ante posibles comunicaciones no solicitadas que puedan suplantar la identidad de la empresa o de sus servicios. Se recomendó específicamente evitar el acceso a enlaces proporcionados en dichos mensajes, abstenerse de responder y no revelar información personal.",
+  "x_text": "NOTICIA | Konami sufre filtración de datos en su tienda oficial que afecta a más de dos millones de cuentas\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-6ef2aa8a40362a04aa78e2d5/?utm_source=x&utm_medium=social&utm_campaign=noticia-6ef2aa8a40362a04aa78e2d5\n#ciberseguridad"
+}

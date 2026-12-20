@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-69409391dcca332bda7678e8",
+  "title": "Ciberdelincuentes utilizan falsas soluciones en reportes de errores de GitHub para propagar software malicioso",
+  "summary": "Atacantes aprovechan reportes de errores en repositorios de GitHub para engañar a los desarrolladores con supuestas soluciones técnicas. Estas respuestas fraudulentas inducen a ejecutar un comando en PowerShell que descarga un programa malicioso.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+    }
+  ],
+  "body": "Ciberdelincuentes están respondiendo a reportes de errores en múltiples proyectos de la plataforma GitHub con supuestas soluciones técnicas adaptadas a cada caso específico. Las réplicas fraudulentas simulan haber experimentado el mismo fallo y sugieren que el problema se solucionó con éxito, reutilizando cadenas de error y números de versión originales para parecer legítimas. Esta campaña maliciosa ha afectado a diversos proyectos de software, incluyendo herramientas de inteligencia artificial y aplicaciones de edición de audio.\n\nEl engaño consiste en convencer a los usuarios de abrir la consola PowerShell y ejecutar un comando de una sola línea que se ensambla mediante fragmentos para eludir filtros de seguridad. Este comando descarga y ejecuta en memoria un cargador cifrado que posteriormente obtiene un archivo ejecutable desde un servidor externo. En al menos uno de los casos registrados, el desarrollador que había reportado el error original siguió las instrucciones y ejecutó el comando malicioso en su equipo.\n\nEste tipo de amenazas afecta principalmente a desarrolladores de software, colaboradores de proyectos de código abierto y usuarios que buscan soluciones rápidas a fallos técnicos en sus herramientas de trabajo. La personalización de los mensajes sugiere que los atacantes podrían estar empleando inteligencia artificial para redactar respuestas coherentes y contextualizadas en cuestión de minutos, incluso traduciendo y adaptando registros técnicos en otros idiomas.\n\nLa fuente no indica parches ni mitigaciones desarrolladas por los proveedores de las plataformas afectadas, pero advierte sobre medidas defensivas específicas para los usuarios. Quienes hayan ejecutado el comando proveniente de estos comentarios sospechosos deben considerar su dispositivo como comprometido y proceder a rotar todas las credenciales y tokens de acceso utilizando un equipo que se encuentre completamente limpio.",
+  "x_text": "NOTICIA | Ciberdelincuentes utilizan falsas soluciones en reportes de errores de GitHub para propagar software malicioso\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-69409391dcca332bda7678e8/?utm_source=x&utm_medium=social&utm_campaign=noticia-69409391dcca332bda7678e8\n#ciberseguridad"
+}

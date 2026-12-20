@@ -1,0 +1,71 @@
+{
+  "slug": "radar-2026-s51",
+  "title": "Radar semanal | 13/12 al 19/12/2026",
+  "summary": "37 CVEs nuevas en CISA KEV.",
+  "format": "radar",
+  "cves": [
+    "CVE-2025-33021",
+    "CVE-2026-116373",
+    "CVE-2026-128897",
+    "CVE-2026-128899",
+    "CVE-2026-131524",
+    "CVE-2026-132058",
+    "CVE-2026-13403",
+    "CVE-2026-149353",
+    "CVE-2026-152461",
+    "CVE-2026-152979"
+  ],
+  "vendors": [
+    "Cisco"
+  ],
+  "severity": "critica",
+  "kev": true,
+  "sources": [
+    {
+      "name": "NVD: CVE-2025-33021",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-33021"
+    },
+    {
+      "name": "NVD: CVE-2026-116373",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116373"
+    },
+    {
+      "name": "NVD: CVE-2026-128897",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128897"
+    },
+    {
+      "name": "NVD: CVE-2026-128899",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128899"
+    },
+    {
+      "name": "NVD: CVE-2026-131524",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+    },
+    {
+      "name": "NVD: CVE-2026-132058",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132058"
+    },
+    {
+      "name": "NVD: CVE-2026-13403",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+    },
+    {
+      "name": "NVD: CVE-2026-149353",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149353"
+    },
+    {
+      "name": "NVD: CVE-2026-152461",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152461"
+    },
+    {
+      "name": "NVD: CVE-2026-152979",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152979"
+    },
+    {
+      "name": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "body": "37 CVEs nuevas en CISA KEV.\n\n## CVEs de la semana por CVSS\n\n- CVE-2025-33021, producto afectado (CVSS 10.0)\n- CVE-2026-116373, producto afectado (CVSS 10.0)\n- CVE-2026-128897, producto afectado (CVSS 10.0)\n- CVE-2026-128899, producto afectado (CVSS 10.0)\n- CVE-2026-131524, Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software (CVSS 10.0) · en CISA KEV\n- CVE-2026-132058, producto afectado (CVSS 10.0)\n- CVE-2026-13403, producto afectado (CVSS 10.0)\n- CVE-2026-149353, producto afectado (CVSS 10.0)\n- CVE-2026-152461, producto afectado (CVSS 10.0)\n- CVE-2026-152979, producto afectado (CVSS 10.0)\n\n## Indicadores agregados por fuente\n\n- CERT Polonia: 131158 registros (variación: +292)\n- CINS: 15000 registros (variación: +0)\n- Emerging Threats: 1821 registros (variación: +20)\n- OpenPhish: 300 registros (variación: +0)\n- PhishTank: 41352 registros (variación: -446)\n- Spamhaus DROP IPv4: 1763 registros (variación: +6)\n- Spamhaus DROP IPv6: 91 registros (variación: +1)\n- Tor exit nodes: 1350 registros (variación: +8)\n\nConsulten las definiciones de CVE, CVSS, KEV e IOC en el glosario.\n\n## Qué hacer\n\nPrioricen las actualizaciones de productos afectados.",
+  "x_text": "Radar semanal | 13 al 19 de diciembre de 2026\n\n37 CVEs nuevas en CISA KEV. Prioridad LATAM:\n- CVE-2026-131524, Cisco (10.0)\n\nTop 10 y qué hacer:\n\nhttps://g0xlden.github.io/zerodayradar/posts/radar-2026-s51/?utm_source=x&utm_medium=social&utm_campaign=radar-2026-s51\n#ZeroDayRadar #LATAM"
+}

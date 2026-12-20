@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-d457d4f47937b0f77f3135b8",
+  "title": "Una filtración de datos en Quest Diagnostics compromete la información personal y médica de millones de pacientes",
+  "summary": "Una reconocida empresa de laboratorios clínicos confirmó que un acceso no autorizado a su plataforma en línea expuso registros de millones de personas. El incidente afectó a pacientes cuyos datos personales, médicos y de seguros quedaron al descubierto. Las autoridades pertinentes ya fueron notificadas sobre el suceso.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/"
+    }
+  ],
+  "body": "La compañía estadounidense de laboratorios clínicos Quest Diagnostics confirmó que una filtración de datos informada previamente afectó a millones de personas. El incidente consistió en el acceso no autorizado a uno de sus sistemas en línea utilizado por proveedores de salud para gestionar servicios de laboratorio y consultar resultados médicos.\n\nLa brecha de seguridad expuso información confidencial de aproximadamente 2,45 millones de pacientes. Entre los datos comprometidos se encuentran nombres, fechas de nacimiento, información de contacto, números de seguridad social, códigos de diagnóstico, resultados de pruebas clínicas y detalles de seguros de salud.\n\nEste acontecimiento es relevante debido al gran volumen de personas afectadas y a la sensibilidad de la información expuesta. La exposición de registros médicos y números de seguridad social incrementa los riesgos asociados con la suplantación de identidad y el fraude financiero para los ciudadanos afectados.\n\nComo medidas defensivas y de mitigación indicadas por la fuente, la empresa comenzó a enviar notificaciones directas por correo postal a los individuos afectados, conforme a la legislación aplicable. Asimismo, se informó a los reguladores y se coordinó la provisión de servicios gratuitos de monitoreo de identidad para las personas cuyos datos fueron vulnerados.",
+  "x_text": "NOTICIA | Una filtración de datos en Quest Diagnostics compromete la información personal y médica de millones de pacientes\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-d457d4f47937b0f77f3135b8/?utm_source=x&utm_medium=social&utm_campaign=noticia-d457d4f47937b0f77f3135b8\n#ciberseguridad"
+}
