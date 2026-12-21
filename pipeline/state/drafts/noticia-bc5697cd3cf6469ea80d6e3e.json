@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-bc5697cd3cf6469ea80d6e3e",
+  "title": "Eurostar sufre filtración de datos tras vulneración en aplicación de proveedor externo",
+  "summary": "La empresa ferroviaria Eurostar reportó una filtración de datos de clientes provocada por el hackeo a una aplicación de un proveedor. La compañía aseguró que no se robaron datos financieros ni de pagos, y recomendó a los usuarios mantenerse alerta ante posibles fraudes.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/"
+    }
+  ],
+  "body": "La compañía ferroviaria Eurostar, encargada de la red de alta velocidad más extensa de Europa occidental, confirmó una filtración de datos luego de que actores maliciosos vulneraran la aplicación de un proveedor externo. El incidente cibernético ocurrió en una plataforma digital operada por un tercero asociado a la empresa de transporte, permitiendo el acceso no autorizado a información de usuarios.\n\nEl acontecimiento afecta directamente a un número no especificado de pasajeros que utilizan la red de trenes de alta velocidad en Europa. A pesar de la intrusión, la organización ferroviaria aclaró que no se comprometieron datos financieros, claves de acceso, documentos de viaje ni información de pasaportes de los clientes afectados.\n\nEste suceso es relevante porque representa la segunda brecha de seguridad que afecta a una gran empresa de transporte ferroviario europeo en lo que va del año. La situación destaca los riesgos asociados con la cadena de suministro digital y la seguridad de las plataformas utilizadas por proveedores externos que operan con corporaciones de transporte masivo.\n\nComo medidas defensivas, la fuente oficial indicó que se deben extremar las precauciones ante correos electrónicos, mensajes de texto o llamadas inesperadas vinculadas a los viajes. La compañía aconsejó no abrir enlaces ni archivos adjuntos sospechosos, ingresar directamente al sitio web oficial para verificar reservas y reportar cualquier solicitud fraudulenta a las entidades bancarias o canales correspondientes.",
+  "x_text": "NOTICIA | Eurostar sufre filtración de datos tras vulneración en aplicación de proveedor externo\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-bc5697cd3cf6469ea80d6e3e/?utm_source=x&utm_medium=social&utm_campaign=noticia-bc5697cd3cf6469ea80d6e3e\n#ciberseguridad"
+}
