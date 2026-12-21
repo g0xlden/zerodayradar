@@ -508,20 +508,11 @@
     },
     "noticia-bc5697cd3cf6469ea80d6e3e": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-21"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Eurostar sufre filtración de datos tras vulneración en aplicación de proveedor externo\n\nLa empresa ferroviaria Eurostar reportó una filtración de datos de clientes provocada por el hackeo a una aplicación de un proveedor. La compañía aseguró que no se robaron datos financieros ni de pagos, y recomendó a los usuarios mantenerse alerta ante posibles fraudes.",
-      "draft": "noticia-bc5697cd3cf6469ea80d6e3e",
-      "draft_day": "2026-12-21",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-07": {
@@ -705,6 +696,6 @@
     "2026-12-18": 3,
     "2026-12-19": 3,
     "2026-12-20": 3,
-    "2026-12-21": 2
+    "2026-12-21": 3
   }
 }
