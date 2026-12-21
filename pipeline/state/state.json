@@ -480,21 +480,65 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-20"
+    },
+    "cve-2026-115234": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-121488": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-121490": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "noticia-3caf7667a0108ef4f53401e7": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-64c9a29ff2bc00dc7a362027": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se generó el resumen de una noticia (Gemini TimeoutError en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Alerta | WordPress: CVE-2026-115234\n\nWordPress: CVSS 9.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-115234",
+      "draft_day": "2026-12-21",
+      "kev": false
+    },
+    {
+      "text": "Alerta | WordPress: CVE-2026-121488\n\nWordPress: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-121488",
+      "draft_day": "2026-12-21",
+      "kev": false
+    },
+    {
+      "text": "Alerta | WordPress: CVE-2026-121490\n\nWordPress: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-121490",
+      "draft_day": "2026-12-21",
+      "kev": false
+    },
+    {
+      "text": "Vulnerabilidad crítica en la plataforma de autenticación Keycloak permite la usurpación de cuentas de usuario y administradores\n\nUna falla grave de autenticación en Keycloak está siendo investigada tras reportes de posibles ataques maliciosos. La vulnerabilidad permite acceder a perfiles sin conocer credenciales ni factores múltiples.",
+      "draft": "noticia-3caf7667a0108ef4f53401e7",
+      "draft_day": "2026-12-21",
+      "kev": false
+    },
+    {
+      "text": "Condenan a hacker por ciberataques contra el sector energético y fraude\n\nUn individuo fue sentenciado a prisión por colaborar con un grupo patrocinado por el Estado ruso para vulnerar instalaciones petroleras y de gas. Además de los ataques a sistemas industriales, el condenado participó en esquemas de fraude en reservas hoteleras.",
+      "draft": "noticia-64c9a29ff2bc00dc7a362027",
+      "draft_day": "2026-12-21",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-06": {
-      "Spamhaus DROP IPv4": 1759,
-      "Spamhaus DROP IPv6": 90,
-      "OpenPhish": 299,
-      "PhishTank": 41886,
-      "CERT Polonia": 127845,
-      "Emerging Threats": 630,
-      "CINS": 15000,
-      "Tor exit nodes": 1283
-    },
     "2026-12-07": {
       "Spamhaus DROP IPv4": 1758,
       "Spamhaus DROP IPv6": 90,
@@ -634,6 +678,16 @@
       "Emerging Threats": 1821,
       "CINS": 15000,
       "Tor exit nodes": 1346
+    },
+    "2026-12-21": {
+      "Spamhaus DROP IPv4": 1758,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 300,
+      "PhishTank": 41129,
+      "CERT Polonia": 130978,
+      "Emerging Threats": 1821,
+      "CINS": 15000,
+      "Tor exit nodes": 1347
     }
   },
   "last_update": "2026-12-10",

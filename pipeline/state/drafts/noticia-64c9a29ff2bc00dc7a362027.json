@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-64c9a29ff2bc00dc7a362027",
+  "title": "Condenan a hacker por ciberataques contra el sector energético y fraude",
+  "summary": "Un individuo fue sentenciado a prisión por colaborar con un grupo patrocinado por el Estado ruso para vulnerar instalaciones petroleras y de gas. Además de los ataques a sistemas industriales, el condenado participó en esquemas de fraude en reservas hoteleras.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/"
+    }
+  ],
+  "body": "Un tribunal dictó una sentencia de cien meses de prisión contra un individuo conocido en el ámbito digital por colaborar estrechamente con una agrupación cibernética respaldada por el gobierno ruso. Esta célula delictiva se especializa en comprometer instalaciones de infraestructura crítica en el sector petrolero y de gas, afectando tanto a Estados Unidos como a naciones europeas.\n\nLa investigación oficial reveló que las operaciones maliciosas se enfocaron principalmente en sistemas de control industrial y de adquisición de datos. Los implicados buscaron comercializar estas actividades ilícitas y planearon acciones capaces de generar daños severos, incendios o explosiones en las instalaciones seleccionadas, logrando vulnerar diversos sistemas de supervisión en territorio estadounidense y alterar operaciones en una planta de gas natural en Ucrania.\n\nParalelamente a las ofensivas contra infraestructura crítica, el sentenciado coordinó una red de fraude relacionada con reservas hoteleras. Utilizó bases de datos con credenciales de acceso robadas y sitios web fraudulentos diseñados para propagar software malicioso, con el propósito de obtener información financiera personal y desviar fondos con la complicidad de terceros.\n\nTras permanecer bajo custodia federal y declararse culpable de múltiples cargos vinculados con conspiración para cometer fraude electrónico, daño intencional a computadoras protegidas y robo de identidad agravado, se emitió la resolución judicial correspondiente. Cabe destacar que la fuente informativa no proporciona indicaciones sobre medidas defensivas, parches ni mitigaciones técnicas específicas para contrarrestar estas amenazas.",
+  "x_text": "NOTICIA | Condenan a hacker por ciberataques contra el sector energético y fraude\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-64c9a29ff2bc00dc7a362027/?utm_source=x&utm_medium=social&utm_campaign=noticia-64c9a29ff2bc00dc7a362027\n#ciberseguridad"
+}
