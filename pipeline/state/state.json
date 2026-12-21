@@ -512,7 +512,11 @@
       "sent_on": "2026-12-21"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nNo se pudo actualizar CINS.\nSe omitió una alerta por la regla de contenido público seguro."
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-07": {
@@ -659,10 +663,9 @@
       "Spamhaus DROP IPv4": 1766,
       "Spamhaus DROP IPv6": 91,
       "OpenPhish": 300,
-      "PhishTank": 40993,
-      "CERT Polonia": 130983,
+      "PhishTank": 40978,
+      "CERT Polonia": 130967,
       "Emerging Threats": 1835,
-      "CINS": 15000,
       "Tor exit nodes": 1348
     }
   },
