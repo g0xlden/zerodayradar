@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-274032c4af2c78e3829165b2",
+  "title": "Apple corrige una vulnerabilidad crítica de día cero en MobileBackup utilizada en ataques dirigidos",
+  "summary": "Apple ha lanzado actualizaciones de seguridad para corregir una vulnerabilidad grave de inyección SQL en el marco MobileBackup. El fallo ha sido explotado en ataques altamente complejos contra dispositivos específicos.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/"
+    }
+  ],
+  "body": "La compañía tecnológica ha publicado actualizaciones de seguridad para solucionar una vulnerabilidad crítica de día cero que ha sido aprovechada en ataques dirigidos y altamente complejos contra dispositivos móviles. El fallo de seguridad, originado por un problema de inyección SQL en el marco interno encargado de gestionar las copias de seguridad, permite a atacantes ejecutar código arbitrario y alterar información de las aplicaciones.\n\nEste problema afecta a una amplia gama de teléfonos y tabletas de la marca, incluyendo modelos recientes y versiones anteriores de los equipos. La explotación exitosa de esta debilidad puede otorgar la capacidad de modificar bases de datos SQLite maliciosas para comprometer la integridad del sistema operativo.\n\nLa relevancia de este incidente radica en la naturaleza sofisticada de las agresiones detectadas, las cuales han afectado a personas específicas antes de la implementación de las correcciones. Con este caso, la empresa suma varias vulnerabilidades críticas atendidas a lo largo del año en curso que fueron utilizadas activamente en el contexto de amenazas avanzadas.\n\nPara mitigar este riesgo de seguridad, la fuente indica que se deben instalar las versiones corregidas del sistema operativo publicadas por la compañía. Las actualizaciones específicas abordan el problema limitando los directorios donde se procesan las bases de datos durante las operaciones de respaldo.\n\nDado que la fuente menciona productos de otro ecosistema operativo en el contexto regional, cabe señalar que los incidentes de ciberseguridad avanzada suelen tener alcance global, aunque el aviso actual se centra exclusivamente en los dispositivos móviles de la marca afectada.",
+  "x_text": "NOTICIA | Apple corrige una vulnerabilidad crítica de día cero en MobileBackup utilizada en ataques dirigidos\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-274032c4af2c78e3829165b2/?utm_source=x&utm_medium=social&utm_campaign=noticia-274032c4af2c78e3829165b2\n#ciberseguridad"
+}

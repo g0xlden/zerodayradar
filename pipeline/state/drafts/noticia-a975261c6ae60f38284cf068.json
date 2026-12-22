@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-a975261c6ae60f38284cf068",
+  "title": "Ivanti suspende sus entornos en la nube tras un ciberataque impulsado por inteligencia artificial",
+  "summary": "La compañía tecnológica suspendió todos sus servicios de gestión de servicios de TI en la nube tras detectar una actividad maliciosa automatizada. La medida busca contener el incidente de seguridad, el cual afectó de forma limitada a los datos de algunos clientes.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/"
+    }
+  ],
+  "body": "La empresa Ivanti decidió interrumpir de manera temporal todos sus entornos en la nube dedicados a la gestión de servicios de tecnología de la información. Esta determinación se tomó como respuesta a una serie de acciones maliciosas impulsadas por herramientas de inteligencia artificial que comenzaron en una región específica de centros de datos y posteriormente se propagaron a otros sistemas.\n\nEl problema afecta directamente a los usuarios y clientes que utilizan las plataformas en la nube de la compañía. Hasta el momento, la investigación interna ha determinado que solo un pequeño grupo de usuarios pudo haber visto su información comprometida, y la organización se ha puesto en contacto directo con los afectados mientras continúan las indagatorias técnicas.\n\nEste suceso es de gran relevancia porque evidencia el uso de tecnologías avanzadas y marcos automatizados por parte de los atacantes para abusar de funcionalidades legítimas y vulnerar entornos corporativos. Además, se reportó que los actores maliciosos utilizaron credenciales robadas para autenticarse en otros servicios en la nube, realizar tareas de reconocimiento y buscar persistencia en los sistemas.\n\nComo medidas defensivas y de mitigación, la fuente indicó a los equipos de seguridad que deben suspender la funcionalidad de usuarios anónimos en sus entornos para proteger los sistemas. Asimismo, la compañía no especificó una fecha exacta para la restauración completa de los servicios mientras persisten en resolver la contingencia.\n\nLa presencia de tecnologías asociadas a este tipo de incidentes, como plataformas en la nube y herramientas de autenticación empresarial, mantiene en alerta a las organizaciones en Latinoamérica que utilizan infraestructura digital global. Aunque la fuente original no confirma afectaciones específicas en la región, la alta interconexión de estos servicios subraya la necesidad de que las empresas locales refuercen la vigilancia sobre sus credenciales y accesos administrativos.",
+  "x_text": "NOTICIA | Ivanti suspende sus entornos en la nube tras un ciberataque impulsado por inteligencia artificial\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-a975261c6ae60f38284cf068/?utm_source=x&utm_medium=social&utm_campaign=noticia-a975261c6ae60f38284cf068\n#ciberseguridad"
+}

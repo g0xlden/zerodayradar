@@ -510,21 +510,75 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-21"
+    },
+    "cve-2026-86704": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-87751": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-123048": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "noticia-a975261c6ae60f38284cf068": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-274032c4af2c78e3829165b2": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-5afb29413c9a6b4e79ee4262": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nNo se pudo actualizar PhishTank.\nSe omitió una alerta por la regla de contenido público seguro.\nNo se pudo leer el RSS de WeLiveSecurity.\nNo se generó el resumen de una noticia (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Alerta | WordPress: CVE-2026-86704\n\nWordPress: CVSS 9.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-86704",
+      "draft_day": "2026-12-22",
+      "kev": false
+    },
+    {
+      "text": "Alerta | WordPress: CVE-2026-87751\n\nWordPress: CVSS 9.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-87751",
+      "draft_day": "2026-12-22",
+      "kev": false
+    },
+    {
+      "text": "Alerta | WordPress: CVE-2026-123048\n\nWordPress: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-123048",
+      "draft_day": "2026-12-22",
+      "kev": false
+    },
+    {
+      "text": "Ivanti suspende sus entornos en la nube tras un ciberataque impulsado por inteligencia artificial\n\nLa compañía tecnológica suspendió todos sus servicios de gestión de servicios de TI en la nube tras detectar una actividad maliciosa automatizada. La medida busca contener el incidente de seguridad, el cual afectó de forma limitada a los datos de algunos clientes.",
+      "draft": "noticia-a975261c6ae60f38284cf068",
+      "draft_day": "2026-12-22",
+      "kev": false
+    },
+    {
+      "text": "Apple corrige una vulnerabilidad crítica de día cero en MobileBackup utilizada en ataques dirigidos\n\nApple ha lanzado actualizaciones de seguridad para corregir una vulnerabilidad grave de inyección SQL en el marco MobileBackup. El fallo ha sido explotado en ataques altamente complejos contra dispositivos específicos.",
+      "draft": "noticia-274032c4af2c78e3829165b2",
+      "draft_day": "2026-12-22",
+      "kev": false
+    },
+    {
+      "text": "OpenWrt corrige una falla crítica con más de una década de antigüedad que otorga acceso total\n\nEl proyecto OpenWrt lanzó la versión 25.12.7 para solucionar una vulnerabilidad crítica presente desde 2013 en el servidor web uhttpd. Esta falla permite a atacantes ejecutar comandos con privilegios de root sin autenticación previa. La fuente recomienda actualizar el firmware de inmediato o restringir el acceso a la interfaz web mediante el cortafuegos.",
+      "draft": "noticia-5afb29413c9a6b4e79ee4262",
+      "draft_day": "2026-12-22",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-07": {
-      "Spamhaus DROP IPv4": 1758,
-      "Spamhaus DROP IPv6": 90,
-      "OpenPhish": 300,
-      "PhishTank": 41906,
-      "CERT Polonia": 129467,
-      "Emerging Threats": 1264,
-      "CINS": 15000,
-      "Tor exit nodes": 1286
-    },
     "2026-12-08": {
       "Spamhaus DROP IPv4": 1757,
       "Spamhaus DROP IPv6": 91,
@@ -663,6 +717,15 @@
       "CERT Polonia": 130967,
       "Emerging Threats": 1835,
       "Tor exit nodes": 1348
+    },
+    "2026-12-22": {
+      "Spamhaus DROP IPv4": 1765,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 300,
+      "CERT Polonia": 130977,
+      "Emerging Threats": 1835,
+      "CINS": 15000,
+      "Tor exit nodes": 1352
     }
   },
   "last_update": "2026-12-10",

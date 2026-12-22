@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-5afb29413c9a6b4e79ee4262",
+  "title": "OpenWrt corrige una falla crítica con más de una década de antigüedad que otorga acceso total",
+  "summary": "El proyecto OpenWrt lanzó la versión 25.12.7 para solucionar una vulnerabilidad crítica presente desde 2013 en el servidor web uhttpd. Esta falla permite a atacantes ejecutar comandos con privilegios de root sin autenticación previa. La fuente recomienda actualizar el firmware de inmediato o restringir el acceso a la interfaz web mediante el cortafuegos.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html"
+    }
+  ],
+  "body": "El proyecto OpenWrt ha lanzado una actualización de su sistema operativo para routers con el fin de corregir una vulnerabilidad crítica que afecta a las interfaces de administración basadas en web. Este fallo de seguridad permite que cualquier usuario con acceso al servidor web ejecute comandos con privilegios de root sin necesidad de iniciar sesión. El problema radica en el componente uhttpd, el servidor web habilitado por defecto junto con la interfaz gráfica de administración del sistema.\n\nLa vulnerabilidad afecta a las versiones del sistema que incorporan el código vulnerable, el cual data del año 2013. Aunque la configuración predeterminada del cortafuegos bloquea el acceso al servidor web desde internet, un atacante situado en la red local o en otra red con permisos de acceso puede alcanzar la interfaz. La falla se desencadena al procesar solicitudes específicas antes de la autenticación, lo que provoca la corrupción de la memoria y posibilita la ejecución remota de comandos.\n\nEl problema impacta a múltiples versiones y compilaciones del ecosistema del proyecto. Aunque la demostración inicial se realizó sobre una compilación y arquitectura específica, otras configuraciones y arquitecturas también se consideran vulnerables. Además del riesgo principal de ejecución de comandos, el mismo componente presentaba problemas adicionales que podían causar denegaciones de servicio o lecturas indebidas de memoria sin requerir credenciales.\n\nPara mitigar este riesgo, la fuente indica que los usuarios deben instalar la versión 25.12.7 de OpenWrt o una posterior adecuada para su dispositivo específico. En caso de no poder actualizar de inmediato, se aconseja aplicar medidas defensivas como restringir el acceso a la interfaz web únicamente a dispositivos o redes de confianza mediante reglas de cortafuegos, o bien deshabilitar el servicio web uhttpd cuando no sea necesario y gestionar el dispositivo a través de SSH. El proyecto señala que modificar la contraseña de administrador no previene el fallo, ya que este se explota antes de la fase de inicio de sesión.",
+  "x_text": "NOTICIA | OpenWrt corrige una falla crítica con más de una década de antigüedad que otorga acceso total\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-5afb29413c9a6b4e79ee4262/?utm_source=x&utm_medium=social&utm_campaign=noticia-5afb29413c9a6b4e79ee4262\n#ciberseguridad"
+}
