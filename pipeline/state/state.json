@@ -540,21 +540,75 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-22"
+    },
+    "cve-2026-102738": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-146327": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-146330": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "noticia-06bbdc7dd2993926fffb8229": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-3380de9b3fc1eca463c90f77": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-4dd3bd62ddb05d2790b43c4f": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se pudo leer el RSS de WeLiveSecurity.\nNo se generó el resumen de una noticia (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Alerta | Nginx: CVE-2026-102738\n\nNginx: CVSS 10.0. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-102738",
+      "draft_day": "2026-12-23",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-146327\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-146327",
+      "draft_day": "2026-12-23",
+      "kev": false
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-146330\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-146330",
+      "draft_day": "2026-12-23",
+      "kev": false
+    },
+    {
+      "text": "Intruso reingresa a Scylla Cloud usando credenciales eliminadas de Jenkins\n\nUn atacante logró acceder nuevamente a la plataforma Scylla Cloud empleando credenciales que ya habían sido borradas del servidor de compilación. La investigación forense determinó que los servicios emisores continuaron aceptando las llaves a pesar de su eliminación en el servidor.",
+      "draft": "noticia-06bbdc7dd2993926fffb8229",
+      "draft_day": "2026-12-23",
+      "kev": false
+    },
+    {
+      "text": "ServiceNow advierte sobre vulnerabilidad crítica de día cero en su plataforma de inteligencia artificial aprovechada en ataques\n\nLa empresa ServiceNow emitió una alerta de seguridad por una falla de día cero en su plataforma de inteligencia artificial que ya ha sido utilizada en ataques informáticos. Las autoridades han instado a aplicar las actualizaciones correspondientes para proteger los sistemas afectados.",
+      "draft": "noticia-3380de9b3fc1eca463c90f77",
+      "draft_day": "2026-12-23",
+      "kev": false
+    },
+    {
+      "text": "Criptomonedas: declaran culpable a implicado en millonario robo\n\nUn ciudadano con doble nacionalidad israelí y rusa se declaró culpable de blanquear fondos obtenidos de manera ilícita durante el ciberataque al sistema Nomad Bridge. El proceso judicial reveló los mecanismos empleados para ocultar el origen de los activos sustraídos.",
+      "draft": "noticia-4dd3bd62ddb05d2790b43c4f",
+      "draft_day": "2026-12-23",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-08": {
-      "Spamhaus DROP IPv4": 1757,
-      "Spamhaus DROP IPv6": 91,
-      "OpenPhish": 298,
-      "PhishTank": 42001,
-      "CERT Polonia": 130251,
-      "Emerging Threats": 1264,
-      "CINS": 15000,
-      "Tor exit nodes": 1289
-    },
     "2026-12-09": {
       "Spamhaus DROP IPv4": 1756,
       "Spamhaus DROP IPv6": 90,
@@ -693,6 +747,16 @@
       "Emerging Threats": 1845,
       "CINS": 15000,
       "Tor exit nodes": 1352
+    },
+    "2026-12-23": {
+      "Spamhaus DROP IPv4": 1769,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 300,
+      "PhishTank": 40545,
+      "CERT Polonia": 130810,
+      "Emerging Threats": 1845,
+      "CINS": 15000,
+      "Tor exit nodes": 1353
     }
   },
   "last_update": "2026-12-10",

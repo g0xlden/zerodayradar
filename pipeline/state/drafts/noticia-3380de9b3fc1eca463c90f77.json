@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-3380de9b3fc1eca463c90f77",
+  "title": "ServiceNow advierte sobre vulnerabilidad crítica de día cero en su plataforma de inteligencia artificial aprovechada en ataques",
+  "summary": "La empresa ServiceNow emitió una alerta de seguridad por una falla de día cero en su plataforma de inteligencia artificial que ya ha sido utilizada en ataques informáticos. Las autoridades han instado a aplicar las actualizaciones correspondientes para proteger los sistemas afectados.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/"
+    }
+  ],
+  "body": "La compañía tecnológica ServiceNow ha alertado a sus clientes sobre una vulnerabilidad de gravedad crítica en su plataforma de inteligencia artificial, la cual está siendo explotada activamente por actores maliciosos en ataques en el mundo real. La falla de seguridad, identificada como una brecha de escape de zona de pruebas, permite que atacantes sin autenticación omitan restricciones y ejecuten código arbitrario en instancias que no hayan sido actualizadas.\n\nEste problema afecta directamente a la plataforma de inteligencia artificial de la empresa, un entorno utilizado para integrar tecnologías avanzadas en flujos de trabajo empresariales y que da soporte a miles de aplicaciones corporativas en una gran cantidad de grandes organizaciones a nivel global. La explotación de este tipo de fallas representa un riesgo significativo debido a la capacidad de los agresores para comprometer la integridad de los sistemas vulnerables.\n\nAnte esta situación, la Agencia de Ciberseguridad e Infraestructura de Estados Unidos incorporó la incidencia en su catálogo de vulnerabilidades explotadas y exigió a las agencias federales asegurar sus infraestructuras en un plazo determinado. Asimismo, la autoridad recomendó a los defensores de redes del sector privado que prioricen la gestión de riesgos para mitigar posibles intrusiones.\n\nComo medida defensiva principal, la fuente indica que los proveedores y administradores deben aplicar las actualizaciones de software correspondientes o actualizar a una versión protegida a la mayor brevedad posible. La compañía informó que ya ha implementado correcciones en sus entornos alojados y ha distribuido los paquetes de actualización necesarios para los socios y clientes con instalaciones propias.\n\nLa mención de empresas tecnológicas globales en este contexto resalta la importancia de mantener una vigilancia constante sobre las plataformas corporativas utilizadas en diversas regiones, incluida Latinoamérica, donde las organizaciones dependen de infraestructura digital avanzada y deben coordinar respuestas rápidas ante amenazas similares para salvaguardar sus operaciones.",
+  "x_text": "NOTICIA | ServiceNow advierte sobre vulnerabilidad crítica de día cero en su plataforma de inteligencia artificial aprovechada en ataques\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-3380de9b3fc1eca463c90f77/?utm_source=x&utm_medium=social&utm_campaign=noticia-3380de9b3fc1eca463c90f77\n#ciberseguridad"
+}

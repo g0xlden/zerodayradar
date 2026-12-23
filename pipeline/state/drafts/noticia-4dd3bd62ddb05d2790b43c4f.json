@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-4dd3bd62ddb05d2790b43c4f",
+  "title": "Criptomonedas: declaran culpable a implicado en millonario robo",
+  "summary": "Un ciudadano con doble nacionalidad israelí y rusa se declaró culpable de blanquear fondos obtenidos de manera ilícita durante el ciberataque al sistema Nomad Bridge. El proceso judicial reveló los mecanismos empleados para ocultar el origen de los activos sustraídos.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/"
+    }
+  ],
+  "body": "Un ciudadano de cuarenta y nueve años admitió su responsabilidad penal en cargos relacionados con el lavado de dinero de criptomonedas. La investigación determinó que el acusado participó en el desvío de fondos tras una vulnerabilidad detectada en un contrato inteligente de la plataforma afectada. Los hechos ocurrieron en el marco de uno de los mayores incidentes de seguridad registrados en el ámbito de las finanzas descentralizadas, el cual permitió la extracción masiva de diversos activos digitales.\n\nEl individuo fue detenido por las autoridades cuando intentaba abordar un vuelo internacional. Los documentos judiciales señalan que el sujeto sustrajo una cifra cercana a los tres millones de dólares y posteriormente implementó diversas estrategias financieras para ocultar el rastro del dinero. Estas acciones incluyeron el uso de intermediarios de intercambio extrabursátil, plataformas no custodias y cuentas bancarias en jurisdicciones extranjeras vinculadas a entidades ficticias.\n\nEste caso es de gran relevancia porque pone en evidencia los métodos complejos que utilizan los actores maliciosos para disimular el origen ilícito de los fondos obtenidos mediante vulnerabilidades tecnológicas. La detección del sospechoso fue posible gracias al análisis de inteligencia en cadena de bloques, que permitió rastrear las transacciones realizadas poco después de la brecha de seguridad.\n\nLas fuentes oficiales y los informes de la investigación no indican medidas defensivas, parches específicos ni mitigaciones técnicas aplicables para prevenir este tipo particular de blanqueo de capitales, centrándose exclusivamente en el proceso judicial y las penas previstas para los delitos imputados.",
+  "x_text": "NOTICIA | Criptomonedas: declaran culpable a implicado en millonario robo\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-4dd3bd62ddb05d2790b43c4f/?utm_source=x&utm_medium=social&utm_campaign=noticia-4dd3bd62ddb05d2790b43c4f\n#ciberseguridad"
+}

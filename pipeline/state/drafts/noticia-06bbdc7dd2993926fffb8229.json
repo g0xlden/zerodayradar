@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-06bbdc7dd2993926fffb8229",
+  "title": "Intruso reingresa a Scylla Cloud usando credenciales eliminadas de Jenkins",
+  "summary": "Un atacante logró acceder nuevamente a la plataforma Scylla Cloud empleando credenciales que ya habían sido borradas del servidor de compilación. La investigación forense determinó que los servicios emisores continuaron aceptando las llaves a pesar de su eliminación en el servidor.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html"
+    }
+  ],
+  "body": "Un atacante que vulneró previamente la plataforma Scylla Cloud consiguió reingresar utilizando credenciales robadas que ya habían sido eliminadas del servidor de compilación de Jenkins. Según la firma de respuesta a incidentes contratada para la investigación, el problema ocurrió porque los servicios que emitieron dichas credenciales continuaron aceptándolas a pesar de haber sido borradas de la máquina donde se originaron.\n\nEl acceso inicial al servicio de base de datos en la nube ocurrió a través de una vulnerabilidad de falsificación de solicitud del lado del servidor en una herramienta interna accesible desde internet. Esta falla permitió extraer un token de administrador para descifrar credenciales almacenadas masivamente y alcanzar el plano de control mediante claves de producción.\n\nEl incidente afectó a once clientes cuyas bases de datos fueron expuestas y leídas durante la primera incursión, aunque las autoridades no reportaron accesos a información durante el reingreso posterior. La compañía respondió restringiendo identidades en roles específicos de infraestructura en la nube, bloqueando direcciones IP y rotando todos los secretos del sistema de control.\n\nComo medidas defensivas para los usuarios afectados, la fuente indica cambiar las contraseñas de todos los usuarios de bases de datos y solicitar confirmación de la modificación de las credenciales de administrador de los clústeres. Asimismo, se aconseja eliminar usuarios, roles o permisos no creados por el usuario, revisar listas de direcciones permitidas, borrar reglas de cortafuegos específicas y auditar registros de actividad en la nube para identificar accesos no autorizados.",
+  "x_text": "NOTICIA | Intruso reingresa a Scylla Cloud usando credenciales eliminadas de Jenkins\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-06bbdc7dd2993926fffb8229/?utm_source=x&utm_medium=social&utm_campaign=noticia-06bbdc7dd2993926fffb8229\n#ciberseguridad"
+}
