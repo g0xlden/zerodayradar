@@ -592,7 +592,11 @@
       "sent_on": "2026-12-24"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-10": {
@@ -738,8 +742,8 @@
       "Spamhaus DROP IPv4": 1769,
       "Spamhaus DROP IPv6": 91,
       "OpenPhish": 300,
-      "PhishTank": 40122,
-      "CERT Polonia": 130306,
+      "PhishTank": 40112,
+      "CERT Polonia": 130301,
       "Emerging Threats": 1884,
       "CINS": 15000,
       "Tor exit nodes": 1347
