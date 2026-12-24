@@ -570,21 +570,55 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-23"
+    },
+    "cve-2026-144980": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "noticia-149133e2d413c7a46f70c0a3": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-1b7ae7f779631e123a84f23d": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-512773064f91325065acc40b": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se pudo leer el RSS de WeLiveSecurity."
+    },
+    {
+      "text": "Alerta | Movable Type: CVE-2026-144980\n\nMovable Type: CVSS 8.7. En CISA KEV: se explota.",
+      "draft": "cve-2026-144980",
+      "draft_day": "2026-12-24",
+      "kev": true
+    },
+    {
+      "text": "Microsoft advierte sobre una vulnerabilidad crítica en el protocolo SMB y detalla soluciones temporales\n\nMicrosoft alertó sobre una falla de alta gravedad en el protocolo de compartición de archivos SMB que permite a atacantes manipular información sin credenciales válidas. La compañía trabaja en actualizaciones mientras ofrece mitigaciones temporales que implican ciertas contraprestaciones operativas.",
+      "draft": "noticia-149133e2d413c7a46f70c0a3",
+      "draft_day": "2026-12-24",
+      "kev": false
+    },
+    {
+      "text": "Alerta sobre vulnerabilidad crítica en MongoDB Ops Manager que permite restablecer credenciales\n\nSe ha identificado un fallo crítico de autenticación en la plataforma de gestión local que podría permitir a atacantes sin autenticar restablecer la contraseña de administradores globales. La compañía desarrolladora ha publicado nuevas versiones para solucionar esta brecha de seguridad.",
+      "draft": "noticia-1b7ae7f779631e123a84f23d",
+      "draft_day": "2026-12-24",
+      "kev": false
+    },
+    {
+      "text": "Investigadores descubren más de 40 repositorios en plataforma de IA utilizados para probar ataques\n\nExpertos en ciberseguridad revelaron una campaña que utiliza decenas de repositorios para evaluar vulnerabilidades en la infraestructura de modelos de inteligencia artificial. La iniciativa emplea diversos vectores de ataque para examinar los sistemas de procesamiento backend.",
+      "draft": "noticia-512773064f91325065acc40b",
+      "draft_day": "2026-12-24",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-09": {
-      "Spamhaus DROP IPv4": 1756,
-      "Spamhaus DROP IPv6": 90,
-      "OpenPhish": 300,
-      "PhishTank": 41985,
-      "CERT Polonia": 131604,
-      "Emerging Threats": 1712,
-      "CINS": 15000,
-      "Tor exit nodes": 1322
-    },
     "2026-12-10": {
       "Spamhaus DROP IPv4": 1757,
       "Spamhaus DROP IPv6": 90,
@@ -723,6 +757,16 @@
       "Emerging Threats": 1884,
       "CINS": 15000,
       "Tor exit nodes": 1353
+    },
+    "2026-12-24": {
+      "Spamhaus DROP IPv4": 1769,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 300,
+      "PhishTank": 40233,
+      "CERT Polonia": 130570,
+      "Emerging Threats": 1884,
+      "CINS": 15000,
+      "Tor exit nodes": 1351
     }
   },
   "last_update": "2026-12-10",

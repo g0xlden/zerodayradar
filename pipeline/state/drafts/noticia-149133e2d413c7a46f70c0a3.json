@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-149133e2d413c7a46f70c0a3",
+  "title": "Microsoft advierte sobre una vulnerabilidad crítica en el protocolo SMB y detalla soluciones temporales",
+  "summary": "Microsoft alertó sobre una falla de alta gravedad en el protocolo de compartición de archivos SMB que permite a atacantes manipular información sin credenciales válidas. La compañía trabaja en actualizaciones mientras ofrece mitigaciones temporales que implican ciertas contraprestaciones operativas.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+    }
+  ],
+  "body": "Microsoft emitió una advertencia a sus usuarios acerca de una vulnerabilidad sin parchear en el protocolo de intercambio de archivos en red Server Message Block. Este fallo permite que actores maliciosos sin autenticación lean, modifiquen o eliminen archivos compartidos mediante ataques de intermediario altamente complejos. La debilidad surge de un problema en la reutilización de números aleatorios que facilita la falsificación de firmas válidas en las comunicaciones afectadas.\n\nLa problemática afecta principalmente a sistemas que negocian el algoritmo de firma AES-GMAC en las plataformas de cliente y servidor de Windows especificadas por la compañía. Los equipos que no utilizan dicho algoritmo permanecen fuera de peligro ante esta incidencia específica. La detección inicial y el aviso a la empresa provienen de equipos de seguridad externos que también implementaron correcciones para sistemas Linux en versiones recientes.\n\nLa relevancia de este problema radica en el nivel de acceso que un atacante podría obtener sobre los archivos compartidos de los usuarios sin necesidad de contar con una cuenta en el servidor. Esto representa un riesgo significativo para la integridad y confidencialidad de la información corporativa almacenada en red. Ante esta situación, los administradores de sistemas deben evaluar cuidadosamente los riesgos antes de implementar cualquier medida de protección provisional.\n\nEn cuanto a las defensas indicadas, la fuente señala que Microsoft se encuentra elaborando actualizaciones oficiales para solucionar el fallo de forma definitiva. Hasta que dichos parches estén disponibles, la empresa sugiere aplicar mitigaciones temporales como restringir el tráfico del puerto de red correspondiente únicamente a segmentos confiables. Asimismo, se advierte que ciertas configuraciones alternativas pueden afectar el rendimiento, requerir la desactivación de funciones heredadas o provocar fallos del sistema en entornos específicos, por lo que se debe analizar cada entorno antes de actuar.\n\nLa presencia masiva de productos como Windows y tecnologías de Microsoft en la región latinoamericana resalta la importancia de monitorear estas advertencias de seguridad en infraestructuras locales. Aunque la fuente no detalla incidentes específicos ocurridos en esta zona geográfica, la adopción generalizada de estas plataformas exige que las organizaciones de la región revisen sus redes en busca de configuraciones vulnerables y apliquen las restricciones de tráfico recomendadas para prevenir posibles accesos no autorizados.",
+  "x_text": "NOTICIA | Microsoft advierte sobre una vulnerabilidad crítica en el protocolo SMB y detalla soluciones temporales\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-149133e2d413c7a46f70c0a3/?utm_source=x&utm_medium=social&utm_campaign=noticia-149133e2d413c7a46f70c0a3\n#ciberseguridad"
+}

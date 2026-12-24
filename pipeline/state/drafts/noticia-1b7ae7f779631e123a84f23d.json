@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-1b7ae7f779631e123a84f23d",
+  "title": "Alerta sobre vulnerabilidad crítica en MongoDB Ops Manager que permite restablecer credenciales",
+  "summary": "Se ha identificado un fallo crítico de autenticación en la plataforma de gestión local que podría permitir a atacantes sin autenticar restablecer la contraseña de administradores globales. La compañía desarrolladora ha publicado nuevas versiones para solucionar esta brecha de seguridad.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/"
+    }
+  ],
+  "body": "La empresa responsable del popular sistema de gestión de bases de datos ha emitido una advertencia sobre una vulnerabilidad crítica presente en su plataforma de administración local. Este fallo de omisión de autenticación afecta a determinadas versiones anteriores y permite que personas sin credenciales exploten el sistema de autorregistro, el cual viene activado de forma predeterminada en las instalaciones.\n\nEl problema surge debido a una discrepancia en el manejo de caracteres Unicode durante el proceso de recuperación de credenciales. Los atacantes pueden registrar una cuenta alternativa con variaciones de mayúsculas y minúsculas similares a las de un usuario legítimo para emplear su ficha de restablecimiento y sobrescribir la contraseña del objetivo.\n\nTomar el control de la cuenta de propietario global otorga privilegios administrativos totales sobre la consola de administración. Esto posibilita la lectura y modificación de información en todas las organizaciones y proyectos gestionados, además de bloquear el acceso a los administradores legítimos.\n\nPara mitigar este riesgo, los responsables del software han lanzado actualizaciones que corrigen el problema en las versiones afectadas. Como medidas defensivas alternativas para quienes no puedan aplicar los parches de inmediato, se recomienda desactivar el autorregistro abierto mediante la configuración del sistema, restringir el acceso a redes internas o privadas, y revisar los registros en busca de cuentas sospechosas o eventos anómalos de restablecimiento.\n\nEn cuanto al contexto regional, la tecnología de bases de datos mencionada es ampliamente utilizada por miles de organizaciones en todo el mundo, incluidas numerosas empresas de gran relevancia global. Si bien la fuente no detalla estadísticas específicas de impacto en Latinoamérica, la presencia de servidores expuestos en internet representa un riesgo generalizado para cualquier infraestructura que mantenga configuraciones predeterminadas sin la debida segmentación de red.",
+  "x_text": "NOTICIA | Alerta sobre vulnerabilidad crítica en MongoDB Ops Manager que permite restablecer credenciales\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-1b7ae7f779631e123a84f23d/?utm_source=x&utm_medium=social&utm_campaign=noticia-1b7ae7f779631e123a84f23d\n#ciberseguridad"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-512773064f91325065acc40b",
+  "title": "Investigadores descubren más de 40 repositorios en plataforma de IA utilizados para probar ataques",
+  "summary": "Expertos en ciberseguridad revelaron una campaña que utiliza decenas de repositorios para evaluar vulnerabilidades en la infraestructura de modelos de inteligencia artificial. La iniciativa emplea diversos vectores de ataque para examinar los sistemas de procesamiento backend.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+    }
+  ],
+  "body": "Un grupo de analistas en ciberseguridad identificó una campaña coordinada que emplea más de cuarenta repositorios en una conocida plataforma de modelos de inteligencia artificial. Estas cuentas publicaron diversos elementos diseñados para evaluar fallas en la infraestructura encargada de gestionar y procesar archivos especializados.\n\nLa actividad incluye el uso de cargas maliciosas de serialización, archivos modificados, objetos estructurados alterados y sondeos dirigidos a detectar vulnerabilidades de falsificación de peticiones en el servidor y de inyección. Los operadores utilizaron tanto perfiles de reciente creación como cuentas con historiales de publicación más antiguos para llevar adelante estas pruebas.\n\nEl propósito principal de esta infraestructura parece centrarse en examinar la seguridad de los canales de ingesta de modelos, buscando debilidades en la deserialización insegura, la exposición de servicios internos y la validación de archivos. Las pruebas también incorporaron secuencias de reconocimiento basadas en navegador para explorar extremos de metadatos en la nube y servicios locales.\n\nA pesar de que la organización de los repositorios presenta similitudes con ejercicios estructurados de pruebas de seguridad, el uso de sondeos hacia redes internas y la exfiltración de variables sensibles generan preocupaciones significativas. Los investigadores señalaron que las evidencias demuestran intentos concretos por alcanzar servicios internos y recopilar información confidencial del entorno, aunque el éxito de dichos intentos no ha sido confirmado.\n\nLa fuente original de la información no menciona parches, actualizaciones específicas ni medidas defensivas concretas para mitigar esta campaña.",
+  "x_text": "NOTICIA | Investigadores descubren más de 40 repositorios en plataforma de IA utilizados para probar ataques\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-512773064f91325065acc40b/?utm_source=x&utm_medium=social&utm_campaign=noticia-512773064f91325065acc40b\n#ciberseguridad"
+}
