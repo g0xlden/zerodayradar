@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-1a034c3c76a420e8c96fd4e4",
+  "title": "Investigadores detectan una nueva versión del troyano BLINDINGCAN vinculado al grupo Lazarus con herramientas para extraer credenciales de navegadores",
+  "summary": "Expertos en ciberseguridad identificaron una variante completamente renovada del troyano BLINDINGCAN, utilizado por el grupo Lazarus en incidentes recientes. La amenaza incorpora funciones para recopilar datos sensibles y descifrar contraseñas de navegadores web.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html"
+    }
+  ],
+  "body": "Especialistas en seguridad informática descubrieron una nueva generación del troyano de acceso remoto conocido como BLINDINGCAN, empleado por el grupo norcoreano Lazarus. Aunque el software malicioso mantiene la estructura de comandos y respuestas de versiones anteriores, su código fue completamente rediseñado desde cero. Esta evolución incluye el uso de nuevos algoritmos para la criptografía, compresión de datos y técnicas de evasión.\n\nLa amenaza afecta a sistemas operativos Windows y se despliega mediante componentes de carga que establecen persistencia en el equipo comprometido. Entre sus capacidades destacan la ejecución de tareas de reconocimiento en el propio proceso, el registro de pulsaciones de teclado, la captura del portapapeles y la gestión de archivos. Además, la herramienta incorpora mecanismos para descifrar claves protegidas y extraer información confidencial de navegadores web basados en Chromium.\n\nEste descubrimiento es relevante porque demuestra la constante capacidad de adaptación y mantenimiento de los arsenales cibernéticos por parte de actores maliciosos avanzados. Al actualizar los métodos de transporte y ocultación mientras conservan la interfaz operativa habitual, los atacantes dificultan su detección temprana y prolongan la persistencia en las redes de las organizaciones afectadas.\n\nEn cuanto a las medidas defensivas y de mitigación, la fuente analizada no especifica parches de seguridad concretos ni procedimientos de remediación detallados, más allá de la identificación de los componentes y las rutas donde se depositan los archivos maliciosos en los equipos afectados.\n\nLa mención de tecnologías de Microsoft y Windows en este contexto subraya la relevancia global de proteger los entornos corporativos y de usuario que operan con estas plataformas. Aunque la fuente original no confirma impactos operativos específicos en la región latinoamericana, la utilización generalizada de estos sistemas operativos y de los navegadores mencionados hace imperativa la vigilancia constante en cualquier entorno tecnológico.",
+  "x_text": "NOTICIA | Investigadores detectan una nueva versión del troyano BLINDINGCAN vinculado al grupo Lazarus con herramientas para extraer credenciales de navegadores\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-1a034c3c76a420e8c96fd4e4/?utm_source=x&utm_medium=social&utm_campaign=noticia-1a034c3c76a420e8c96fd4e4\n#ciberseguridad"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-b53c2986a4bf29d6e1f30831",
+  "title": "Investigador descubre fallas de autenticación en wolfSSL",
+  "summary": "Un investigador de seguridad reveló tres fallas en la biblioteca wolfSSL que permitían eludir la autenticación de certificados de cliente. Estas vulnerabilidades afectan a las implementaciones que utilizan esta biblioteca TLS y carecen de identificadores CVE oficiales. Las versiones actualizadas ya solucionan los problemas reportados.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html"
+    }
+  ],
+  "body": "Un investigador de seguridad identificó tres vulnerabilidades distintas que permiten saltarse la autenticación de certificados de cliente en wolfSSL, una biblioteca TLS empleada habitualmente por servidores y dispositivos integrados en sustitución de OpenSSL. Estas fallas permiten que conexiones que deberían ser rechazadas superen la validación mTLS, afectando a los sistemas que integran esta tecnología para verificar la identidad de los clientes mediante emisores de certificados de confianza.\n\nEl descubrimiento es relevante porque compromete el control de acceso en escenarios donde la autenticación mutua es un requisito fundamental de seguridad. En las pruebas documentadas, las deficiencias permitieron que solicitudes no autorizadas ingresaran al sistema debido a la persistencia indebida de autoridades certificadoras, la aceptación errónea de certificados propios de la cadena del servidor y fallas en la validación de claves durante reanudaciones de sesiones TLS.\n\nPara mitigar estos problemas, la fuente indica que se debe actualizar la biblioteca a la versión 5.9.6 o posterior, la cual contiene las correcciones acumuladas para los tres escenarios. Asimismo, se recomienda revisar los registros de despliegue para identificar los servicios afectados, reconstruir las aplicaciones e imágenes de contenedor que enlacen la biblioteca de forma estática, y reiniciar los servicios para asegurar que los procesos de trabajo anteriores finalicen por completo.\n\nLa ausencia de identificadores CVE específicos para estas fallas dificulta el rastreo mediante herramientas automatizadas basadas en vulnerabilidades conocidas. Dado que las notas de lanzamiento de las versiones correctivas no mencionan identificadores para estos casos particulares, los equipos de seguridad deben verificar manualmente la versión de la biblioteca en sus implementaciones.\n\nTecnologías como Nginx y OpenSSL poseen una amplia adopción en la región latinoamericana para la gestión de servidores web y la implementación de políticas de seguridad. Aunque la divulgación original detalla pruebas específicas sobre una integración particular con Nginx y wolfSSL, la presencia de estos componentes en infraestructuras de la región subraya la importancia de auditar las dependencias y bibliotecas criptográficas utilizadas en los servicios críticos para asegurar que se utilicen versiones corregidas.",
+  "x_text": "NOTICIA | Investigador descubre fallas de autenticación en wolfSSL\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-b53c2986a4bf29d6e1f30831/?utm_source=x&utm_medium=social&utm_campaign=noticia-b53c2986a4bf29d6e1f30831\n#ciberseguridad"
+}

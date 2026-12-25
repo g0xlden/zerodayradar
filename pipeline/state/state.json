@@ -590,21 +590,45 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-24"
+    },
+    "noticia-1a034c3c76a420e8c96fd4e4": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-b53c2986a4bf29d6e1f30831": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-7817774d5d0affaa92c82d37": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nNo se pudo leer el RSS de WeLiveSecurity.\nNo se generó el resumen de una noticia (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Investigadores detectan una nueva versión del troyano BLINDINGCAN vinculado al grupo Lazarus con herramientas para extraer credenciales de navegadores\n\nExpertos en ciberseguridad identificaron una variante completamente renovada del troyano BLINDINGCAN, utilizado por el grupo Lazarus en incidentes recientes. La amenaza incorpora funciones para recopilar datos sensibles y descifrar contraseñas de navegadores web.",
+      "draft": "noticia-1a034c3c76a420e8c96fd4e4",
+      "draft_day": "2026-12-25",
+      "kev": false
+    },
+    {
+      "text": "Investigador descubre fallas de autenticación en wolfSSL\n\nUn investigador de seguridad reveló tres fallas en la biblioteca wolfSSL que permitían eludir la autenticación de certificados de cliente. Estas vulnerabilidades afectan a las implementaciones que utilizan esta biblioteca TLS y carecen de identificadores CVE oficiales. Las versiones actualizadas ya solucionan los problemas reportados.",
+      "draft": "noticia-b53c2986a4bf29d6e1f30831",
+      "draft_day": "2026-12-25",
+      "kev": false
+    },
+    {
+      "text": "Incidente de seguridad en Eclipse Adoptium expone clave de firmas del mercado y credenciales de CI tras filtración en registros públicos\n\nUna cuenta automatizada del proyecto Eclipse Adoptium modificó temporalmente un enlace de descarga en su mercado para apuntar a un servidor externo tras filtrarse secretos de integración continua. La organización afectada rotó los credenciales y suspendió su API de descargas de manera preventiva mientras audita sus sistemas.",
+      "draft": "noticia-7817774d5d0affaa92c82d37",
+      "draft_day": "2026-12-25",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-10": {
-      "Spamhaus DROP IPv4": 1757,
-      "Spamhaus DROP IPv6": 90,
-      "OpenPhish": 300,
-      "PhishTank": 42077,
-      "CERT Polonia": 131914,
-      "Emerging Threats": 1751,
-      "CINS": 15000,
-      "Tor exit nodes": 1316
-    },
     "2026-12-11": {
       "Spamhaus DROP IPv4": 1757,
       "Spamhaus DROP IPv6": 90,
@@ -743,6 +767,16 @@
       "Emerging Threats": 1884,
       "CINS": 15000,
       "Tor exit nodes": 1347
+    },
+    "2026-12-25": {
+      "Spamhaus DROP IPv4": 1769,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 300,
+      "PhishTank": 39980,
+      "CERT Polonia": 130169,
+      "Emerging Threats": 1884,
+      "CINS": 15000,
+      "Tor exit nodes": 1346
     }
   },
   "last_update": "2026-12-10",

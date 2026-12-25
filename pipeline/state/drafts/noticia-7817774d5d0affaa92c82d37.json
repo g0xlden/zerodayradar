@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-7817774d5d0affaa92c82d37",
+  "title": "Incidente de seguridad en Eclipse Adoptium expone clave de firmas del mercado y credenciales de CI tras filtración en registros públicos",
+  "summary": "Una cuenta automatizada del proyecto Eclipse Adoptium modificó temporalmente un enlace de descarga en su mercado para apuntar a un servidor externo tras filtrarse secretos de integración continua. La organización afectada rotó los credenciales y suspendió su API de descargas de manera preventiva mientras audita sus sistemas.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+    }
+  ],
+  "body": "Un incidente de seguridad afectó a la infraestructura del proyecto Eclipse Adoptium cuando una cuenta automatizada redirigió durante unos minutos el enlace de descarga de una versión de Linux de Temurin 17 hacia un servidor externo. La alteración incluyó firmas digitales válidas para el mercado de la plataforma, generadas horas después de que las claves de autenticación y diversos secretos de integración continua quedaran expuestos en registros públicos de una plataforma de desarrollo. Los expertos externos advirtieron que la filtración comprometió credenciales de múltiples servicios, tokens de bots y llaves destinadas a la validación de listados comerciales.\n\nEste suceso afecta de manera directa a los usuarios y desarrolladores que emplean esta distribución de Java en sus entornos de producción y pruebas, dado que la plataforma abarca una porción muy significativa de los servicios de este lenguaje en el ecosistema tecnológico. La relevancia de la situación radica en que la clave filtrada permitió emitir firmas legítimas para el mercado digital, lo que incrementa el riesgo operativo aunque los archivos binarios principales y sus sumas de verificación criptográficas no hayan sufrido modificaciones directas durante el episodio.\n\nPara América Latina, la relevancia de este tipo de incidentes radica en el uso masivo de herramientas de seguridad como OpenSSL por parte de equipos de desarrollo y operaciones en toda la región para validar firmas y certificados. La correcta implementación de bibliotecas criptográficas robustas y la verificación estricta de sumas de control y firmas GPG son prácticas esenciales que los equipos locales deben mantener para mitigar riesgos derivados de la alteración en repositorios de software de terceros.\n\nComo medidas defensivas y recomendaciones operativas, la fuente indica que los usuarios que descargaron archivos en la fecha del incidente deben verificar de inmediato las sumas de control SHA-256 y las firmas oficiales mediante las guías del proyecto. Asimismo, se aconseja bloquear dominios de registro y análisis asociados en los servidores de compilación, pausar instalaciones de paquetes desde los repositorios afectados hasta que concluyan las revisiones de seguridad, configurar los gestores de paquetes con verificación estricta de firmas e inmovilizar las versiones de contenedores utilizando resúmenes hash previos al incidente.",
+  "x_text": "NOTICIA | Incidente de seguridad en Eclipse Adoptium expone clave de firmas del mercado y credenciales de CI tras filtración en registros públicos\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-7817774d5d0affaa92c82d37/?utm_source=x&utm_medium=social&utm_campaign=noticia-7817774d5d0affaa92c82d37\n#ciberseguridad"
+}
