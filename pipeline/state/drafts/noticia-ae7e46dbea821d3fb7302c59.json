@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-ae7e46dbea821d3fb7302c59",
+  "title": "Ataque de skimming mediante WebRTC compromete datos de tarjetas en una tienda australiana",
+  "summary": "Una tienda de moda australiana reveló que más de 32,000 clientes pudieron sufrir el robo de sus datos bancarios debido a un ataque de skimming. La campaña maliciosa utilizó canales de videollamada para ocultar el robo y afectó diversas plataformas en línea.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html"
+    }
+  ],
+  "body": "La firma de moda australiana Supré informó recientemente sobre un incidente de seguridad que afectó su página de pago digital. Según los datos divulgados, un código malicioso de skimming estuvo activo en el sitio web de la compañía, lo que pudo haber expuesto la información de tarjetas de crédito de más de 32,000 compradores. La empresa afectada confirmó que el elemento malicioso ya fue retirado de su plataforma en línea.\n\nEl incidente ha sido vinculado a actores de amenazas que emplean tecnologías de comunicación en tiempo real para eludir los controles tradicionales de seguridad. Específicamente, el código malicioso aprovecha funciones del navegador destinadas a videollamadas para establecer canales de comunicación cifrados. De esta manera, la información sustraída no deja rastros convencionales en los registros habituales de los servidores web, dificultando su detección temprana por parte de los administradores.\n\nEste caso se enmarca en una tendencia más amplia de ataques recientes contra plataformas de comercio electrónico, redes de contenido de código abierto y servicios de terceros. Los atacantes suelen modificar scripts externos legítimos, como widgets de accesibilidad o herramientas de análisis, para utilizarlos como vectores de distribución. Esto permite que el código malicioso se ejecute en el navegador del usuario final justo en el momento en que este procede al pago de sus compras.\n\nLas investigaciones de ciberseguridad señalan que este tipo de amenazas no compromete directamente la infraestructura central de los sitios web afectados, sino que manipula elementos integrados de proveedores externos. Como resultado, múltiples comercios y plataformas digitales alrededor del mundo han enfrentado situaciones similares donde los atacantes logran recolectar información sensible de facturación y datos bancarios.\n\nEn cuanto a las medidas defensivas y de mitigación, la fuente no indica parches específicos ni procedimientos técnicos detallados para los usuarios o administradores, más allá de confirmar la eliminación de los componentes maliciosos de los sitios afectados una vez detectados.",
+  "x_text": "NOTICIA | Ataque de skimming mediante WebRTC compromete datos de tarjetas en una tienda australiana\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-ae7e46dbea821d3fb7302c59/?utm_source=x&utm_medium=social&utm_campaign=noticia-ae7e46dbea821d3fb7302c59\n#ciberseguridad"
+}

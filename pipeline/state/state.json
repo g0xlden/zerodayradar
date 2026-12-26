@@ -605,21 +605,45 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-25"
+    },
+    "noticia-e2f7fc1710f01712751d2938": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-ae7e46dbea821d3fb7302c59": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-b1b86a7fbec937cba901c495": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nNo se pudo leer el RSS de WeLiveSecurity."
+    },
+    {
+      "text": "Grupo de pagos Nexi sufre acceso no autorizado que expone datos de tarjetas y códigos de verificación\n\nLa compañía italiana Nexi detectó un acceso no autorizado a sus sistemas que comprometió información de transacciones de un grupo reducido de usuarios. El incidente afectó principalmente detalles de tarjetas y, en menor medida, códigos de verificación y datos de contacto.",
+      "draft": "noticia-e2f7fc1710f01712751d2938",
+      "draft_day": "2026-12-26",
+      "kev": false
+    },
+    {
+      "text": "Ataque de skimming mediante WebRTC compromete datos de tarjetas en una tienda australiana\n\nUna tienda de moda australiana reveló que más de 32,000 clientes pudieron sufrir el robo de sus datos bancarios debido a un ataque de skimming. La campaña maliciosa utilizó canales de videollamada para ocultar el robo y afectó diversas plataformas en línea.",
+      "draft": "noticia-ae7e46dbea821d3fb7302c59",
+      "draft_day": "2026-12-26",
+      "kev": false
+    },
+    {
+      "text": "Operación internacional liderada por Interpol confisca 142 millones de dólares e identifica a miles de sospechosos\n\nUna macrooperación policial global de cinco meses logró identificar a miles de sospechosos y confiscar millones en activos vinculados a fraudes financieros cibernéticos. Las autoridades bloquearon numerosas cuentas bancarias y congelaron monederos virtuales para frenar delitos transfronterizos.",
+      "draft": "noticia-b1b86a7fbec937cba901c495",
+      "draft_day": "2026-12-26",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-11": {
-      "Spamhaus DROP IPv4": 1757,
-      "Spamhaus DROP IPv6": 90,
-      "OpenPhish": 300,
-      "PhishTank": 42070,
-      "CERT Polonia": 131919,
-      "Emerging Threats": 1801,
-      "CINS": 15000,
-      "Tor exit nodes": 1312
-    },
     "2026-12-12": {
       "Spamhaus DROP IPv4": 1757,
       "Spamhaus DROP IPv6": 90,
@@ -755,6 +779,16 @@
       "OpenPhish": 297,
       "PhishTank": 39893,
       "CERT Polonia": 130086,
+      "Emerging Threats": 1884,
+      "CINS": 15000,
+      "Tor exit nodes": 1347
+    },
+    "2026-12-26": {
+      "Spamhaus DROP IPv4": 1769,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 300,
+      "PhishTank": 39848,
+      "CERT Polonia": 129943,
       "Emerging Threats": 1884,
       "CINS": 15000,
       "Tor exit nodes": 1347

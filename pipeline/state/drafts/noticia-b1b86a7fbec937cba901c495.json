@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-b1b86a7fbec937cba901c495",
+  "title": "Operación internacional liderada por Interpol confisca 142 millones de dólares e identifica a miles de sospechosos",
+  "summary": "Una macrooperación policial global de cinco meses logró identificar a miles de sospechosos y confiscar millones en activos vinculados a fraudes financieros cibernéticos. Las autoridades bloquearon numerosas cuentas bancarias y congelaron monederos virtuales para frenar delitos transfronterizos.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html"
+    }
+  ],
+  "body": "Una reciente intervención policial a escala global permitió identificar a miles de sospechosos y confiscar aproximadamente 142 millones de dólares en activos vinculados a delitos financieros habilitados por la tecnología. La iniciativa, denominada Operación HAECHI-VII, se desarrolló durante cinco meses y centró sus esfuerzos en combatir diversas modalidades de estafa digital y lavado de dinero.\n\nEl operativo, coordinado por Interpol con la participación de decenas de jurisdicciones y el apoyo de socios del sector privado, logró bloquear miles de cuentas bancarias y congelar múltiples monederos de activos virtuales. Los bienes incautados abarcan monedas fiduciarias, activos digitales y propiedades físicas, como vehículos e inmuebles, afectados por redes criminales que operaban a nivel internacional.\n\nLas investigaciones revelaron esquemas delictivos que afectaron a numerosos afectados mediante estafas de inversión, fraudes de compromiso de correo electrónico empresarial y engaños románticos, entre otras modalidades. Las autoridades destacaron casos específicos de recuperación de fondos y detenciones en distintas regiones gracias a la rápida actuación y al intercambio de información a través de los canales seguros de la organización policial.\n\nLa fuente no indica parches ni mitigaciones técnicas específicas para los usuarios, ya que el reporte se centra en los resultados de la acción policial y la cooperación internacional. Las autoridades enfatizaron la importancia de mantener una respuesta coordinada entre naciones para rastrear y recuperar los fondos ilícitos obtenidos mediante ingeniería social y esquemas fraudulentos en línea.",
+  "x_text": "NOTICIA | Operación internacional liderada por Interpol confisca 142 millones de dólares e identifica a miles de sospechosos\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-b1b86a7fbec937cba901c495/?utm_source=x&utm_medium=social&utm_campaign=noticia-b1b86a7fbec937cba901c495\n#ciberseguridad"
+}

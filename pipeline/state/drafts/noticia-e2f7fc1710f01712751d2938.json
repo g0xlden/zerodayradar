@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-e2f7fc1710f01712751d2938",
+  "title": "Grupo de pagos Nexi sufre acceso no autorizado que expone datos de tarjetas y códigos de verificación",
+  "summary": "La compañía italiana Nexi detectó un acceso no autorizado a sus sistemas que comprometió información de transacciones de un grupo reducido de usuarios. El incidente afectó principalmente detalles de tarjetas y, en menor medida, códigos de verificación y datos de contacto.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html"
+    }
+  ],
+  "body": "El grupo de pagos italiano Nexi informó recientemente sobre la detección de un acceso no autorizado a sus plataformas tecnológicas. Este incidente permitió que actores desconocidos sustrajeran información sensible vinculada a transacciones de pago, afectando a un número limitado de clientes de la institución financiera.\n\nLa situación impactó principalmente los detalles de las tarjetas bancarias utilizadas en las operaciones señaladas. En una proporción reducida de los casos, la filtración también abarcó los códigos de verificación de las tarjetas y, de manera aún más acotada, información de contacto de los usuarios afectados.\n\nEl suceso afecta directamente a los clientes cuyas transacciones formaron parte del volumen comprometido, así como a las redes de pago y entidades emisoras involucradas. Aunque la cifra total abarca aproximadamente 42.000 transacciones, la empresa remarcó que esta cantidad representa una fracción mínima frente a los miles de millones de operaciones que procesa de manera anual.\n\nEste evento adquiere relevancia en el sector financiero debido a la naturaleza sensible de los datos expuestos, lo que obligó a la compañía a activar protocolos de comunicación y respuesta. La firma destacó que los mecanismos de autenticación reforzada, como las notificaciones en dispositivos móviles y los datos biométricos, impiden que los datos robados puedan utilizarse por sí solos para concretar transacciones protegidas.\n\nComo medidas defensivas y de mitigación, la fuente indica que la organización implementó acciones de contención, reforzó los controles antifraude y de monitoreo, y alertó a la autoridad de protección de datos de Italia. Asimismo, se notificó a las redes de pago para que adopten resguardos adicionales y se recomendó a los usuarios mantenerse atentos a cualquier actividad inusual, reportándola de inmediato a sus bancos emisores.",
+  "x_text": "NOTICIA | Grupo de pagos Nexi sufre acceso no autorizado que expone datos de tarjetas y códigos de verificación\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-e2f7fc1710f01712751d2938/?utm_source=x&utm_medium=social&utm_campaign=noticia-e2f7fc1710f01712751d2938\n#ciberseguridad"
+}
