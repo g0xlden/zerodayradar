@@ -623,50 +623,26 @@
     },
     "radar-2026-s52": {
       "format": "radar",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-27"
     },
     "noticia-d83bcec0872da0222a12bc35": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-27"
     },
     "noticia-a5074d175fa4fdbc43be57ed": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-27"
     },
     "noticia-d2c15a6e4daa0fc9341d2627": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-27"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nNo se pudo leer el RSS de WeLiveSecurity."
-    },
-    {
-      "text": "Radar semanal | 20/12 al 26/12/2026\n\n6 CVEs nuevas en CISA KEV.",
-      "draft": "radar-2026-s52",
-      "draft_day": "2026-12-27",
-      "kev": false
-    },
-    {
-      "text": "Orlando Health sufre interrupciones tras ciberataque impulsado por la herramienta automatizada ARTEX\n\nEl sistema de salud Orlando Health confirmó interrupciones operativas tras un ataque informático perpetrado con la herramienta automatizada ARTEX. La organización desconectó selectivamente sus servidores y solicitó la intervención de expertos en ciberseguridad para contener la amenaza.",
-      "draft": "noticia-d83bcec0872da0222a12bc35",
-      "draft_day": "2026-12-27",
-      "kev": false
-    },
-    {
-      "text": "Coinbase sufre un incidente de seguridad en Navidad tras extracciones sospechosas\n\nUna falla de seguridad en la plataforma de Coinbase permitió a atacantes sustraer fondos corporativos el día de Navidad. La empresa afectada indicó que el error ya fue solucionado y que los recursos de los usuarios no sufrieron afectaciones.",
-      "draft": "noticia-a5074d175fa4fdbc43be57ed",
-      "draft_day": "2026-12-27",
-      "kev": false
-    },
-    {
-      "text": "Lanzamiento de Kali Linux 2026.4 con cinco nuevas herramientas y mejoras de seguridad\n\nSe ha lanzado la versión 2026.4 de Kali Linux, incorporando nuevas utilidades de hacking, el entorno de escritorio GNOME 51 y diversas actualizaciones para profesionales de la ciberseguridad. La fuente indica que los usuarios existentes pueden aplicar las actualizaciones mediante los comandos habituales del sistema.",
-      "draft": "noticia-d2c15a6e4daa0fc9341d2627",
-      "draft_day": "2026-12-27",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-13": {
@@ -845,6 +821,7 @@
     "2026-12-23": 3,
     "2026-12-24": 3,
     "2026-12-25": 3,
-    "2026-12-26": 3
+    "2026-12-26": 3,
+    "2026-12-27": 3
   }
 }
