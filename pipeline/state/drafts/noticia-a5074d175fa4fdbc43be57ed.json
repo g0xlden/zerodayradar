@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-a5074d175fa4fdbc43be57ed",
+  "title": "Coinbase sufre un incidente de seguridad en Navidad tras extracciones sospechosas",
+  "summary": "Una falla de seguridad en la plataforma de Coinbase permitió a atacantes sustraer fondos corporativos el día de Navidad. La empresa afectada indicó que el error ya fue solucionado y que los recursos de los usuarios no sufrieron afectaciones.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
+    }
+  ],
+  "body": "Una importante plataforma de intercambio de criptomonedas confirmó que actores maliciosos aprovecharon una vulnerabilidad en sus sistemas durante las festividades navideñas para extraer fondos corporativos. El incidente generó alertas tempranas por parte de investigadores de cadenas de bloques tras registrar movimientos inusuales de activos digitales en un periodo de pocas horas. Los fondos sustraídos incluyeron monedas estables y otros activos digitales que posteriormente fueron convertidos a diferentes criptomonedas por los sospechosos.\n\nEl problema afectó de manera directa los recursos de la empresa y no los fondos de los clientes, según los comunicados oficiales emitidos por los directivos de la organización. Los responsables de seguridad informaron que la brecha estuvo vinculada a la forma en que los sistemas gestionaban el procesamiento de los depósitos. A pesar de la magnitud de las extracciones reportadas por analistas externos, la compañía minimizó el impacto financiero en comparación con sus reservas totales y aseguró que las operaciones corporativas continúan con normalidad.\n\nEn cuanto a las medidas defensivas y de mitigación, la fuente indicó que la falla ya fue corregida mediante un parche aplicado en el sistema. Asimismo, las autoridades de la empresa colaboran en la investigación para dar con los responsables y trabajan en la recuperación de los activos involucrados, mientras que otras plataformas de intercambio ayudaron a congelar parte de los fondos transferidos por los sospechosos.\n\nEste suceso es relevante para la industria financiera digital porque demuestra los riesgos persistentes en la infraestructura de procesamiento de transacciones de grandes operadores del mercado de criptomonedas. La detección oportuna y la cooperación entre investigadores externos y plataformas permitieron bloquear parciales de los capitales movilizados, evidenciando la importancia de la trazabilidad en el análisis de cadenas de bloques.",
+  "x_text": "NOTICIA | Coinbase sufre un incidente de seguridad en Navidad tras extracciones sospechosas\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-a5074d175fa4fdbc43be57ed/?utm_source=x&utm_medium=social&utm_campaign=noticia-a5074d175fa4fdbc43be57ed\n#ciberseguridad"
+}

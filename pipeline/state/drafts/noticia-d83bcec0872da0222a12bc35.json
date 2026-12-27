@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-d83bcec0872da0222a12bc35",
+  "title": "Orlando Health sufre interrupciones tras ciberataque impulsado por la herramienta automatizada ARTEX",
+  "summary": "El sistema de salud Orlando Health confirmó interrupciones operativas tras un ataque informático perpetrado con la herramienta automatizada ARTEX. La organización desconectó selectivamente sus servidores y solicitó la intervención de expertos en ciberseguridad para contener la amenaza.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+    }
+  ],
+  "body": "El sistema de salud estadounidense Orlando Health confirmó que las recientes fallas en sus servicios se debieron a un ciberataque ejecutado mediante la herramienta automatizada ARTEX. Como medida de precaución para resguardar a los pacientes y al personal, la entidad decidió desconectar deliberadamente parte de su infraestructura tecnológica.\n\nLa interrupción afectó la operatividad diaria, obligando al personal médico a recurrir temporalmente al registro en papel y a utilizar formularios de recetas especiales debidamente autorizados por agencias gubernamentales. A pesar del incidente, la institución informó que la atención a los pacientes continuó y las salas de urgencias permanecieron abiertas durante la contingencia.\n\nA medida que avanzaban las labores de recuperación, la organización logró restablecer parcialmente el acceso al portal de pacientes, aunque servicios como la programación de citas, el pago de facturas y la solicitud de recetas se mantuvieron inhabilitados. Asimismo, el equipo técnico implementó el restablecimiento obligatorio de contraseñas para los empleados y recibió equipos informáticos adicionales para mitigar los retrasos operativos.\n\nRespecto a las medidas defensivas y de mitigación, las fuentes consultadas no detallan parches específicos ni instrucciones técnicas concretas sobre cómo solucionar la vulnerabilidad explotada, limitándose a señalar los trabajos de contención y verificación de seguridad realizados con el apoyo de especialistas externos para evaluar la integridad de los sistemas antes de su reconexión.",
+  "x_text": "NOTICIA | Orlando Health sufre interrupciones tras ciberataque impulsado por la herramienta automatizada ARTEX\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-d83bcec0872da0222a12bc35/?utm_source=x&utm_medium=social&utm_campaign=noticia-d83bcec0872da0222a12bc35\n#ciberseguridad"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-d2c15a6e4daa0fc9341d2627",
+  "title": "Lanzamiento de Kali Linux 2026.4 con cinco nuevas herramientas y mejoras de seguridad",
+  "summary": "Se ha lanzado la versión 2026.4 de Kali Linux, incorporando nuevas utilidades de hacking, el entorno de escritorio GNOME 51 y diversas actualizaciones para profesionales de la ciberseguridad. La fuente indica que los usuarios existentes pueden aplicar las actualizaciones mediante los comandos habituales del sistema.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/"
+    }
+  ],
+  "body": "La distribución Kali Linux ha presentado su versión 2026.4, la cual constituye la última actualización del año para esta plataforma orientada a la realización de pruebas de penetración y auditorías de seguridad. Esta nueva entrega introduce cinco herramientas enfocadas en el análisis de protocolos criptográficos, la automatización en el descubrimiento de superficies de ataque y la gestión de sesiones remotas, entre otras capacidades.\n\nAdemás de las nuevas utilidades, la actualización incluye la integración del entorno de escritorio GNOME 51, que aporta mejoras de rendimiento, optimizaciones en la grabación de pantalla y mayor fluidez visual. Asimismo, se han incorporado mejoras en el soporte de Kali NetHunter para dispositivos móviles y relojes inteligentes, ampliando las opciones para pruebas de penetración en hardware portátil.\n\nEn el plano defensivo y de mantenimiento, la distribución incorpora numerosas actualizaciones de paquetes y eleva la versión del núcleo del sistema operativo. La fuente destaca que se han aplicado correcciones de seguridad en múltiples componentes de software y se ha actualizado un paquete específico para eliminar una vulnerabilidad que permitía la elevación de privilegios.\n\nPara mitigar riesgos y mantener la integridad de los equipos, la fuente indica que los usuarios actuales pueden actualizar sus instalaciones directamente a través del gestor de paquetes del sistema, sin necesidad de descargar una nueva imagen de instalación completa.\n\nLa presencia de tecnologías como Linux y entornos móviles en la plataforma subraya la relevancia de estas actualizaciones para diversos ecosistemas tecnológicos utilizados globalmente, incluidos los implementados en América Latina, donde profesionales de la seguridad informática emplean estas herramientas para evaluar infraestructuras.",
+  "x_text": "NOTICIA | Lanzamiento de Kali Linux 2026.4 con cinco nuevas herramientas y mejoras de seguridad\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-d2c15a6e4daa0fc9341d2627/?utm_source=x&utm_medium=social&utm_campaign=noticia-d2c15a6e4daa0fc9341d2627\n#ciberseguridad"
+}
