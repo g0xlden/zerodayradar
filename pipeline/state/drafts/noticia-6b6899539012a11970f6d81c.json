@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-6b6899539012a11970f6d81c",
+  "title": "Plataforma de gestión HaloPSA desconecta sus servidores en la nube tras la divulgación pública de una cadena de vulnerabilidades críticas",
+  "summary": "Una cadena de fallas de seguridad sin autenticación permite la ejecución de código en servidores de HaloPSA. La empresa responsable suspendió temporalmente su infraestructura alojada en la nube como medida preventiva mientras implementa parches para las fallas identificadas.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html"
+    }
+  ],
+  "body": "La compañía responsable de HaloPSA decidió suspender todas sus instancias alojadas en la nube de manera preventiva tras la divulgación pública de una cadena de vulnerabilidades que permite ejecutar código en los servidores sin necesidad de iniciar sesión. El incidente afecta a la plataforma utilizada por equipos de tecnología y proveedores de servicios administrados para gestionar soporte, facturación y operaciones con clientes. Esta situación es de gran relevancia debido a que los servidores de la aplicación almacenan credenciales de acceso a los sistemas de los clientes y se conectan con herramientas de monitoreo remoto.\n\nLa falla inicial comienza en un punto de acceso para la creación de tickets, donde una consulta de base de datos no segura puede ser alcanzada sin credenciales para crear una aplicación con privilegios de administrador. Etapas posteriores de la cadena permiten escribir archivos en el servidor y ejecutar código mediante una herramienta integrada de conversión de documentos. Investigadores de seguridad informaron sobre el desarrollo del ataque, el cual fue analizado y revisado por múltiples firmas del sector, aunque no se reportaron explotaciones activas en los registros revisados al momento de las evaluaciones iniciales.\n\nComo medidas defensivas, el proveedor de la plataforma indicó a los operadores de servidores locales que deben bloquear solicitudes específicas en un cortafuegos de aplicaciones web o apagar el servidor si no cuentan con dicha protección, hasta que se publique una versión corregida de forma oficial. Asimismo, las recomendaciones de seguridad sugieren revisar la presencia de cuentas de administrador no reconocidas, aplicaciones de API no autorizadas, archivos inusuales en directorios de adjuntos y procesos inesperados iniciados por la herramienta integrada del sistema.\n\nPara los clientes con implementaciones locales, la instalación de las futuras actualizaciones requerirá un procedimiento manual que incluye la descarga del paquete desde el portal de soporte, la ejecución del actualizador y el reinicio del sitio. Los análisis técnicos advierten que la aplicación de una actualización de seguridad no elimina el acceso obtenido de forma previa por un atacante, por lo que se aconseja a los administradores preservar los registros del sistema, aislar los equipos comprometidos, rotar las credenciales expuestas y reconstruir las máquinas donde se confirme la ejecución de código.",
+  "x_text": "NOTICIA | Plataforma de gestión HaloPSA desconecta sus servidores en la nube tras la divulgación pública de una cadena de vulnerabilidades críticas\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-6b6899539012a11970f6d81c/?utm_source=x&utm_medium=social&utm_campaign=noticia-6b6899539012a11970f6d81c\n#ciberseguridad"
+}

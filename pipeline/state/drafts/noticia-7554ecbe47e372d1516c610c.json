@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-7554ecbe47e372d1516c610c",
+  "title": "Vulnerabilidad crítica en Apache ActiveMQ permite ejecución remota de código sin autenticación",
+  "summary": "Una falla grave en Apache ActiveMQ Classic permite a atacantes ejecutar código sin autenticarse si el intermediario mantiene un conector WebSocket activo y accesible. El proyecto lanzó las versiones corregidas y recomienda desactivar dichos conectores o restringir el acceso como medida preventiva.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+    }
+  ],
+  "body": "Una vulnerabilidad crítica descubierta en el intermediario de mensajes Apache ActiveMQ Classic pone en riesgo a diversas instalaciones que mantienen conectores WebSocket habilitados y accesibles desde la red. Este fallo permite que un atacante envíe solicitudes de conexión especialmente diseñadas para que el sistema cargue configuraciones bajo su control antes de verificar la identidad del emisor. Como resultado, las credenciales y las reglas de acceso pierden su efecto defensivo, permitiendo la ejecución de código con los privilegios del proceso afectado.\n\nEl problema impacta a un amplio rango de versiones de la rama Classic del software. Según los detalles proporcionados, las solicitudes maliciosas son procesadas de inmediato por el intermediario sin importar las contraseñas configuradas previamente. Aunque las versiones estándar recientes desactivan esta característica por omisión, aquellas instalaciones que heredaron archivos de configuración antiguos durante sus actualizaciones pueden conservar el conector expuesto, por lo que el número de versión por sí solo no determina el nivel de riesgo.\n\nPara hacer frente a esta situación, la organización responsable publicó actualizaciones correctivas en las versiones más recientes. Como el defecto requiere que el conector de red esté accesible para materializarse, la fuente indica que los administradores deben deshabilitar los canales WS o WSS que no sean necesarios, o en su defecto, limitar estrictamente qué clientes pueden conectarse a ellos hasta que se aplique la actualización correspondiente. En cuanto a mitigaciones alternativas, la advertencia oficial no detalla soluciones temporales adicionales aparte de la restricción del servicio.\n\nLa relevancia de esta tecnología en la región latinoamericana abarca a numerosas empresas y organizaciones que utilizan la plataforma para la gestión de mensajes en arquitecturas empresariales y sistemas distribuidos. Si bien los reportes disponibles no detallan casos específicos de explotación en la zona, la presencia de este intermediario en infraestructuras críticas locales exige una revisión exhaustiva de los archivos de configuración para confirmar si los puertos de red permanecen abiertos de forma involuntaria.\n\nAdicionalmente, el proyecto divulgó múltiples advertencias de seguridad que abarcan otros componentes y complementos del ecosistema. Entre estos avisos se encuentran correcciones para paquetes de proveedores de Apache Airflow, así como fallas asociadas a la gestión de permisos en integraciones específicas, las cuales requieren actualizaciones independientes y revisiones en los privilegios asignados a los usuarios dentro de las plataformas afectadas.",
+  "x_text": "NOTICIA | Vulnerabilidad crítica en Apache ActiveMQ permite ejecución remota de código sin autenticación\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-7554ecbe47e372d1516c610c/?utm_source=x&utm_medium=social&utm_campaign=noticia-7554ecbe47e372d1516c610c\n#ciberseguridad"
+}

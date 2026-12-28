@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-fe5e5d7699d51489a637dade",
+  "title": "Vulnerabilidad crítica en la herramienta de monitoreo Cacti permite crear cuentas de administrador sin autenticación en configuraciones de Nginx",
+  "summary": "Una falla crítica en Cacti afecta a múltiples versiones de la herramienta y permite eludir los controles de acceso mediante configuraciones específicas de Nginx. El problema es relevante porque expone sistemas de red y la fuente indica medidas de mitigación basadas en ajustes de servidor.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+    }
+  ],
+  "body": "Un investigador de seguridad descubrió una falla grave en la herramienta de monitoreo de red Cacti que posibilita la creación no autorizada de cuentas de administrador permanentes sin necesidad de iniciar sesión. El problema se manifiesta específicamente en entornos donde el servidor web Nginx transfiere peticiones al procesador PHP sin verificar de manera previa la existencia real del archivo solicitado, lo que permite desviar el flujo de validación de identidad.\n\nEsta vulnerabilidad afecta a las versiones de la herramienta comprendidas entre la 1.2.0 y la 1.2.31, y su gravedad radica en que la aplicación omite las revisiones de inicio de sesión para páginas específicas basándose en el nombre del archivo al final de la ruta. Al manipular la ruta de la solicitud, el sistema ejecuta funciones administrativas críticas creyendo que se trata de una página pública, permitiendo así que atacantes con acceso de red configuren privilegios elevados.\n\nLa relevancia de este hallazgo radica en el potencial impacto sobre la infraestructura de redes monitoreadas, ya que la falla también puede exponer información sensible de dispositivos conectados, como las cadenas de comunidad SNMP que operan de manera similar a contraseñas compartidas. Aunque hasta el momento no se han confirmado ataques activos en entornos de producción, la puntuación de gravedad asignada refleja el riesgo potencial para los administradores de sistemas que utilicen combinaciones vulnerables.\n\nLa fuente del aviso no incluye una nueva versión publicada con correcciones oficiales, por lo que la mitigación depende exclusivamente de ajustes defensivos en la configuración del servidor web y del entorno de ejecución. Entre las recomendaciones se indica agregar una verificación explícita para asegurar que los archivos solicitados existan antes de procesarlos, o bien modificar el parámetro correspondiente en la configuración de PHP-FPM para evitar la interpretación incorrecta de rutas.\n\nAsimismo, en el contexto de la tecnología Nginx, utilizada ampliamente en servidores web en Latinoamérica y el mundo, es fundamental revisar cada uno de los bloques de configuración activos, incluyendo sitios predeterminados y alias que puedan servir la aplicación. Las autoridades y fuentes recomiendan limitar el acceso a la interfaz web, auditar las cuentas de usuario existentes por si ya se hubieran creado registros no deseados y verificar la integridad de las credenciales de dispositivos monitoreados.",
+  "x_text": "NOTICIA | Vulnerabilidad crítica en la herramienta de monitoreo Cacti permite crear cuentas de administrador sin autenticación en configuraciones de Nginx\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-fe5e5d7699d51489a637dade/?utm_source=x&utm_medium=social&utm_campaign=noticia-fe5e5d7699d51489a637dade\n#ciberseguridad"
+}

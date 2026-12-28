@@ -640,9 +640,43 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-27"
+    },
+    "noticia-fe5e5d7699d51489a637dade": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-7554ecbe47e372d1516c610c": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-6b6899539012a11970f6d81c": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nNo se pudo leer el RSS de WeLiveSecurity.\nNo se generó el resumen de una noticia (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "Vulnerabilidad crítica en la herramienta de monitoreo Cacti permite crear cuentas de administrador sin autenticación en configuraciones de Nginx\n\nUna falla crítica en Cacti afecta a múltiples versiones de la herramienta y permite eludir los controles de acceso mediante configuraciones específicas de Nginx. El problema es relevante porque expone sistemas de red y la fuente indica medidas de mitigación basadas en ajustes de servidor.",
+      "draft": "noticia-fe5e5d7699d51489a637dade",
+      "draft_day": "2026-12-28",
+      "kev": false
+    },
+    {
+      "text": "Vulnerabilidad crítica en Apache ActiveMQ permite ejecución remota de código sin autenticación\n\nUna falla grave en Apache ActiveMQ Classic permite a atacantes ejecutar código sin autenticarse si el intermediario mantiene un conector WebSocket activo y accesible. El proyecto lanzó las versiones corregidas y recomienda desactivar dichos conectores o restringir el acceso como medida preventiva.",
+      "draft": "noticia-7554ecbe47e372d1516c610c",
+      "draft_day": "2026-12-28",
+      "kev": false
+    },
+    {
+      "text": "Plataforma de gestión HaloPSA desconecta sus servidores en la nube tras la divulgación pública de una cadena de vulnerabilidades críticas\n\nUna cadena de fallas de seguridad sin autenticación permite la ejecución de código en servidores de HaloPSA. La empresa responsable suspendió temporalmente su infraestructura alojada en la nube como medida preventiva mientras implementa parches para las fallas identificadas.",
+      "draft": "noticia-6b6899539012a11970f6d81c",
+      "draft_day": "2026-12-28",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-14": {
@@ -788,8 +822,8 @@
       "Spamhaus DROP IPv4": 1768,
       "Spamhaus DROP IPv6": 91,
       "OpenPhish": 235,
-      "PhishTank": 39693,
-      "CERT Polonia": 129514,
+      "PhishTank": 39802,
+      "CERT Polonia": 129515,
       "Emerging Threats": 1884,
       "CINS": 15000,
       "Tor exit nodes": 1342
