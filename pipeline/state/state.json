@@ -678,40 +678,21 @@
     },
     "cve-2026-148989": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-29"
     },
     "cve-2026-149112": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-29"
     },
     "cve-2026-149385": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-29"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Alerta | ActiveMQ: CVE-2026-148989\n\nActiveMQ: CVSS 9.1. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-148989",
-      "draft_day": "2026-12-29",
-      "kev": false
-    },
-    {
-      "text": "Alerta | ActiveMQ: CVE-2026-149112\n\nActiveMQ: CVSS 9.1. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-149112",
-      "draft_day": "2026-12-29",
-      "kev": false
-    },
-    {
-      "text": "Alerta | Microsoft: CVE-2026-149385\n\nMicrosoft: CVSS 9.1. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-149385",
-      "draft_day": "2026-12-29",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-15": {
@@ -875,7 +856,8 @@
     "2026-12-22": 3,
     "2026-12-23": 3,
     "2026-12-24": 1,
-    "2026-12-28": 1
+    "2026-12-28": 1,
+    "2026-12-29": 3
   },
   "daily_news_deliveries": {
     "2026-12-15": 3,
