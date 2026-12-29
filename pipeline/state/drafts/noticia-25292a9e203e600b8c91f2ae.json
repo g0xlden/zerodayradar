@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-25292a9e203e600b8c91f2ae",
+  "title": "Brecha de seguridad en Citrix Endpoint Management expone datos y credenciales de clientes en la nube",
+  "summary": "Un actor malicioso ingresó a un servicio en nube de gestión de dispositivos y copió información confidencial. El incidente afecta a varios usuarios y motivó una solicitud general para rotar credenciales y certificados.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+    }
+  ],
+  "body": "Un atacante vulneró la plataforma en la nube Citrix Endpoint Management, utilizada por las organizaciones para administrar los dispositivos de sus empleados, y sustrajo información de los clientes. El acceso inicial se logró mediante una vulnerabilidad conocida en un componente de software obsoleto utilizado por el servicio alojado, lo que permitió al intruso tomar el control de un servidor en la nube y acceder a bases de datos y copias de seguridad.\n\nEl incidente impacta a los usuarios del servicio en la nube, comprometiendo tanto datos personales como credenciales y llaves almacenadas. Entre la información expuesta figuran nombres de usuario, correos electrónicos, números de teléfono, detalles de dispositivos, historiales de ubicación y secretos que se extienden a directorios corporativos, redes inalámbricas y redes privadas virtuales.\n\nLa relevancia de este suceso radica en la criticidad de los elementos expuestos, los cuales podrían facilitar accesos no autorizados a otros sistemas corporativos vinculados. La compañía afectada indicó que considera comprometido todo valor almacenado en la plataforma para los clientes afectados, incluidos los datos cifrados.\n\nComo medidas defensivas, la fuente señala que el proveedor cortó el acceso del atacante, aisló y reconstruyó los servidores afectados, y aplicó correcciones en el servicio alojado. Adicionalmente, se insta a todos los clientes a renovar fichas de acceso, certificados, contraseñas de directorios corporativos y credenciales de redes, además de revisar los dispositivos en busca de actividad inusual y alertar a los usuarios sobre posibles intentos de estafa.\n\nLa tecnología involucrada en este incidente, como los productos de Citrix y los motores de software afectados, tiene una amplia adopción en infraestructuras corporativas de diversas regiones, incluida Latinoamérica, lo que resalta la importancia de que las organizaciones locales verifiquen sus configuraciones y sigan las recomendaciones de seguridad pertinentes.",
+  "x_text": "NOTICIA | Brecha de seguridad en Citrix Endpoint Management expone datos y credenciales de clientes en la nube\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-25292a9e203e600b8c91f2ae/?utm_source=x&utm_medium=social&utm_campaign=noticia-25292a9e203e600b8c91f2ae\n#ciberseguridad"
+}

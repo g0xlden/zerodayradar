@@ -660,21 +660,45 @@
       "format": "alerta",
       "status": "pending",
       "sent_on": "2026-12-28"
+    },
+    "noticia-456897b9712a47f61416af4f": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-3bc5bd7cdf7740126638ece6": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-25292a9e203e600b8c91f2ae": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se pudo leer el RSS de WeLiveSecurity."
+    },
+    {
+      "text": "Detectan explotación activa de vulnerabilidad crítica en servidores locales de HaloPSA\n\nLa empresa Halo confirmó ataques limitados contra instancias autohospedadas de su plataforma HaloPSA tras la divulgación de un fallo crítico. La vulnerabilidad permite a atacantes obtener privilegios elevados de administrador y ejecutar comandos en servidores con sistemas operativos Windows.",
+      "draft": "noticia-456897b9712a47f61416af4f",
+      "draft_day": "2026-12-29",
+      "kev": false
+    },
+    {
+      "text": "Una brecha de seguridad en la VPN Lantern expone claves de firma digital y afecta la distribución de APKs y Linux\n\nUna organización sin fines de lucro que desarrolla una herramienta anti-censura sufrió una filtración que expuso claves de firma digital. Esto afecta a usuarios que descargan aplicaciones de Android de forma directa y a ciertos paquetes de Linux.",
+      "draft": "noticia-3bc5bd7cdf7740126638ece6",
+      "draft_day": "2026-12-29",
+      "kev": false
+    },
+    {
+      "text": "Brecha de seguridad en Citrix Endpoint Management expone datos y credenciales de clientes en la nube\n\nUn actor malicioso ingresó a un servicio en nube de gestión de dispositivos y copió información confidencial. El incidente afecta a varios usuarios y motivó una solicitud general para rotar credenciales y certificados.",
+      "draft": "noticia-25292a9e203e600b8c91f2ae",
+      "draft_day": "2026-12-29",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-14": {
-      "Spamhaus DROP IPv4": 1756,
-      "Spamhaus DROP IPv6": 90,
-      "OpenPhish": 300,
-      "PhishTank": 41821,
-      "CERT Polonia": 131416,
-      "Emerging Threats": 1777,
-      "CINS": 15000,
-      "Tor exit nodes": 1354
-    },
     "2026-12-15": {
       "Spamhaus DROP IPv4": 1752,
       "Spamhaus DROP IPv6": 90,
@@ -813,6 +837,16 @@
       "Emerging Threats": 1865,
       "CINS": 15000,
       "Tor exit nodes": 1344
+    },
+    "2026-12-29": {
+      "Spamhaus DROP IPv4": 1768,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 298,
+      "PhishTank": 39986,
+      "CERT Polonia": 129552,
+      "Emerging Threats": 1865,
+      "CINS": 15000,
+      "Tor exit nodes": 1347
     }
   },
   "last_update": "2026-12-10",

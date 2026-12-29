@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-3bc5bd7cdf7740126638ece6",
+  "title": "Una brecha de seguridad en la VPN Lantern expone claves de firma digital y afecta la distribución de APKs y Linux",
+  "summary": "Una organización sin fines de lucro que desarrolla una herramienta anti-censura sufrió una filtración que expuso claves de firma digital. Esto afecta a usuarios que descargan aplicaciones de Android de forma directa y a ciertos paquetes de Linux.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html"
+    }
+  ],
+  "body": "Una importante filtración de seguridad afectó a la red de una herramienta sin fines de lucro diseñada para evadir la censura en internet. Durante un acceso no autorizado ocurrido en diciembre, intrusos obtuvieron acceso a diversas credenciales, incluyendo claves utilizadas para firmar paquetes de software. Este incidente impacta principalmente a los desarrolladores de la plataforma y a una parte de su infraestructura de distribución de archivos.\n\nEl problema concierne de manera directa a los usuarios que descargan las aplicaciones para Android desde canales directos o repositorios externos, ya que Google Play utiliza un sistema de firmas separado que ya fue actualizado. Asimismo, los administradores que gestionan paquetes de Linux y los usuarios de ciertos módulos de transporte se vieron afectados por la exposición de credenciales almacenadas en servidores de producción. La filtración también expuso información de cuentas, incluyendo direcciones de correo electrónico y datos de uso.\n\nEste caso es de gran relevancia debido a la naturaleza de la herramienta, empleada masivamente en regiones donde la conectividad está estrictamente controlada. Dado que los registros de usuarios filtrados pueden asociar a las personas con el uso de software prohibido por ciertos gobiernos, la exposición representa un riesgo potencial para la privacidad de millones de personas que dependen de este servicio para acceder a información libre.\n\nEn cuanto a Latinoamérica, la alta penetración de dispositivos móviles con el sistema operativo Android en la región convierte este tipo de incidentes en un recordatorio sobre la importancia de la seguridad en la cadena de suministro de aplicaciones. Aunque la fuente no confirma un impacto local específico ni reportes masivos en la zona, los usuarios latinoamericanos que descargan software mediante repositorios alternativos o fuentes directas comparten los mismos riesgos de seguridad descritos en el análisis de la brecha.\n\nComo medidas defensivas, la fuente indica que los usuarios de Android deben obtener la aplicación y sus actualizaciones exclusivamente desde canales oficiales y evitar archivos APK ofrecidos en chats o sitios de compartición. Para los servidores de Linux, se ha documentado un procedimiento mediante comandos específicos para actualizar los llaveros de seguridad y verificar las claves GPG correspondientes. La fuente no indica parches ni migraciones publicadas para actualizar las firmas en las copias de Android ya instaladas en los dispositivos.",
+  "x_text": "NOTICIA | Una brecha de seguridad en la VPN Lantern expone claves de firma digital y afecta la distribución de APKs y Linux\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-3bc5bd7cdf7740126638ece6/?utm_source=x&utm_medium=social&utm_campaign=noticia-3bc5bd7cdf7740126638ece6\n#ciberseguridad"
+}

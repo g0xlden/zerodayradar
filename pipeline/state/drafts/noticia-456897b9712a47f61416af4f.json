@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-456897b9712a47f61416af4f",
+  "title": "Detectan explotación activa de vulnerabilidad crítica en servidores locales de HaloPSA",
+  "summary": "La empresa Halo confirmó ataques limitados contra instancias autohospedadas de su plataforma HaloPSA tras la divulgación de un fallo crítico. La vulnerabilidad permite a atacantes obtener privilegios elevados de administrador y ejecutar comandos en servidores con sistemas operativos Windows.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html"
+    }
+  ],
+  "body": "La compañía responsable de la plataforma de automatización de servicios profesionales HaloPSA reveló que actores maliciosos han comenzado a explotar de forma limitada una vulnerabilidad de día cero. El fallo de seguridad, denominado Halo2Shell, afecta directamente a aquellos servidores autohospedados que todavía no han aplicado las actualizaciones correspondientes. Por el contrario, los entornos alojados en la nube de la empresa fueron protegidos de manera preventiva y no muestran indicios de haber sido comprometidos.\n\nLa incidencia cobra relevancia debido a que el fallo otorga acceso administrativo no autenticado, permitiendo restablecer credenciales de administrador y obtener una consola de comandos con privilegios elevados en el servidor subyacente. Investigadores de seguridad informaron que la brecha puede ser aprovechada para ejecutar programas de manera remota, alterar la configuración del sistema e intentar acciones posteriores al acceso inicial. Una organización ya resultó afectada en este incidente antes de actualizar su software.\n\nComo medidas defensivas, el proveedor aconseja a los administradores de instancias autohospedadas actualizar de inmediato a las versiones estables o beta indicadas por la compañía. Asimismo, la fuente destaca que aplicar el parche únicamente previene futuras intrusiones pero no elimina accesos previos, por lo que es indispensable realizar respaldos, revisar registros de actividad y verificar las cuentas de usuario. La fuente también recomienda revisar los permisos de la cuenta de SQL Server y asegurarse de que funciones específicas de ejecución de comandos se mantengan deshabilitadas.\n\nEn caso de sospechar de una intrusión previa, las directrices de la empresa señalan que se debe aislar el equipo afectado, conservar la bitácora de eventos y contactar al soporte técnico con los hallazgos. Los usuarios deben auditar la presencia de archivos inusuales, tareas programadas o cuentas locales creadas después de los eventos sospechosos para descartar cualquier persistencia de los atacantes.",
+  "x_text": "NOTICIA | Detectan explotación activa de vulnerabilidad crítica en servidores locales de HaloPSA\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-456897b9712a47f61416af4f/?utm_source=x&utm_medium=social&utm_campaign=noticia-456897b9712a47f61416af4f\n#ciberseguridad"
+}
