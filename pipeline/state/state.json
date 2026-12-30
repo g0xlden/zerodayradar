@@ -708,40 +708,21 @@
     },
     "cve-2026-160619": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-30"
     },
     "cve-2026-160616": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-30"
     },
     "cve-2026-157741": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-30"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Alerta | MF: CVE-2026-160619\n\nMF: CVSS 9.2. En CISA KEV: se explota.",
-      "draft": "cve-2026-160619",
-      "draft_day": "2026-12-30",
-      "kev": true
-    },
-    {
-      "text": "Alerta | PaperCut NG/MF: CVE-2026-160616\n\nPaperCut NG/MF: CVSS 7.1. En CISA KEV: se explota.",
-      "draft": "cve-2026-160616",
-      "draft_day": "2026-12-30",
-      "kev": true
-    },
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-157741\n\nLinux Kernel: CVSS 9.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-157741",
-      "draft_day": "2026-12-30",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-16": {
@@ -905,7 +886,8 @@
     "2026-12-23": 3,
     "2026-12-24": 1,
     "2026-12-28": 1,
-    "2026-12-29": 3
+    "2026-12-29": 3,
+    "2026-12-30": 3
   },
   "daily_news_deliveries": {
     "2026-12-16": 3,
