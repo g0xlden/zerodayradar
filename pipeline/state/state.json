@@ -697,32 +697,19 @@
     },
     "noticia-eaf74871c5d0baa0cae30746": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-30"
     },
     "noticia-20719502430677a89b8d22ea": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-30"
     }
   },
   "outbox": [
     {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se pudo leer el RSS de WeLiveSecurity.\nNo se generó el resumen de una noticia (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
-    },
-    {
       "text": "PaperCut lanza parches de emergencia para corregir siete vulnerabilidades explotadas en ataques de día cero\n\nLa empresa de software de gestión de impresión PaperCut publicó actualizaciones urgentes para solucionar múltiples fallos de seguridad utilizados en ataques recientes. La problemática afecta a los sistemas expuestos a internet en diversas plataformas operativas.",
       "draft": "noticia-4366badecf792280f1365e62",
-      "draft_day": "2026-12-30",
-      "kev": false
-    },
-    {
-      "text": "Vulnerabilidad crítica de ejecución remota en agente de inteligencia artificial es explotada activamente\n\nUna falla crítica en un proyecto de código abierto de ByteDance permite la ejecución de comandos sin autenticación y está siendo aprovechada en ataques. Las investigaciones revelan que el paquete de distribución no recibió la actualización correspondiente a pesar de las correcciones iniciales en el código fuente.",
-      "draft": "noticia-eaf74871c5d0baa0cae30746",
-      "draft_day": "2026-12-30",
-      "kev": false
-    },
-    {
-      "text": "Wyoming declara estado de emergencia tras una serie de ciberataques contra sistemas gubernamentales\n\nEl estado de Wyoming declaró estado de emergencia tras sufrir múltiples ciberataques que afectaron la infraestructura tecnológica gubernamental y provocaron el robo de información personal. Las autoridades estatales implementaron medidas de mitigación y evaluaciones de seguridad en más de treinta dependencias.",
-      "draft": "noticia-20719502430677a89b8d22ea",
       "draft_day": "2026-12-30",
       "kev": false
     }
@@ -906,6 +893,7 @@
     "2026-12-26": 3,
     "2026-12-27": 3,
     "2026-12-28": 3,
-    "2026-12-29": 3
+    "2026-12-29": 3,
+    "2026-12-30": 2
   }
 }
