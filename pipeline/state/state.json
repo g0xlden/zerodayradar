@@ -705,9 +705,43 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-30"
+    },
+    "cve-2026-160619": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-160616": {
+      "format": "alerta",
+      "status": "pending"
+    },
+    "cve-2026-157741": {
+      "format": "alerta",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
+    },
+    {
+      "text": "Alerta | MF: CVE-2026-160619\n\nMF: CVSS 9.2. En CISA KEV: se explota.",
+      "draft": "cve-2026-160619",
+      "draft_day": "2026-12-30",
+      "kev": true
+    },
+    {
+      "text": "Alerta | PaperCut NG/MF: CVE-2026-160616\n\nPaperCut NG/MF: CVSS 7.1. En CISA KEV: se explota.",
+      "draft": "cve-2026-160616",
+      "draft_day": "2026-12-30",
+      "kev": true
+    },
+    {
+      "text": "Alerta | Linux Kernel: CVE-2026-157741\n\nLinux Kernel: CVSS 9.8. Sin explotación conocida según CISA KEV.",
+      "draft": "cve-2026-157741",
+      "draft_day": "2026-12-30",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-16": {
@@ -853,11 +887,11 @@
       "Spamhaus DROP IPv4": 1768,
       "Spamhaus DROP IPv6": 91,
       "OpenPhish": 300,
-      "PhishTank": 39784,
-      "CERT Polonia": 129418,
+      "PhishTank": 39769,
+      "CERT Polonia": 129350,
       "Emerging Threats": 1856,
       "CINS": 15000,
-      "Tor exit nodes": 1347
+      "Tor exit nodes": 1350
     }
   },
   "last_update": "2026-12-10",
