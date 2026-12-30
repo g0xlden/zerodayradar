@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-4366badecf792280f1365e62",
+  "title": "PaperCut lanza parches de emergencia para corregir siete vulnerabilidades explotadas en ataques de día cero",
+  "summary": "La empresa de software de gestión de impresión PaperCut publicó actualizaciones urgentes para solucionar múltiples fallos de seguridad utilizados en ataques recientes. La problemática afecta a los sistemas expuestos a internet en diversas plataformas operativas.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/"
+    }
+  ],
+  "body": "El proveedor de software de gestión de impresión PaperCut ha lanzado actualizaciones de seguridad urgentes para corregir un total de siete vulnerabilidades que afectaban a sus aplicaciones NG y MF. Las investigaciones revelaron que los atacantes encadenaron múltiples fallos en varias etapas para lograr la ejecución remota de código en los equipos afectados. Estas incidencias fueron identificadas mediante el análisis de incidentes en servidores expuestos a internet y la colaboración de entidades externas especializadas en amenazas informáticas.\n\nLa situación representa un riesgo significativo para las organizaciones que utilizan estas herramientas de impresión en servidores accesibles desde la red pública. El problema abarca a múltiples versiones previas de las soluciones en distintos sistemas operativos, lo que expone a los administradores de sistemas a posibles intrusiones si no se actualizan los entornos de manera oportuna. La gravedad de las fallas motivó al fabricante a emitir advertencias previas y a priorizar el lanzamiento de los parches antes de que concluyera el periodo anual habitual.\n\nPara mitigar los riesgos asociados, el fabricante indicó que los usuarios deben instalar las versiones corregidas más recientes de las ramas soportadas. Adicionalmente, se recomendó bloquear el acceso externo a los servidores hasta completar la actualización, revisar los registros en busca de modificaciones no autorizadas y reinstalar por completo los sistemas en caso de sospechar de una intrusión previa.\n\nEn el contexto de la región latinoamericana, las herramientas de virtualización y gestión empresarial como las de VMware y vCenter suelen ser componentes críticos en las infraestructuras corporativas locales, lo que subraya la importancia de mantener una vigilancia estricta sobre cualquier aviso de seguridad en plataformas de administración expuestas a internet, aunque la fuente original no especifique un impacto numérico o geográfico concreto para la región.",
+  "x_text": "NOTICIA | PaperCut lanza parches de emergencia para corregir siete vulnerabilidades explotadas en ataques de día cero\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-4366badecf792280f1365e62/?utm_source=x&utm_medium=social&utm_campaign=noticia-4366badecf792280f1365e62\n#ciberseguridad"
+}

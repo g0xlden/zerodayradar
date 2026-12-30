@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-eaf74871c5d0baa0cae30746",
+  "title": "Vulnerabilidad crítica de ejecución remota en agente de inteligencia artificial es explotada activamente",
+  "summary": "Una falla crítica en un proyecto de código abierto de ByteDance permite la ejecución de comandos sin autenticación y está siendo aprovechada en ataques. Las investigaciones revelan que el paquete de distribución no recibió la actualización correspondiente a pesar de las correcciones iniciales en el código fuente.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+    }
+  ],
+  "body": "Se ha detectado la explotación activa de una vulnerabilidad de máxima gravedad en un proyecto de agente de inteligencia artificial de código abierto desarrollado por ByteDance. El fallo de seguridad permite a atacantes ejecutar comandos arbitrarios de forma remota y sin necesidad de autenticación, además de facilitar la lectura y escritura no autorizada de archivos en el sistema. Los servidores afectados configuran de manera predeterminada interfaces de red que quedan expuestas y carecen de mecanismos de control de acceso.\n\nEl problema afecta a los usuarios que emplean las herramientas del proyecto en modo HTTP debido a fallos en la vinculación de red. Investigadores de seguridad informaron sobre el error al proveedor y advirtieron que, aunque la corrección fue aplicada en el repositorio oficial de código fuente, esta nunca se publicó en el paquete de distribución oficial utilizado para instalaciones habituales. Adicionalmente, se identificó un segundo problema relacionado con la validación de encabezados que permitiría ataques desde páginas web bajo ciertas condiciones en la red.\n\nLa importancia de este incidente radica en que la vulnerabilidad principal ya forma parte de catálogos de explotación activa tras detectarse intentos maliciosos dirigidos a redes de señuelo. La falta de sincronización entre el código fuente corregido y los paquetes públicos deja a las implementaciones actuales expuestas. Esto representa un riesgo significativo para los entornos de desarrollo donde se ejecutan estas tecnologías autónomas con amplios privilegios sobre los equipos locales.\n\nPara mitigar los riesgos ante la ausencia de una actualización formal en el repositorio de paquetes, la fuente recomienda cambiar los servidores afectados al modo de comunicación estándar por entrada y salida estándar, o bien remover y aislar los componentes vulnerables. Asimismo, se aconseja a las organizaciones revisar los sistemas potencialmente expuestos en busca de actividad no autorizada y proceder a rotar credenciales de acceso, llaves criptográficas y tokens de autenticación.\n\nEn lo que respecta al contexto regional de Latinoamérica, la mención de productos de la marca Ivanti en los registros de referencia demuestra la persistencia global de fallas críticas de ejecución remota de código en plataformas de gestión empresarial, un vector de ataque que frecuentemente afecta a organizaciones en diversos países de la región debido a la exposición de servicios corporativos en Internet.",
+  "x_text": "NOTICIA | Vulnerabilidad crítica de ejecución remota en agente de inteligencia artificial es explotada activamente\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-eaf74871c5d0baa0cae30746/?utm_source=x&utm_medium=social&utm_campaign=noticia-eaf74871c5d0baa0cae30746\n#ciberseguridad"
+}

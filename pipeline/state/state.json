@@ -690,21 +690,45 @@
       "format": "alerta",
       "status": "pending",
       "sent_on": "2026-12-29"
+    },
+    "noticia-4366badecf792280f1365e62": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-eaf74871c5d0baa0cae30746": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-20719502430677a89b8d22ea": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se pudo leer el RSS de WeLiveSecurity.\nNo se generó el resumen de una noticia (Gemini HTTP 503 en gemini-3.5-flash-lite; GitHub Models JSONDecodeError)."
+    },
+    {
+      "text": "PaperCut lanza parches de emergencia para corregir siete vulnerabilidades explotadas en ataques de día cero\n\nLa empresa de software de gestión de impresión PaperCut publicó actualizaciones urgentes para solucionar múltiples fallos de seguridad utilizados en ataques recientes. La problemática afecta a los sistemas expuestos a internet en diversas plataformas operativas.",
+      "draft": "noticia-4366badecf792280f1365e62",
+      "draft_day": "2026-12-30",
+      "kev": false
+    },
+    {
+      "text": "Vulnerabilidad crítica de ejecución remota en agente de inteligencia artificial es explotada activamente\n\nUna falla crítica en un proyecto de código abierto de ByteDance permite la ejecución de comandos sin autenticación y está siendo aprovechada en ataques. Las investigaciones revelan que el paquete de distribución no recibió la actualización correspondiente a pesar de las correcciones iniciales en el código fuente.",
+      "draft": "noticia-eaf74871c5d0baa0cae30746",
+      "draft_day": "2026-12-30",
+      "kev": false
+    },
+    {
+      "text": "Wyoming declara estado de emergencia tras una serie de ciberataques contra sistemas gubernamentales\n\nEl estado de Wyoming declaró estado de emergencia tras sufrir múltiples ciberataques que afectaron la infraestructura tecnológica gubernamental y provocaron el robo de información personal. Las autoridades estatales implementaron medidas de mitigación y evaluaciones de seguridad en más de treinta dependencias.",
+      "draft": "noticia-20719502430677a89b8d22ea",
+      "draft_day": "2026-12-30",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-15": {
-      "Spamhaus DROP IPv4": 1752,
-      "Spamhaus DROP IPv6": 90,
-      "OpenPhish": 300,
-      "PhishTank": 41709,
-      "CERT Polonia": 131717,
-      "Emerging Threats": 1787,
-      "CINS": 15000,
-      "Tor exit nodes": 1362
-    },
     "2026-12-16": {
       "Spamhaus DROP IPv4": 1752,
       "Spamhaus DROP IPv6": 90,
@@ -840,6 +864,16 @@
       "OpenPhish": 298,
       "PhishTank": 39872,
       "CERT Polonia": 129471,
+      "Emerging Threats": 1856,
+      "CINS": 15000,
+      "Tor exit nodes": 1347
+    },
+    "2026-12-30": {
+      "Spamhaus DROP IPv4": 1768,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 300,
+      "PhishTank": 39835,
+      "CERT Polonia": 129475,
       "Emerging Threats": 1856,
       "CINS": 15000,
       "Tor exit nodes": 1347

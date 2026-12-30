@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-20719502430677a89b8d22ea",
+  "title": "Wyoming declara estado de emergencia tras una serie de ciberataques contra sistemas gubernamentales",
+  "summary": "El estado de Wyoming declaró estado de emergencia tras sufrir múltiples ciberataques que afectaron la infraestructura tecnológica gubernamental y provocaron el robo de información personal. Las autoridades estatales implementaron medidas de mitigación y evaluaciones de seguridad en más de treinta dependencias.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/"
+    }
+  ],
+  "body": "El estado de Wyoming ha declarado formalmente un estado de emergencia tras una serie de incidentes cibernéticos registrados durante diciembre. Los ataques afectaron de manera directa la infraestructura tecnológica del sector público, generando interrupciones en los servicios digitales y la sustracción de datos personales correspondientes a empleados estatales y ciudadanos.\n\nEsta situación impacta principalmente a las operaciones gubernamentales y a los ciudadanos que utilizan servicios digitales estatales, incluyendo portales de registro de empresas, aplicaciones de salud, servicios laborales y sistemas de inicio de sesión. La interrupción de estas plataformas y la necesidad de mantener portales fuera de línea por precaución han afectado el normal funcionamiento de las actividades administrativas.\n\nEl evento resulta de gran importancia debido a la sofisticación y velocidad de las intrusiones, las cuales contaron con asistencia de herramientas de inteligencia artificial y afectaron simultáneamente a múltiples estados del país. Los incidentes incluyeron la explotación de vulnerabilidades en servidores web, fallas en aplicaciones y afectaciones en centros de datos de proveedores tecnológicos.\n\nComo respuesta a la crisis, el gobernador autorizó la movilización de la Guardia Nacional y ordenó la coordinación con socios federales para la búsqueda de fondos de recuperación. Las autoridades de tecnología indicaron que los servicios afectados están siendo reconstruidos sobre infraestructura limpia y deben superar evaluaciones de seguridad exhaustivas, mitigación de vulnerabilidades y reinicios de credenciales antes de volver a operar.\n\nAsimismo, los funcionarios recomendaron a la ciudadanía mantenerse alerta ante posibles intentos de fraude por suplantación de identidad, vigilar de cerca sus cuentas financieras, modificar contraseñas repetidas y habilitar la autenticación multifactor. Las autoridades señalaron que las fechas límite estatutarias para trámites se mantienen vigentes y se habilitaron procedimientos alternativos para la presentación de documentos.",
+  "x_text": "NOTICIA | Wyoming declara estado de emergencia tras una serie de ciberataques contra sistemas gubernamentales\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-20719502430677a89b8d22ea/?utm_source=x&utm_medium=social&utm_campaign=noticia-20719502430677a89b8d22ea\n#ciberseguridad"
+}
