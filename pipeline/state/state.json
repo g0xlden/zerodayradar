@@ -723,60 +723,31 @@
     },
     "cve-2026-157765": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-31"
     },
     "cve-2026-157805": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-31"
     },
     "noticia-153918d6176a89fe97497bc0": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-31"
     },
     "noticia-04d40ad366e0b0aff18e07a4": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-31"
     },
     "noticia-2dc73d200a53e785bea47990": {
       "format": "noticia",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2026-12-31"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se pudo leer el RSS de WeLiveSecurity."
-    },
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-157765\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-157765",
-      "draft_day": "2026-12-31",
-      "kev": false
-    },
-    {
-      "text": "Alerta | Linux Kernel: CVE-2026-157805\n\nLinux Kernel: CVSS 8.8. Sin explotación conocida según CISA KEV.",
-      "draft": "cve-2026-157805",
-      "draft_day": "2026-12-31",
-      "kev": false
-    },
-    {
-      "text": "Agencias de Estados Unidos aceleran la transición criptográfica tras hallazgos de inteligencia artificial\n\nDiversas agencias gubernamentales de Estados Unidos han adelantado los plazos para dejar de utilizar ciertos algoritmos criptográficos y sistemas de clave pública.",
-      "draft": "noticia-153918d6176a89fe97497bc0",
-      "draft_day": "2026-12-31",
-      "kev": false
-    },
-    {
-      "text": "Zoho confirma robo de datos de clientes tras vulnerar cuentas de empleados\n\nUna empresa de software empresarial sufrió una brecha de seguridad luego de que atacantes comprometieran dos cuentas de empleados mediante ingeniería social. Los intrusos sustrajeron registros de clientes, lo que podría facilitar fraudes en facturaciones y pagos.",
-      "draft": "noticia-04d40ad366e0b0aff18e07a4",
-      "draft_day": "2026-12-31",
-      "kev": false
-    },
-    {
-      "text": "Actividad automatizada con inteligencia artificial explota fallas en interfaces de programación antes de su divulgación pública\n\nUna operación asistida por inteligencia artificial abusó de funciones anónimas en plataformas de gestión empresarial semanas antes de que se divulgaran detalles sobre vulnerabilidades críticas. La investigación destaca el uso de agentes automatizados para explorar especificaciones de interfaces y realizar pruebas sistemáticas a gran escala.",
-      "draft": "noticia-2dc73d200a53e785bea47990",
-      "draft_day": "2026-12-31",
-      "kev": false
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-17": {
@@ -940,7 +911,8 @@
     "2026-12-24": 1,
     "2026-12-28": 1,
     "2026-12-29": 3,
-    "2026-12-30": 3
+    "2026-12-30": 3,
+    "2026-12-31": 2
   },
   "daily_news_deliveries": {
     "2026-12-17": 3,
@@ -956,6 +928,7 @@
     "2026-12-27": 3,
     "2026-12-28": 3,
     "2026-12-29": 3,
-    "2026-12-30": 3
+    "2026-12-30": 3,
+    "2026-12-31": 3
   }
 }
