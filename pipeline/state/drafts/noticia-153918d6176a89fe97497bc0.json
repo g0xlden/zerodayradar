@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-153918d6176a89fe97497bc0",
+  "title": "Agencias de Estados Unidos aceleran la transición criptográfica tras hallazgos de inteligencia artificial",
+  "summary": "Diversas agencias gubernamentales de Estados Unidos han adelantado los plazos para dejar de utilizar ciertos algoritmos criptográficos y sistemas de clave pública.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+    }
+  ],
+  "body": "El Instituto Nacional de Estándares y Tecnología de Estados Unidos ha anunciado que algoritmos de firma y de intercambio de claves muy utilizados, como P-256 y Ed25519, quedarán obsoletos y dejarán de estar permitidos para nuevas firmas digitales y creación de claves a finales de 2027. Este nuevo límite temporal se ha adelantado ocho años respecto a los planes previstos inicialmente por el organismo. La medida abarca a todas las curvas elípticas de menos de 384 bits y busca responder de forma preventiva a los riesgos que plantean las recientes investigaciones científicas en el ámbito de la inteligencia artificial y la computación cuántica.\n\nLa directriz afecta a desarrolladores, administradores de sistemas y organizaciones que dependen de la criptografía tradicional de clave pública para proteger información y comunicaciones. Aunque las firmas y datos ya protegidos previamente siguen contando con un uso de legado permitido tras la fecha límite, la prohibición se aplicará de manera estricta a cualquier nueva operación criptográfica que emplee los algoritmos desaprobados. En la práctica, el cumplimiento de estos calendarios dependerá de los marcos legales, los contratos y las normativas sectoriales aplicables en cada caso.\n\nLa actualización llega acompañada de un comunicado conjunto de cinco agencias que divide los sistemas en riesgo en diferentes grupos según su nivel de urgencia. Tres apartados específicos requieren mitigación inmediata mediante el uso de criptografía aprobada, capas de protección adicionales o controles compensatorios: el Algoritmo de Firma Digital, grupos de Diffie-Hellman obsoletos y la criptografía basada en emparejamientos de curvas elípticas. Por su parte, las curvas más pequeñas y otros métodos afectados cuentan con el calendario acelerado que fija la fecha límite en 2027, mientras que las claves de mayor tamaño disponen de un margen extendido hasta la próxima década.\n\nComo medidas defensivas, las fuentes oficiales indican que se debe priorizar la actualización de los activos de mayor valor, los sistemas expuestos a internet y aquellos componentes que requieran más tiempo para su migración. Se recomienda reemplazar los sistemas afectados adoptando algoritmos resistentes a la computación cuántica, tales como los estándares designados para el establecimiento de claves y la generación de firmas digitales. Adicionalmente, se aconseja separar operativa y técnicamente los entornos que generan nuevas firmas o claves de aquellos que se limitan exclusivamente a verificar firmas ya existentes.",
+  "x_text": "NOTICIA | Agencias de Estados Unidos aceleran la transición criptográfica tras hallazgos de inteligencia artificial\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-153918d6176a89fe97497bc0/?utm_source=x&utm_medium=social&utm_campaign=noticia-153918d6176a89fe97497bc0\n#ciberseguridad"
+}

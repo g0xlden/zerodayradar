@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-04d40ad366e0b0aff18e07a4",
+  "title": "Zoho confirma robo de datos de clientes tras vulnerar cuentas de empleados",
+  "summary": "Una empresa de software empresarial sufrió una brecha de seguridad luego de que atacantes comprometieran dos cuentas de empleados mediante ingeniería social. Los intrusos sustrajeron registros de clientes, lo que podría facilitar fraudes en facturaciones y pagos.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+    }
+  ],
+  "body": "La compañía tecnológica confirmó recientemente que actores maliciosos lograron controlar las credenciales de trabajo de dos de sus empleados utilizando técnicas de ingeniería social. Uno de los accesos fue empleado para extraer información directamente del sistema donde se resguardan los registros de los clientes. Tras detectar la intrusión, la organización desactivó el acceso no autorizado y aseguró ambas cuentas corporativas.\n\nLa información exfiltrada abarca nombres, puestos laborales, correos electrónicos, números telefónicos y datos postales de empresas, junto con detalles de contratos, renovaciones, facturas y pagos. Asimismo, podrían haberse visto comprometidos los registros sobre las interacciones que mantuvieron los usuarios con los equipos de ventas y soporte técnico. No obstante, la firma aclaró que no se expusieron contraseñas, tokens de acceso, información bancaria ni los datos comerciales que los usuarios almacenan en sus aplicaciones.\n\nEste incidente es relevante porque la filtración de detalles de facturación facilita la ejecución de fraudes sofisticados, ya que las comunicaciones fraudulentas pueden citar facturas reales o fechas de renovación legítimas para parecer más creíbles. Aunque la compañía no especificó la cantidad total de afectados, indicó que se está contactando de manera directa a los clientes cuyas cuentas sufrieron exposición de datos.\n\nComo medidas defensivas, la fuente aconseja a los usuarios ignorar cualquier solicitud de pago mediante métodos diferentes o cuentas bancarias distintas a las habituales, y verificar siempre estas peticiones con los equipos financieros. Adicionalmente, la organización recordó que nunca solicitará credenciales, códigos de un solo uso, aprobaciones de inicio de sesión ajenas ni pagos en criptomonedas o cuentas personales, recomendando además reportar cualquier anomalía a las autoridades competentes y a los canales oficiales informados por la empresa.",
+  "x_text": "NOTICIA | Zoho confirma robo de datos de clientes tras vulnerar cuentas de empleados\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-04d40ad366e0b0aff18e07a4/?utm_source=x&utm_medium=social&utm_campaign=noticia-04d40ad366e0b0aff18e07a4\n#ciberseguridad"
+}
