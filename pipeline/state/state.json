@@ -763,20 +763,11 @@
     },
     "cve-2026-149358": {
       "format": "alerta",
-      "status": "pending"
+      "status": "pending",
+      "sent_on": "2027-01-01"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro."
-    },
-    {
-      "text": "Alerta | boss Supervisors: CVE-2026-149358\n\nboss Supervisors: CVSS 9.3. En CISA KEV: se explota.",
-      "draft": "cve-2026-149358",
-      "draft_day": "2027-01-01",
-      "kev": true
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-18": {
@@ -940,7 +931,8 @@
     "2026-12-28": 1,
     "2026-12-29": 3,
     "2026-12-30": 3,
-    "2026-12-31": 2
+    "2026-12-31": 2,
+    "2027-01-01": 1
   },
   "daily_news_deliveries": {
     "2026-12-18": 3,
