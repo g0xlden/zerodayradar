@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-58c9aaacdb16caa325b2a100",
+  "title": "Anthropic confirma intentos fallidos de ciberataques tras una filtración en Google",
+  "summary": "La empresa Anthropic confirmó que fue blanco de ciberataques fallidos de manera simultánea a una brecha de seguridad sufrida por Google. Los incidentes ponen de relieve los riesgos actuales para la propiedad intelectual y los modelos de inteligencia artificial de la industria tecnológica.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+    }
+  ],
+  "body": "La compañía Anthropic confirmó que fue objetivo de ciberataques infructuosos de forma paralela a un incidente en el que piratas informáticos vulneraron los sistemas de Google y sustrajeron código de dos de sus modelos de inteligencia artificial. Fuentes familiarizadas con la situación indicaron que no existen indicios de robos o afectaciones en el código fuente, la información de clientes o empleados, ni en los pesos de los modelos de Anthropic.\n\nDario Amodei, director ejecutivo de Anthropic, confirmó los intentos de intrusión y advirtió que el sector de la inteligencia artificial debe incrementar de manera considerable sus defensas digitales, incluso si esto implica ralentizar el desarrollo de nuevos modelos. El directivo señaló que la supervivencia ante este tipo de amenazas no debe depender de la fortuna y anunció que la seguridad será la máxima prioridad de la empresa en los próximos años, reasignando personal técnico especializado a estas labores.\n\nEl incidente se produce poco después de que Google revelara una brecha de seguridad donde actores maliciosos aprovecharon credenciales de empleados para acceder a un entorno de pruebas en la nube y sustraer código de modelos de inteligencia artificial. Asimismo, Google informó sobre múltiples intentos de acceso indebido y replicación de modelos mediante técnicas de destilación en el sector, lo cual motivó llamados a incrementar la colaboración y el intercambio de inteligencia sobre amenazas entre las empresas.\n\nA pesar de haber repelido los intentos recientes, la dirección de Anthropic enfatizó que proteger la propiedad intelectual es un requisito indispensable para mantener la ventaja tecnológica a nivel democrático. Como medida defensiva, la fuente indicó que la compañía planea acelerar sus inversiones en ciberseguridad y respaldar iniciativas legislativas que condicionen los recursos computacionales para investigación a estándares estrictos de protección.",
+  "x_text": "NOTICIA | Anthropic confirma intentos fallidos de ciberataques tras una filtración en Google\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-58c9aaacdb16caa325b2a100/?utm_source=x&utm_medium=social&utm_campaign=noticia-58c9aaacdb16caa325b2a100\n#ciberseguridad"
+}

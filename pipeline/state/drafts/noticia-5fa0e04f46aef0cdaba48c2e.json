@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-5fa0e04f46aef0cdaba48c2e",
+  "title": "Virginia declara estado de emergencia ante el aumento de ciberataques impulsados por inteligencia artificial",
+  "summary": "La gobernadora de Virginia declaró el estado de emergencia tras registrar múltiples ciberataques contra agencias estatales y sistemas gubernamentales, acelerados por el uso de inteligencia artificial. La medida busca fortalecer las defensas y acelerar la respuesta ante amenazas digitales cada vez más avanzadas.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/"
+    }
+  ],
+  "body": "El gobierno de Virginia declaró el estado de emergencia en respuesta a una serie de ciberataques continuos dirigidos contra agencias estatales y servicios públicos. La medida fue tomada tras detectarse incidentes en sistemas de desempleo, plataformas de servicios sociales y portales de gestión de vida silvestre gestionados por proveedores externos.\n\nEsta situación afecta directamente a las operaciones de diversas dependencias gubernamentales y a los ciudadanos que dependen de estos servicios esenciales. La gobernación advirtió que la inteligencia artificial está incrementando la velocidad, la escala y la eficacia de las ofensivas digitales, superando las capacidades de respuesta tradicionales con las que contaba el estado.\n\nPara hacer frente a esta contingencia, la orden ejecutiva autoriza la liberación de fondos de emergencia y la activación de la Guardia Nacional para respaldar las operaciones de ciberseguridad. Asimismo, se permite a las agencias estatales omitir los procedimientos habituales de contratación para adquirir tecnología con mayor rapidez y solicitar asistencia a otros estados.\n\nEn cuanto a las medidas defensivas y de mitigación indicadas por la fuente, la orden ejecutiva requiere que todas las agencias estatales informen de manera obligatoria cualquier incidente o amenaza de ciberseguridad al Centro Cibernético del Estado para coordinar una respuesta unificada, sin que el texto mencione parches de software específicos.\n\nA nivel global, la fuente señala un incremento en el uso de marcos ofensivos automatizados por inteligencia artificial que ejecutan fases de ataques con intervención humana mínima. Organismos de seguridad internacionales han advertido sobre esta tendencia y la necesidad de que las organizaciones automaticen sus defensas para mantener el ritmo ante estas amenazas.",
+  "x_text": "NOTICIA | Virginia declara estado de emergencia ante el aumento de ciberataques impulsados por inteligencia artificial\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-5fa0e04f46aef0cdaba48c2e/?utm_source=x&utm_medium=social&utm_campaign=noticia-5fa0e04f46aef0cdaba48c2e\n#ciberseguridad"
+}

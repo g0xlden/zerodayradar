@@ -745,21 +745,45 @@
       "format": "noticia",
       "status": "pending",
       "sent_on": "2026-12-31"
+    },
+    "noticia-466411540763a744c4f829c4": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-5fa0e04f46aef0cdaba48c2e": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-58c9aaacdb16caa325b2a100": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nSe omitió una alerta por la regla de contenido público seguro.\nNo se pudo leer el RSS de WeLiveSecurity."
+    },
+    {
+      "text": "Revelan detalles de recientes incidentes cibernéticos que incluyen robos de criptomonedas y vulnerabilidades en herramientas digitales\n\nDiversos informes recientes de seguridad exponen incidentes graves, como el robo millonario en una red descentralizada de inteligencia artificial y la filtración de datos de foros clandestinos. Los reportes destacan que estas campañas afectan tanto a instituciones financieras como a usuarios individuales a través de tácticas automatizadas.",
+      "draft": "noticia-466411540763a744c4f829c4",
+      "draft_day": "2027-01-01",
+      "kev": false
+    },
+    {
+      "text": "Virginia declara estado de emergencia ante el aumento de ciberataques impulsados por inteligencia artificial\n\nLa gobernadora de Virginia declaró el estado de emergencia tras registrar múltiples ciberataques contra agencias estatales y sistemas gubernamentales, acelerados por el uso de inteligencia artificial. La medida busca fortalecer las defensas y acelerar la respuesta ante amenazas digitales cada vez más avanzadas.",
+      "draft": "noticia-5fa0e04f46aef0cdaba48c2e",
+      "draft_day": "2027-01-01",
+      "kev": false
+    },
+    {
+      "text": "Anthropic confirma intentos fallidos de ciberataques tras una filtración en Google\n\nLa empresa Anthropic confirmó que fue blanco de ciberataques fallidos de manera simultánea a una brecha de seguridad sufrida por Google. Los incidentes ponen de relieve los riesgos actuales para la propiedad intelectual y los modelos de inteligencia artificial de la industria tecnológica.",
+      "draft": "noticia-58c9aaacdb16caa325b2a100",
+      "draft_day": "2027-01-01",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-17": {
-      "Spamhaus DROP IPv4": 1763,
-      "Spamhaus DROP IPv6": 91,
-      "OpenPhish": 300,
-      "PhishTank": 41563,
-      "CERT Polonia": 132463,
-      "Emerging Threats": 1790,
-      "CINS": 15000,
-      "Tor exit nodes": 1351
-    },
     "2026-12-18": {
       "Spamhaus DROP IPv4": 1763,
       "Spamhaus DROP IPv6": 91,
@@ -898,6 +922,16 @@
       "Emerging Threats": 1972,
       "CINS": 15000,
       "Tor exit nodes": 1343
+    },
+    "2027-01-01": {
+      "Spamhaus DROP IPv4": 1768,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 300,
+      "PhishTank": 39605,
+      "CERT Polonia": 129593,
+      "Emerging Threats": 1972,
+      "CINS": 15000,
+      "Tor exit nodes": 1345
     }
   },
   "last_update": "2026-12-10",
