@@ -765,21 +765,45 @@
       "format": "alerta",
       "status": "pending",
       "sent_on": "2027-01-01"
+    },
+    "noticia-139acd1180ef1a2e4efb63c3": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-96c37ed15d188963116b420e": {
+      "format": "noticia",
+      "status": "pending"
+    },
+    "noticia-f70d61ed017db5a848fbb191": {
+      "format": "noticia",
+      "status": "pending"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nNo se pudo leer el RSS de WeLiveSecurity."
+    },
+    {
+      "text": "Nuevo kit de exploits d0wnp0ur ataca usuarios de iOS 27 mediante sitios web vulnerados sin interacción del usuario\n\nInvestigadores de seguridad detectaron el kit de exploits d0wnp0ur, el cual afecta a dispositivos con versiones vulnerables de iOS 27 mediante sitios web comprometidos. Esta amenaza busca sustraer información sensible del usuario aprovechando fallas de WebKit previamente divulgadas.",
+      "draft": "noticia-139acd1180ef1a2e4efb63c3",
+      "draft_day": "2027-01-02",
+      "kev": false
+    },
+    {
+      "text": "Nuevo kit de exploits dirigido a dispositivos móviles busca robar cookies de sesión\n\nInvestigadores de ciberseguridad han detectado un nuevo kit de exploits que afecta a determinados dispositivos móviles mediante sitios web comprometidos. El objetivo principal de los atacantes es sustraer credenciales de sesión para tomar el control de cuentas en línea.",
+      "draft": "noticia-96c37ed15d188963116b420e",
+      "draft_day": "2027-01-02",
+      "kev": false
+    },
+    {
+      "text": "El auge de las pruebas de penetración autónomas con inteligencia artificial y la validación de exploits\n\nLas pruebas de penetración autónomas impulsadas por inteligencia artificial se han convertido en una estrategia clave para las empresas ante la imposibilidad de las evaluaciones tradicionales para seguir el ritmo de los cambios tecnológicos.",
+      "draft": "noticia-f70d61ed017db5a848fbb191",
+      "draft_day": "2027-01-02",
+      "kev": false
+    }
+  ],
   "deploy_pending": false,
   "counts": {
-    "2026-12-18": {
-      "Spamhaus DROP IPv4": 1763,
-      "Spamhaus DROP IPv6": 91,
-      "OpenPhish": 300,
-      "PhishTank": 41483,
-      "CERT Polonia": 132067,
-      "Emerging Threats": 1821,
-      "CINS": 15000,
-      "Tor exit nodes": 1349
-    },
     "2026-12-19": {
       "Spamhaus DROP IPv4": 1763,
       "Spamhaus DROP IPv6": 91,
@@ -917,6 +941,16 @@
       "Emerging Threats": 1972,
       "CINS": 15000,
       "Tor exit nodes": 1345
+    },
+    "2027-01-02": {
+      "Spamhaus DROP IPv4": 1768,
+      "Spamhaus DROP IPv6": 91,
+      "OpenPhish": 251,
+      "PhishTank": 39453,
+      "CERT Polonia": 129260,
+      "Emerging Threats": 1972,
+      "CINS": 15000,
+      "Tor exit nodes": 1344
     }
   },
   "last_update": "2026-12-10",

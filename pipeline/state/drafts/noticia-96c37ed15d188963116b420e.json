@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-96c37ed15d188963116b420e",
+  "title": "Nuevo kit de exploits dirigido a dispositivos móviles busca robar cookies de sesión",
+  "summary": "Investigadores de ciberseguridad han detectado un nuevo kit de exploits que afecta a determinados dispositivos móviles mediante sitios web comprometidos. El objetivo principal de los atacantes es sustraer credenciales de sesión para tomar el control de cuentas en línea.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+    }
+  ],
+  "body": "Un grupo de atacantes ha puesto en marcha un nuevo kit de exploits diseñado para comprometer teléfonos inteligentes que utilicen ciertas versiones del sistema operativo. La amenaza fue descubierta cuando un sitio web intentó entregar código malicioso a un sistema de rastreo web, lo que motivó una investigación conjunta entre firmas de seguridad para analizar la actividad maliciosa en la red.\n\nEl componente malicioso se aprovecha de una vulnerabilidad previamente documentada en el motor de navegación de los dispositivos afectados. Los operadores detrás de esta campaña combinaron código de explotación disponible públicamente con elementos de otras amenazas anteriores. Con esta combinación, el código es capaz de ejecutarse de forma automática con solo visitar una página web comprometida, sin necesidad de que el usuario realice ninguna acción adicional.\n\nEl propósito principal de los atacantes consiste en robar cookies de sesión del navegador para secuestrar cuentas de usuario ya autenticadas, eludiendo así las barreras de autenticación multifactor y el uso de contraseñas. Durante las observaciones de la actividad, los expertos notaron modificaciones constantes en el código, lo que sugiere el uso de herramientas de inteligencia artificial para acelerar el desarrollo y la corrección de errores en la infraestructura de los atacantes.\n\nPara mitigar este riesgo, la fuente de información recomienda actualizar los dispositivos móviles a las versiones más recientes del sistema operativo donde la falla de seguridad ya se encuentra resuelta. Asimismo, se han habilitado herramientas en línea orientadas a verificar si el software del equipo se encuentra en una versión vulnerable. Si la fuente no indica parches o mitigaciones adicionales, se deben seguir estrictamente las actualizaciones oficiales proporcionadas por el fabricante.",
+  "x_text": "NOTICIA | Nuevo kit de exploits dirigido a dispositivos móviles busca robar cookies de sesión\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-96c37ed15d188963116b420e/?utm_source=x&utm_medium=social&utm_campaign=noticia-96c37ed15d188963116b420e\n#ciberseguridad"
+}

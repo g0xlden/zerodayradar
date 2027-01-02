@@ -1,0 +1,18 @@
+{
+  "slug": "noticia-139acd1180ef1a2e4efb63c3",
+  "title": "Nuevo kit de exploits d0wnp0ur ataca usuarios de iOS 27 mediante sitios web vulnerados sin interacción del usuario",
+  "summary": "Investigadores de seguridad detectaron el kit de exploits d0wnp0ur, el cual afecta a dispositivos con versiones vulnerables de iOS 27 mediante sitios web comprometidos. Esta amenaza busca sustraer información sensible del usuario aprovechando fallas de WebKit previamente divulgadas.",
+  "format": "noticia",
+  "cves": [],
+  "vendors": [],
+  "severity": "baja",
+  "kev": false,
+  "sources": [
+    {
+      "name": "The Hacker News",
+      "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html"
+    }
+  ],
+  "body": "Un grupo de actores maliciosos ha comenzado a utilizar una nueva cadena de ataques denominada d0wnp0ur, diseñada para infectar dispositivos que ejecutan versiones específicas de iOS 27 a través del navegador Safari. Esta amenaza opera mediante la redirección o visita a sitios web legítimos pero que han sido vulnerados, los cuales cargan código de manera oculta sin requerir que la víctima descargue archivos ni interactúe con elementos en pantalla. El objetivo principal de estos ataques es lograr el robo de datos, intentando extraer historiales de navegación, cookies, credenciales del llavero de iCloud y contenido de diversas aplicaciones.\n\nLa técnica implementada combina varios componentes para vulnerar la seguridad del sistema operativo móvil. Entre ellos se encuentra el uso de una vulnerabilidad de escritura fuera de límites en WebKit, además de un fallo en el modelo de procesos que permite escapar del espacio aislado o sandbox del navegador para obtener acceso a archivos externos. Los atacantes han estado probando su infraestructura en tiempo real sobre visitantes reales, refinando el código experimental mediante reportes automatizados enviados a servidores controlados por los operadores.\n\nEsta actividad afecta principalmente a los usuarios que navegan desde iPhones y iPads con versiones del sistema operativo comprendidas entre la 27.0 y la 27.2.1. La importancia de este hallazgo radica en la velocidad con la que los desarrolladores de amenazas adoptan vulnerabilidades publicadas de manera pública para armar kits funcionales sobre la marcha, reduciendo drásticamente la brecha temporal entre la divulgación de un parche y su explotación activa en entornos reales.\n\nPara hacer frente a esta problemática, las fuentes de seguridad aconsejan actualizar los dispositivos afectados a las versiones más recientes del sistema operativo provistas por el fabricante. Asimismo, se recomienda a las organizaciones emplear sistemas de administración de dispositivos móviles para identificar y restringir el acceso a aquellos equipos que mantengan versiones vulnerables de iOS 27. Por su parte, a los administradores de sitios web se les sugiere implementar políticas estrictas de seguridad de contenido y revisar la presencia de scripts o elementos extraños.",
+  "x_text": "NOTICIA | Nuevo kit de exploits d0wnp0ur ataca usuarios de iOS 27 mediante sitios web vulnerados sin interacción del usuario\n\nhttps://g0xlden.github.io/zerodayradar/posts/noticia-139acd1180ef1a2e4efb63c3/?utm_source=x&utm_medium=social&utm_campaign=noticia-139acd1180ef1a2e4efb63c3\n#ciberseguridad"
+}
