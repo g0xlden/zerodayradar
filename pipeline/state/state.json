@@ -782,7 +782,11 @@
       "sent_on": "2027-01-02"
     }
   },
-  "outbox": [],
+  "outbox": [
+    {
+      "text": "Avisos de ZeroDayRadar\n\nNVD no está disponible; no se generaron CVEs nuevas."
+    }
+  ],
   "deploy_pending": false,
   "counts": {
     "2026-12-19": {
@@ -927,11 +931,11 @@
       "Spamhaus DROP IPv4": 1768,
       "Spamhaus DROP IPv6": 91,
       "OpenPhish": 251,
-      "PhishTank": 39453,
-      "CERT Polonia": 129260,
+      "PhishTank": 39390,
+      "CERT Polonia": 129193,
       "Emerging Threats": 1972,
       "CINS": 15000,
-      "Tor exit nodes": 1344
+      "Tor exit nodes": 1346
     }
   },
   "last_update": "2026-12-10",
