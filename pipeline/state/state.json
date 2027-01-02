@@ -782,11 +782,7 @@
       "sent_on": "2027-01-02"
     }
   },
-  "outbox": [
-    {
-      "text": "Avisos de ZeroDayRadar\n\nNVD no está disponible; no se generaron CVEs nuevas."
-    }
-  ],
+  "outbox": [],
   "deploy_pending": false,
   "counts": {
     "2026-12-19": {
